@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Provisioning Procedures | CIS Control 5 | Air-Gapped AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <style>
+        .policy-container { max-width: 800px; margin: 0 auto; padding: 2rem; background: var(--background-primary); color: var(--text-primary); }
+        .policy-header { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid var(--primary-color); }
+        .policy-title { font-size: 2.5rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem; }
+        .policy-subtitle { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 1rem; }
+        .policy-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .meta-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); }
+        .meta-item i { color: var(--primary-color); }
+        .policy-section { margin-bottom: 2.5rem; }
+        .section-title { font-size: 1.5rem; font-weight: 600; color: var(--primary-color); margin-bottom: 1rem; border-left: 4px solid var(--primary-color); padding-left: 1rem; }
+        .section-content { line-height: 1.6; color: var(--text-primary); }
+        .section-content p { margin-bottom: 1rem; }
+        .section-content ul, .section-content ol { margin-bottom: 1rem; padding-left: 2rem; }
+        .section-content li { margin-bottom: 0.5rem; }
+        .highlight-box { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+        .highlight-box h4 { color: var(--primary-color); margin-bottom: 1rem; }
+        .cis-control-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+        .cis-tag { background: var(--primary-color); color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .procedure-step { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+        .step-number { display: inline-block; background: var(--primary-color); color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; font-weight: 600; margin-right: 1rem; }
+        .step-title { font-weight: 600; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .workflow-diagram { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; text-align: center; }
+        .workflow-step { display: inline-block; background: var(--primary-color); color: white; padding: 0.75rem 1.5rem; border-radius: 6px; margin: 0.5rem; font-weight: 500; }
+        .workflow-arrow { color: var(--primary-color); font-size: 1.5rem; margin: 0 0.5rem; }
+        .approval-matrix { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .approval-matrix th, .approval-matrix td { border: 1px solid var(--border-color); padding: 0.75rem; text-align: left; }
+        .approval-matrix th { background: var(--background-secondary); font-weight: 600; color: var(--primary-color); }
+        .approval-level { padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .level-manager { background: var(--info-color); color: white; }
+        .level-director { background: var(--warning-color); color: white; }
+        .level-ciso { background: var(--danger-color); color: white; }
+    </style>
+</head>
+<body>
+    <div class="policy-container">
+        <!-- Policy Header -->
+        <div class="policy-header">
+            <h1 class="policy-title">User Provisioning Procedures</h1>
+            <p class="policy-subtitle">Step-by-step procedures for user account provisioning, deprovisioning, and lifecycle management</p>
+            <div class="policy-meta">
+                <div class="meta-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Version 1.3</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Last Updated: March 25, 2024</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-user"></i>
+                    <span>Author: Security Team</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CIS Control 5</span>
+                </div>
+            </div>
+            <div class="cis-control-tags">
+                <span class="cis-tag">5.1</span>
+                <span class="cis-tag">5.2</span>
+                <span class="cis-tag">5.3</span>
+                <span class="cis-tag">5.4</span>
+                <span class="cis-tag">5.5</span>
+            </div>
+        </div>
+
+        <!-- Purpose -->
+        <div class="policy-section">
+            <h2 class="section-title">Purpose</h2>
+            <div class="section-content">
+                <p>These procedures provide detailed step-by-step instructions for user account provisioning, deprovisioning, and lifecycle management across all enterprise systems and applications. The procedures ensure consistent application of account management policies and compliance with security requirements.</p>
+                <p>These procedures support CIS Control 5 requirements including account inventory, unique passwords, dormant account management, privileged access restrictions, and account review processes.</p>
+            </div>
+        </div>
+
+        <!-- Scope -->
+        <div class="policy-section">
+            <h2 class="section-title">Scope</h2>
+            <div class="section-content">
+                <p>These procedures apply to all user accounts and access controls within the organization, including:</p>
+                <ul>
+                    <li>Employee and contractor user accounts</li>
+                    <li>Privileged and administrative accounts</li>
+                    <li>Service accounts and system accounts</li>
+                    <li>Emergency and break-glass accounts</li>
+                    <li>Third-party and vendor accounts</li>
+                    <li>Application and database accounts</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- User Provisioning Workflow -->
+        <div class="policy-section">
+            <h2 class="section-title">User Provisioning Workflow</h2>
+            <div class="section-content">
+                <div class="workflow-diagram">
+                    <div class="workflow-step">Request Submission</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">Approval Process</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">Account Creation</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">Access Assignment</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">Verification</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Provisioning Procedures -->
+        <div class="policy-section">
+            <h2 class="section-title">Account Provisioning Procedures</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Account Request Submission
+                    </div>
+                    <p>Submit formal account request with required documentation:</p>
+                    <ul>
+                        <li>Complete account request form with business justification</li>
+                        <li>Provide employee/contractor identification and verification</li>
+                        <li>Specify required access levels and system permissions</li>
+                        <li>Include manager approval and business justification</li>
+                        <li>Submit request through identity management system</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Request Review and Approval
+                    </div>
+                    <p>Review and approve account requests through formal process:</p>
+                    <ul>
+                        <li>Conduct business justification review</li>
+                        <li>Verify identity and employment status</li>
+                        <li>Assess access requirements and risk level</li>
+                        <li>Obtain appropriate management approval</li>
+                        <li>Document approval decisions and conditions</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Account Creation and Configuration
+                    </div>
+                    <p>Create and configure user accounts according to approved specifications:</p>
+                    <ul>
+                        <li>Generate unique user account identifier</li>
+                        <li>Create account in identity management system</li>
+                        <li>Configure account settings and attributes</li>
+                        <li>Assign initial password and security settings</li>
+                        <li>Set account expiration and review dates</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Access Rights Assignment
+                    </div>
+                    <p>Assign appropriate access rights based on role and business requirements:</p>
+                    <ul>
+                        <li>Assign role-based access control (RBAC) permissions</li>
+                        <li>Configure system-specific access rights</li>
+                        <li>Set up group memberships and shared resources</li>
+                        <li>Configure application-specific permissions</li>
+                        <li>Document all assigned access rights</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">5</span>
+                        Account Verification and Testing
+                    </div>
+                    <p>Verify account creation and test access functionality:</p>
+                    <ul>
+                        <li>Test account login and authentication</li>
+                        <li>Verify access to assigned systems and applications</li>
+                        <li>Confirm proper permission inheritance</li>
+                        <li>Validate account settings and configurations</li>
+                        <li>Document verification results and issues</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">6</span>
+                        User Notification and Training
+                    </div>
+                    <p>Notify user and provide necessary training and documentation:</p>
+                    <ul>
+                        <li>Send account credentials and login instructions</li>
+                        <li>Provide security awareness training</li>
+                        <li>Share relevant policies and procedures</li>
+                        <li>Schedule initial access review meeting</li>
+                        <li>Document training completion and acknowledgment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Deprovisioning Procedures -->
+        <div class="policy-section">
+            <h2 class="section-title">Account Deprovisioning Procedures</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Termination Notification
+                    </div>
+                    <p>Receive and process termination notification:</p>
+                    <ul>
+                        <li>Receive termination notification from HR or management</li>
+                        <li>Verify termination date and effective time</li>
+                        <li>Identify all accounts associated with user</li>
+                        <li>Assess data transfer and backup requirements</li>
+                        <li>Initiate deprovisioning process immediately</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Immediate Account Disablement
+                    </div>
+                    <p>Disable all user accounts immediately upon termination:</p>
+                    <ul>
+                        <li>Disable primary user account in identity management system</li>
+                        <li>Disable all associated service and application accounts</li>
+                        <li>Terminate all active user sessions</li>
+                        <li>Revoke all access tokens and certificates</li>
+                        <li>Document disablement actions and timestamps</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Access Rights Revocation
+                    </div>
+                    <p>Revoke all access rights and permissions:</p>
+                    <ul>
+                        <li>Remove user from all security groups and roles</li>
+                        <li>Revoke access to shared resources and applications</li>
+                        <li>Remove user from distribution lists and mailing lists</li>
+                        <li>Revoke VPN and remote access permissions</li>
+                        <li>Document all revoked access rights</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Data Transfer and Backup
+                    </div>
+                    <p>Handle user data transfer and backup requirements:</p>
+                    <ul>
+                        <li>Identify critical business data and files</li>
+                        <li>Transfer data to designated successor or manager</li>
+                        <li>Create backup of user data for legal hold requirements</li>
+                        <li>Archive email and communication records</li>
+                        <li>Document data transfer and backup activities</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">5</span>
+                        Account Deletion and Cleanup
+                    </div>
+                    <p>Delete accounts and perform cleanup activities:</p>
+                    <ul>
+                        <li>Delete user accounts after retention period</li>
+                        <li>Remove user from all system directories</li>
+                        <li>Clean up user profiles and home directories</li>
+                        <li>Remove user from monitoring and alerting systems</li>
+                        <li>Document deletion and cleanup activities</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Approval Matrix -->
+        <div class="policy-section">
+            <h2 class="section-title">Approval Matrix</h2>
+            <div class="section-content">
+                <p>Account requests must be approved according to the following matrix:</p>
+                
+                <table class="approval-matrix">
+                    <thead>
+                        <tr>
+                            <th>Account Type</th>
+                            <th>Access Level</th>
+                            <th>Approval Required</th>
+                            <th>Timeframe</th>
+                            <th>Special Requirements</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Standard User</td>
+                            <td>Basic Business Access</td>
+                            <td><span class="approval-level level-manager">Manager</span></td>
+                            <td>24 hours</td>
+                            <td>HR verification</td>
+                        </tr>
+                        <tr>
+                            <td>Privileged User</td>
+                            <td>Administrative Access</td>
+                            <td><span class="approval-level level-director">Director</span></td>
+                            <td>48 hours</td>
+                            <td>Security review</td>
+                        </tr>
+                        <tr>
+                            <td>Service Account</td>
+                            <td>System Access</td>
+                            <td><span class="approval-level level-manager">IT Manager</span></td>
+                            <td>24 hours</td>
+                            <td>Technical review</td>
+                        </tr>
+                        <tr>
+                            <td>Emergency Account</td>
+                            <td>Full Administrative</td>
+                            <td><span class="approval-level level-ciso">CISO</span></td>
+                            <td>Immediate</td>
+                            <td>Incident response</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Account Review Procedures -->
+        <div class="policy-section">
+            <h2 class="section-title">Account Review Procedures</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Review Schedule and Notification
+                    </div>
+                    <p>Schedule and notify stakeholders of account reviews:</p>
+                    <ul>
+                        <li>Generate account review schedule based on risk levels</li>
+                        <li>Notify account owners and managers of upcoming reviews</li>
+                        <li>Provide review forms and documentation</li>
+                        <li>Set review deadlines and escalation procedures</li>
+                        <li>Document review schedule and notifications</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Access Rights Verification
+                    </div>
+                    <p>Verify current access rights and permissions:</p>
+                    <ul>
+                        <li>Review current user access rights and permissions</li>
+                        <li>Validate access against current job responsibilities</li>
+                        <li>Identify unused or excessive access rights</li>
+                        <li>Document access verification results</li>
+                        <li>Flag accounts requiring access adjustments</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Account Owner Validation
+                    </div>
+                    <p>Validate account ownership and business justification:</p>
+                    <ul>
+                        <li>Confirm account owner identity and employment status</li>
+                        <li>Validate business justification for account access</li>
+                        <li>Verify account usage and activity patterns</li>
+                        <li>Document validation results and findings</li>
+                        <li>Identify accounts requiring deprovisioning</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Review Completion and Documentation
+                    </div>
+                    <p>Complete review process and document results:</p>
+                    <ul>
+                        <li>Obtain formal approval from account owners</li>
+                        <li>Document all review findings and decisions</li>
+                        <li>Update account inventory and documentation</li>
+                        <li>Generate review reports and metrics</li>
+                        <li>Schedule follow-up reviews as needed</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools and Technologies -->
+        <div class="policy-section">
+            <h2 class="section-title">Tools and Technologies</h2>
+            <div class="section-content">
+                <h3>Identity and Access Management (IAM) Systems</h3>
+                <ul>
+                    <li>Microsoft Active Directory and Azure AD</li>
+                    <li>Okta, Ping Identity, and Auth0</li>
+                    <li>IBM Security Identity and Access Management</li>
+                    <li>Oracle Identity and Access Management</li>
+                    <li>Custom identity management solutions</li>
+                </ul>
+
+                <h3>Privileged Access Management (PAM) Tools</h3>
+                <ul>
+                    <li>CyberArk Privileged Access Security</li>
+                    <li>BeyondTrust Privileged Access Management</li>
+                    <li>Centrify Privileged Access Service</li>
+                    <li>Thycotic Secret Server</li>
+                    <li>Microsoft Privileged Access Management</li>
+                </ul>
+
+                <h3>Account Lifecycle Management Tools</h3>
+                <ul>
+                    <li>ServiceNow Identity and Access Management</li>
+                    <li>SailPoint IdentityIQ</li>
+                    <li>RSA Identity Governance and Lifecycle</li>
+                    <li>CA Identity Manager</li>
+                    <li>Custom provisioning and deprovisioning scripts</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Roles and Responsibilities -->
+        <div class="policy-section">
+            <h2 class="section-title">Roles and Responsibilities</h2>
+            <div class="section-content">
+                <h3>Identity and Access Management Team</h3>
+                <ul>
+                    <li>Execute account provisioning and deprovisioning procedures</li>
+                    <li>Maintain identity management systems and tools</li>
+                    <li>Conduct account reviews and compliance assessments</li>
+                    <li>Provide identity management training and support</li>
+                    <li>Monitor account management processes and metrics</li>
+                </ul>
+
+                <h3>Human Resources Team</h3>
+                <ul>
+                    <li>Provide employee status and termination notifications</li>
+                    <li>Verify employee identity and employment status</li>
+                    <li>Coordinate with IT for account lifecycle management</li>
+                    <li>Maintain employee records and documentation</li>
+                    <li>Support account review and validation processes</li>
+                </ul>
+
+                <h3>Line Managers and Supervisors</h3>
+                <ul>
+                    <li>Approve account requests for their team members</li>
+                    <li>Participate in account review and validation processes</li>
+                    <li>Report unauthorized access or suspicious activities</li>
+                    <li>Ensure team compliance with account management policies</li>
+                    <li>Coordinate account changes and modifications</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Review and Updates -->
+        <div class="policy-section">
+            <h2 class="section-title">Review and Updates</h2>
+            <div class="section-content">
+                <p>These procedures will be reviewed and updated:</p>
+                <ul>
+                    <li>Annually as part of the account management policy review</li>
+                    <li>When new systems or technologies are introduced</li>
+                    <li>Following significant security incidents</li>
+                    <li>When regulatory requirements change</li>
+                    <li>Based on lessons learned from provisioning activities</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- References -->
+        <div class="policy-section">
+            <h2 class="section-title">References</h2>
+            <div class="section-content">
+                <ul>
+                    <li>Account Management Policy v1.4</li>
+                    <li>CIS Controls v8 - Control 5: Account Management</li>
+                    <li>NIST SP 800-63: Digital Identity Guidelines</li>
+                    <li>NIST SP 800-53: Security and Privacy Controls for Federal Information Systems</li>
+                    <li>ISO/IEC 27001: Information Security Management Systems</li>
+                    <li>Organizational Identity and Access Management Policy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+

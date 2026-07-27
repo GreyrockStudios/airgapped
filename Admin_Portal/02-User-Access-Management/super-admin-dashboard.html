@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard - Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <!-- Admin Portal Specific Styles -->
+    <link rel="stylesheet" href="../../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    
+    <style>
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--modal-backdrop);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--background-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-xl);
+            max-width: 700px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            margin: 0;
+            color: var(--text-primary);
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        .close {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-open {
+            overflow: hidden;
+        }
+
+        /* Report Styles */
+        .report-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .report-item:hover {
+            background: var(--background-secondary);
+            border-color: var(--primary-color);
+        }
+
+        .report-item i {
+            color: var(--primary-color);
+            width: 1.25rem;
+        }
+
+        .report-item span {
+            flex: 1;
+            color: var(--text-primary);
+        }
+
+        /* Health Status Styles */
+        .health-status {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius-lg);
+            font-weight: 600;
+        }
+
+        .status-indicator.success {
+            background: var(--success-light);
+            color: var(--success-dark);
+            border: 1px solid var(--success-color);
+        }
+
+        .health-metric h4 {
+            margin: 0 0 1rem 0;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .metric-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-success {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+
+        .status-warning {
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - Super Admin</span>
+            </div>
+            </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Platform Credits: ∞</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">SA</div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info">
+                            <div class="user-name">Super Admin</div>
+                            <div class="user-role">Platform Administrator</div>
+                            <div class="user-status">
+                                <span class="status-dot online"></span>
+                                <span class="status-text">Online</span>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        
+                        <!-- Profile Section -->
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">Profile</div>
+                            <a href="#" class="dropdown-item" onclick="showProfileModal()">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                </svg>
+                                <span>View Profile</span>
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="showEditProfileModal()">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                </svg>
+                                <span>Edit Profile</span>
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="showPreferencesModal()">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                                </svg>
+                                <span>Preferences</span>
+                            </a>
+                        </div>
+                        
+                        <!-- Account Section -->
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">Account</div>
+                            <a href="#" class="dropdown-item" onclick="showSecurityModal()">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10z"/>
+                                </svg>
+                            <span>Security & 2FA</span>
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="showBillingModal()">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/>
+                                </svg>
+                                <span>Billing & Plans</span>
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="showNotificationsModal()">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                                </svg>
+                                <span>Notifications</span>
+                            </a>
+                        </div>
+                        
+                        <!-- Support Section -->
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">Support</div>
+                            <a href="#" class="dropdown-item" onclick="showHelpModal()">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.25-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+                                </svg>
+                                <span>Help & Support</span>
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="showFeedbackModal()">
+                                <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/>
+                                </svg>
+                                <span>Send Feedback</span>
+                            </a>
+                        </div>
+                        
+                        <div class="dropdown-divider"></div>
+                        
+                        <!-- Sign Out -->
+                        <a href="../../index.html" class="dropdown-item dropdown-item-danger">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                            </svg>
+                            <span>Sign Out</span>
+                        </a>
+                    </div>
+                </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+            </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <div class="logo-text">
+                            <div class="logo-title">Air-Gapped AI</div>
+                            <div class="logo-subtitle">ADMIN PORTAL</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav class="sidebar-nav">
+
+                    <!-- Main Navigation Section -->
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item">
+                                <a href="../01-Main-Navigation/admin-portal.html" class="nav-link">
+                                    <i class="fas fa-tachometer-alt nav-icon"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../01-Main-Navigation/alerts.html" class="nav-link">
+                                    <i class="fas fa-bell nav-icon"></i>
+                                    <span>Alerts & Notifications</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../01-Main-Navigation/system-health.html" class="nav-link">
+                                    <i class="fas fa-heartbeat nav-icon"></i>
+                                    <span>System Health</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- User & Access Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>User & Access Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="iam.html" class="nav-link">
+                                    <i class="fas fa-users nav-icon"></i>
+                                    <span>Identity & Access Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="rbac-management.html" class="nav-link">
+                                    <i class="fas fa-shield-alt nav-icon"></i>
+                                    <span>RBAC Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="team-management.html" class="nav-link">
+                                    <i class="fas fa-user-friends nav-icon"></i>
+                                    <span>Team Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="super-admin-dashboard.html" class="nav-link active">
+                                    <i class="fas fa-crown nav-icon"></i>
+                                    <span>Super Admin Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Actions Section -->
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item">
+                                <a href="../../index.html" class="nav-link">
+                                    <i class="fas fa-external-link-alt nav-icon"></i>
+                                    <span>Exit Admin</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <a href="#" class="breadcrumb-link">Admin Portal</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-current">Super Admin Dashboard</span>
+                </nav>
+
+            <!-- Notification Banner -->
+            <div class="notification-banner success">
+                <div class="notification-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+            </div>
+                <div class="notification-content">
+                    <div class="notification-title">System Status</div>
+                    <div class="notification-message">All systems operational. Platform running at 99.9% uptime.</div>
+            </div>
+                <button class="notification-close" onclick="this.parentElement.style.display='none'">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Page Actions -->
+            <div class="page-actions">
+                <button class="btn btn-primary" onclick="openModal('addNewAdminModal')">
+                    <i class="fas fa-plus"></i>
+                    Add New Admin
+                </button>
+                <button class="btn btn-secondary" onclick="openModal('viewReportsModal')">
+                    <i class="fas fa-chart-bar"></i>
+                    View Reports
+                </button>
+                <button class="btn btn-secondary" onclick="openModal('systemHealthModal')">
+                    <i class="fas fa-heartbeat"></i>
+                    System Health
+                </button>
+        </div>
+
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <div class="quick-stat">
+                    <div class="quick-stat-value">47</div>
+                    <div class="quick-stat-label">Active Customers</div>
+                    <div class="quick-stat-change positive">+12% this month</div>
+                    </div>
+                <div class="quick-stat">
+                    <div class="quick-stat-value">3</div>
+                    <div class="quick-stat-label">AI Systems</div>
+                    <div class="quick-stat-change positive">All operational</div>
+                </div>
+                <div class="quick-stat">
+                    <div class="quick-stat-value">99.9%</div>
+                    <div class="quick-stat-label">Platform Uptime</div>
+                    <div class="quick-stat-change positive">Excellent</div>
+                    </div>
+                <div class="quick-stat">
+                    <div class="quick-stat-value">$127K</div>
+                    <div class="quick-stat-label">Monthly Revenue</div>
+                    <div class="quick-stat-change positive">+8% growth</div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <div class="content-section">
+                    <h2>Platform Administration Dashboard</h2>
+                    <p>Complete oversight of Air-Gapped AI Platform • System Administrator Access</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-server"></i>
+                    </div>
+                            <div class="stat-content">
+                                <h3>AI Systems</h3>
+                                <div class="stat-value">3 Active</div>
+                                <div class="stat-subtitle">2.1 Latest Version</div>
+                </div>
+                    </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-database"></i>
+                    </div>
+                            <div class="stat-content">
+                                <h3>Data Storage</h3>
+                                <div class="stat-value">2.4 TB</div>
+                                <div class="stat-subtitle">85% Capacity</div>
+                </div>
+            </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                            <div class="stat-content">
+                                <h3>Security Status</h3>
+                                <div class="stat-value">Secure</div>
+                                <div class="stat-subtitle">All systems protected</div>
+                </div>
+                    </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Active Users</h3>
+                                <div class="stat-value">1,247</div>
+                                <div class="stat-subtitle">+23 this week</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Customer Management Section -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-users"></i> Customer Management</h3>
+                        <button class="btn btn-sm btn-primary">View All Customers</button>
+                    </div>
+                    
+        <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h4>Recent Customer Activity</h4>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon success">
+                                        <i class="fas fa-user-plus"></i>
+                </div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">New Customer Onboarded</div>
+                                        <div class="activity-subtitle">TechCorp Solutions • 2 hours ago</div>
+                        </div>
+                        </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon warning">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Support Ticket Created</div>
+                                        <div class="activity-subtitle">DataFlow Inc • 4 hours ago</div>
+                        </div>
+                        </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon info">
+                                        <i class="fas fa-credit-card"></i>
+                    </div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Payment Processed</div>
+                                        <div class="activity-subtitle">SecureNet Ltd • 6 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                        <div class="dashboard-card">
+                            <h4>Customer Distribution</h4>
+                            <div class="distribution-chart">
+                                <div class="chart-item">
+                                    <div class="chart-label">Enterprise</div>
+                                    <div class="chart-bar">
+                                        <div class="chart-fill" style="width: 75%"></div>
+                </div>
+                                    <div class="chart-value">35 customers</div>
+                        </div>
+                                <div class="chart-item">
+                                    <div class="chart-label">Professional</div>
+                                    <div class="chart-bar">
+                                        <div class="chart-fill" style="width: 60%"></div>
+                        </div>
+                                    <div class="chart-value">28 customers</div>
+                    </div>
+                                <div class="chart-item">
+                                    <div class="chart-label">Standard</div>
+                                    <div class="chart-bar">
+                                        <div class="chart-fill" style="width: 40%"></div>
+                        </div>
+                                    <div class="chart-value">12 customers</div>
+                        </div>
+                    </div>
+                        </div>
+                        </div>
+                    </div>
+
+                <!-- System Monitoring Section -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-chart-line"></i> System Monitoring</h3>
+                        <button class="btn btn-sm btn-secondary">View Detailed Metrics</button>
+            </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h4>AI System Performance</h4>
+                            <div class="performance-metrics">
+                                <div class="metric-item">
+                                    <div class="metric-label">Stella AI Core</div>
+                                    <div class="metric-value">98.5%</div>
+                                    <div class="metric-status success">Optimal</div>
+                </div>
+                                <div class="metric-item">
+                                    <div class="metric-label">Data Processing Engine</div>
+                                    <div class="metric-value">94.2%</div>
+                                    <div class="metric-status warning">High Load</div>
+                    </div>
+                                <div class="metric-item">
+                                    <div class="metric-label">Security Scanner</div>
+                                    <div class="metric-value">99.1%</div>
+                                    <div class="metric-status success">Optimal</div>
+                    </div>
+                                <div class="metric-item">
+                                    <div class="metric-label">API Gateway</div>
+                                    <div class="metric-value">97.8%</div>
+                                    <div class="metric-status success">Good</div>
+                </div>
+            </div>
+                        </div>
+                
+                        <div class="dashboard-card">
+                            <h4>Resource Utilization</h4>
+                            <div class="resource-grid">
+                                <div class="resource-item">
+                                    <div class="resource-icon">
+                                        <i class="fas fa-microchip"></i>
+                    </div>
+                                    <div class="resource-info">
+                                        <div class="resource-label">CPU Usage</div>
+                                        <div class="resource-value">67%</div>
+                                        <div class="resource-bar">
+                                            <div class="resource-fill" style="width: 67%"></div>
+                        </div>
+                        </div>
+                        </div>
+                                <div class="resource-item">
+                                    <div class="resource-icon">
+                                        <i class="fas fa-memory"></i>
+                    </div>
+                                    <div class="resource-info">
+                                        <div class="resource-label">Memory</div>
+                                        <div class="resource-value">82%</div>
+                                        <div class="resource-bar">
+                                            <div class="resource-fill warning" style="width: 82%"></div>
+                    </div>
+                            </div>
+                        </div>
+                                <div class="resource-item">
+                                    <div class="resource-icon">
+                                        <i class="fas fa-hdd"></i>
+                            </div>
+                                    <div class="resource-info">
+                                        <div class="resource-label">Storage</div>
+                                        <div class="resource-value">45%</div>
+                                        <div class="resource-bar">
+                                            <div class="resource-fill" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    </div>
+                                <div class="resource-item">
+                                    <div class="resource-icon">
+                                        <i class="fas fa-network-wired"></i>
+                        </div>
+                                    <div class="resource-info">
+                                        <div class="resource-label">Network</div>
+                                        <div class="resource-value">23%</div>
+                                        <div class="resource-bar">
+                                            <div class="resource-fill" style="width: 23%"></div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                        </div>
+                        </div>
+                    </div>
+
+                <!-- Security & Analytics Section -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-shield-alt"></i> Security & Analytics</h3>
+                        <button class="btn btn-sm btn-secondary">Security Dashboard</button>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h4>Security Events (Last 24h)</h4>
+                            <div class="security-events">
+                                <div class="event-item">
+                                    <div class="event-icon success">
+                                        <i class="fas fa-check-circle"></i>
+                            </div>
+                                    <div class="event-content">
+                                        <div class="event-title">Authentication Successful</div>
+                                        <div class="event-time">2 minutes ago</div>
+                        </div>
+                                    <div class="event-status success">Normal</div>
+                    </div>
+                                <div class="event-item">
+                                    <div class="event-icon warning">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                                    <div class="event-content">
+                                        <div class="event-title">Failed Login Attempt</div>
+                                        <div class="event-time">15 minutes ago</div>
+                        </div>
+                                    <div class="event-status warning">Blocked</div>
+                        </div>
+                                <div class="event-item">
+                                    <div class="event-icon info">
+                                        <i class="fas fa-info-circle"></i>
+                        </div>
+                                    <div class="event-content">
+                                        <div class="event-title">Data Backup Completed</div>
+                                        <div class="event-time">1 hour ago</div>
+                    </div>
+                                    <div class="event-status info">Scheduled</div>
+                            </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <h4>Platform Analytics</h4>
+                            <div class="analytics-grid">
+                                <div class="analytics-item">
+                                    <div class="analytics-label">API Requests</div>
+                                    <div class="analytics-value">2.4M</div>
+                                    <div class="analytics-change positive">+15%</div>
+                            </div>
+                                <div class="analytics-item">
+                                    <div class="analytics-label">Data Processed</div>
+                                    <div class="analytics-value">847 GB</div>
+                                    <div class="analytics-change positive">+8%</div>
+                            </div>
+                                <div class="analytics-item">
+                                    <div class="analytics-label">Response Time</div>
+                                    <div class="analytics-value">142ms</div>
+                                    <div class="analytics-change negative">+5ms</div>
+                        </div>
+                                <div class="analytics-item">
+                                    <div class="analytics-label">Error Rate</div>
+                                    <div class="analytics-value">0.02%</div>
+                                    <div class="analytics-change positive">-0.01%</div>
+                        </div>
+                        </div>
+                        </div>
+                            </div>
+                            </div>
+
+                <!-- Billing & Revenue Section -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-dollar-sign"></i> Billing & Revenue</h3>
+                        <button class="btn btn-sm btn-primary">Financial Reports</button>
+                        </div>
+                        
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h4>Revenue Overview</h4>
+                            <div class="revenue-stats">
+                                <div class="revenue-item">
+                                    <div class="revenue-label">Monthly Recurring Revenue</div>
+                                    <div class="revenue-value">$127,450</div>
+                                    <div class="revenue-change positive">+12.5%</div>
+                                </div>
+                                <div class="revenue-item">
+                                    <div class="revenue-label">Annual Contract Value</div>
+                                    <div class="revenue-value">$1.52M</div>
+                                    <div class="revenue-change positive">+18.3%</div>
+                                </div>
+                                <div class="revenue-item">
+                                    <div class="revenue-label">Average Revenue Per User</div>
+                                    <div class="revenue-value">$2,710</div>
+                                    <div class="revenue-change positive">+5.2%</div>
+                            </div>
+                        </div>
+                    </div>
+                        
+                        <div class="dashboard-card">
+                            <h4>Recent Transactions</h4>
+                            <div class="transaction-list">
+                                <div class="transaction-item">
+                                    <div class="transaction-icon">
+                                        <i class="fas fa-credit-card"></i>
+                        </div>
+                                    <div class="transaction-content">
+                                        <div class="transaction-title">Enterprise Plan - TechCorp</div>
+                                        <div class="transaction-date">Today, 2:30 PM</div>
+                            </div>
+                                    <div class="transaction-amount">$4,500</div>
+                        </div>
+                                <div class="transaction-item">
+                                    <div class="transaction-icon">
+                                        <i class="fas fa-credit-card"></i>
+                                    </div>
+                                    <div class="transaction-content">
+                                        <div class="transaction-title">Professional Plan - DataFlow</div>
+                                        <div class="transaction-date">Today, 1:15 PM</div>
+                                </div>
+                                    <div class="transaction-amount">$1,200</div>
+                            </div>
+                                <div class="transaction-item">
+                                    <div class="transaction-icon">
+                                        <i class="fas fa-credit-card"></i>
+                        </div>
+                                    <div class="transaction-content">
+                                        <div class="transaction-title">Standard Plan - SecureNet</div>
+                                        <div class="transaction-date">Today, 11:45 AM</div>
+                    </div>
+                                    <div class="transaction-amount">$500</div>
+                        </div>
+                                </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                                    </div>
+        </main>
+                                </div>
+
+    <!-- Modals -->
+    <div id="addNewAdminModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Administrator</h3>
+                <button class="close" onclick="closeModal('addNewAdminModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addAdminForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="adminName" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="adminEmail" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Admin Level</label>
+                        <select id="adminLevel" class="form-select" required>
+                            <option value="">Select level...</option>
+                            <option value="super">Super Administrator</option>
+                            <option value="system">System Administrator</option>
+                            <option value="platform">Platform Administrator</option>
+                            <option value="support">Support Administrator</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Department</label>
+                        <select id="adminDepartment" class="form-select" required>
+                            <option value="">Select department...</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="operations">Operations</option>
+                            <option value="security">Security</option>
+                            <option value="support">Support</option>
+                            <option value="finance">Finance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Permissions</label>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; max-height: 200px; overflow-y: auto; border: 1px solid var(--border-light); padding: 1rem; border-radius: var(--border-radius-sm);">
+                            <label><input type="checkbox" value="user_management"> User Management</label>
+                            <label><input type="checkbox" value="system_config"> System Configuration</label>
+                            <label><input type="checkbox" value="security_policies"> Security Policies</label>
+                            <label><input type="checkbox" value="billing_access"> Billing Access</label>
+                            <label><input type="checkbox" value="analytics_view"> Analytics View</label>
+                            <label><input type="checkbox" value="support_tools"> Support Tools</label>
+                            <label><input type="checkbox" value="audit_logs"> Audit Logs</label>
+                            <label><input type="checkbox" value="backup_restore"> Backup & Restore</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('addNewAdminModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createNewAdmin()">Create Administrator</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="viewReportsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Platform Reports</h3>
+                <button class="close" onclick="closeModal('viewReportsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                    <div class="report-category">
+                        <h4 style="color: var(--primary-color); margin-bottom: 1rem;">System Reports</h4>
+                        <div class="report-list">
+                            <div class="report-item" onclick="generateReport('system-performance')">
+                                <i class="fas fa-server"></i>
+                                <span>System Performance</span>
+                                <button class="btn btn-sm btn-outline">Generate</button>
+                            </div>
+                            <div class="report-item" onclick="generateReport('resource-usage')">
+                                <i class="fas fa-chart-pie"></i>
+                                <span>Resource Usage</span>
+                                <button class="btn btn-sm btn-outline">Generate</button>
+                            </div>
+                            <div class="report-item" onclick="generateReport('security-audit')">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Security Audit</span>
+                                <button class="btn btn-sm btn-outline">Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="report-category">
+                        <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Business Reports</h4>
+                        <div class="report-list">
+                            <div class="report-item" onclick="generateReport('customer-analytics')">
+                                <i class="fas fa-users"></i>
+                                <span>Customer Analytics</span>
+                                <button class="btn btn-sm btn-outline">Generate</button>
+                            </div>
+                            <div class="report-item" onclick="generateReport('revenue-summary')">
+                                <i class="fas fa-dollar-sign"></i>
+                                <span>Revenue Summary</span>
+                                <button class="btn btn-sm btn-outline">Generate</button>
+                            </div>
+                            <div class="report-item" onclick="generateReport('usage-statistics')">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Usage Statistics</span>
+                                <button class="btn btn-sm btn-outline">Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('viewReportsModal')">Close</button>
+                <button class="btn btn-primary" onclick="generateAllReports()">Generate All Reports</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="systemHealthModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">System Health Dashboard</h3>
+                <button class="close" onclick="closeModal('systemHealthModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="health-overview">
+                    <div class="health-status">
+                        <div class="status-indicator success">
+                            <i class="fas fa-check-circle"></i>
+                            <span>All Systems Operational</span>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.5rem;">
+                        <div class="health-metric">
+                            <h4>AI Systems</h4>
+                            <div class="metric-item">
+                                <span>Stella AI Core</span>
+                                <span class="status-success">98.5%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span>Data Processing</span>
+                                <span class="status-warning">94.2%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span>Security Scanner</span>
+                                <span class="status-success">99.1%</span>
+                            </div>
+                        </div>
+                        <div class="health-metric">
+                            <h4>Infrastructure</h4>
+                            <div class="metric-item">
+                                <span>API Gateway</span>
+                                <span class="status-success">97.8%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span>Database</span>
+                                <span class="status-success">99.9%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span>Load Balancer</span>
+                                <span class="status-success">100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('systemHealthModal')">Close</button>
+                <button class="btn btn-warning" onclick="runSystemDiagnostics()">Run Diagnostics</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Theme Toggle Functionality
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Initialize theme from localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', savedTheme);
+            initializeUserMenu();
+        });
+
+        // User Menu Toggle
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Initialize User Menu
+        function initializeUserMenu() {
+            const userAvatar = document.querySelector('.user-avatar');
+            const dropdown = document.getElementById('userDropdown');
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!userAvatar.contains(event.target) && !dropdown.contains(event.target)) {
+                    dropdown.classList.remove('show');
+                }
+            });
+        }
+
+        // Content Display Function
+        function showContent(section) {
+            showNotification(`Loading ${section.replace('-', ' ')} content...`, 'info');
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'flex';
+                document.body.classList.add('modal-open');
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.classList.remove('modal-open');
+            }
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                closeModal(event.target.id);
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const openModal = document.querySelector('.modal[style*="flex"]');
+                if (openModal) {
+                    closeModal(openModal.id);
+                }
+            }
+        });
+
+        // Admin Management Functions
+        function createNewAdmin() {
+            const name = document.getElementById('adminName').value;
+            const email = document.getElementById('adminEmail').value;
+            const level = document.getElementById('adminLevel').value;
+            const department = document.getElementById('adminDepartment').value;
+            const permissions = Array.from(document.querySelectorAll('#addAdminForm input[type="checkbox"]:checked'))
+                                   .map(cb => cb.value);
+            
+            if (name && email && level && department) {
+                showNotification(`Administrator ${name} has been created successfully with ${permissions.length} permissions`, 'success');
+                closeModal('addNewAdminModal');
+                document.getElementById('addAdminForm').reset();
+            } else {
+                showNotification('Please fill in all required fields', 'warning');
+            }
+        }
+
+        // Report Functions
+        function generateReport(reportType) {
+            const reportData = {
+                'system-performance': {
+                    name: 'System Performance Report',
+                    data: {
+                        cpu_usage: '67%',
+                        memory_usage: '82%',
+                        disk_usage: '45%',
+                        network_usage: '23%',
+                        uptime: '99.9%',
+                        response_time: '142ms'
+                    }
+                },
+                'resource-usage': {
+                    name: 'Resource Usage Report',
+                    data: {
+                        total_cpu: '67%',
+                        total_memory: '82%',
+                        total_storage: '45%',
+                        total_network: '23%',
+                        peak_usage: '89%',
+                        average_usage: '54%'
+                    }
+                },
+                'security-audit': {
+                    name: 'Security Audit Report',
+                    data: {
+                        total_events: '1,247',
+                        failed_logins: '23',
+                        blocked_ips: '5',
+                        security_score: '98/100',
+                        last_scan: '2 hours ago',
+                        vulnerabilities: '0'
+                    }
+                },
+                'customer-analytics': {
+                    name: 'Customer Analytics Report',
+                    data: {
+                        total_customers: '47',
+                        active_customers: '42',
+                        new_customers: '5',
+                        churn_rate: '2.1%',
+                        satisfaction_score: '4.8/5',
+                        support_tickets: '12'
+                    }
+                },
+                'revenue-summary': {
+                    name: 'Revenue Summary Report',
+                    data: {
+                        monthly_revenue: '$127,450',
+                        annual_revenue: '$1.52M',
+                        growth_rate: '+12.5%',
+                        arpu: '$2,710',
+                        churn_revenue: '$2,400',
+                        new_revenue: '$15,200'
+                    }
+                },
+                'usage-statistics': {
+                    name: 'Usage Statistics Report',
+                    data: {
+                        api_requests: '2.4M',
+                        data_processed: '847 GB',
+                        active_users: '1,247',
+                        peak_concurrent: '89',
+                        average_session: '24 minutes',
+                        feature_usage: '78%'
+                    }
+                }
+            };
+
+            const report = reportData[reportType];
+            if (report) {
+                // Simulate report generation
+                showNotification(`Generating ${report.name}...`, 'info');
+                
+                setTimeout(() => {
+                    // Create and download report
+                    const reportContent = {
+                        report_name: report.name,
+                        generated_at: new Date().toISOString(),
+                        data: report.data
+                    };
+                    
+                    const blob = new Blob([JSON.stringify(reportContent, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${reportType}-report.json`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    
+                    showNotification(`${report.name} has been generated and downloaded`, 'success');
+                }, 2000);
+            }
+        }
+
+        function generateAllReports() {
+            showNotification('Generating all reports... This may take a few minutes.', 'info');
+            
+            setTimeout(() => {
+                const allReportsData = {
+                    generated_at: new Date().toISOString(),
+                    reports: [
+                        'System Performance Report',
+                        'Resource Usage Report', 
+                        'Security Audit Report',
+                        'Customer Analytics Report',
+                        'Revenue Summary Report',
+                        'Usage Statistics Report'
+                    ],
+                    summary: {
+                        total_reports: 6,
+                        generation_time: '2.3 seconds',
+                        file_size: '1.2 MB'
+                    }
+                };
+                
+                const blob = new Blob([JSON.stringify(allReportsData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'all-reports-bundle.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showNotification('All reports have been generated and downloaded as a bundle', 'success');
+            }, 3000);
+        }
+
+        // System Health Functions
+        function runSystemDiagnostics() {
+            showNotification('Running comprehensive system diagnostics...', 'info');
+            
+            setTimeout(() => {
+                const diagnosticsResults = {
+                    timestamp: new Date().toISOString(),
+                    overall_status: 'HEALTHY',
+                    checks_performed: [
+                        { name: 'AI Core Systems', status: 'PASS', details: 'All AI systems operational' },
+                        { name: 'Database Connectivity', status: 'PASS', details: 'All databases responding normally' },
+                        { name: 'Network Infrastructure', status: 'PASS', details: 'Network latency within normal range' },
+                        { name: 'Security Services', status: 'PASS', details: 'All security services active' },
+                        { name: 'Backup Systems', status: 'PASS', details: 'Backup systems functioning correctly' },
+                        { name: 'Load Balancers', status: 'PASS', details: 'Load balancing working optimally' }
+                    ],
+                    recommendations: [
+                        'Consider scaling Data Processing Engine due to high load',
+                        'Schedule maintenance window for next week',
+                        'Monitor memory usage trends'
+                    ]
+                };
+                
+                const blob = new Blob([JSON.stringify(diagnosticsResults, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'system-diagnostics-report.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showNotification('System diagnostics completed successfully. Report downloaded.', 'success');
+            }, 4000);
+        }
+
+        // Profile Modal Functions
+        function showProfileModal() {
+            showNotification('Profile modal opened', 'info');
+        }
+
+        function showEditProfileModal() {
+            showNotification('Edit profile modal opened', 'info');
+        }
+
+        function showPreferencesModal() {
+            showNotification('Preferences modal opened', 'info');
+        }
+
+        function showSecurityModal() {
+            showNotification('Security modal opened', 'info');
+        }
+
+        function showBillingModal() {
+            showNotification('Billing modal opened', 'info');
+        }
+
+        function showNotificationsModal() {
+            showNotification('Notifications modal opened', 'info');
+        }
+
+        function showHelpModal() {
+            showNotification('Help modal opened', 'info');
+        }
+
+        function showFeedbackModal() {
+            showNotification('Feedback modal opened', 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                border-radius: var(--border-radius-sm);
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                max-width: 400px;
+                box-shadow: var(--shadow-lg);
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            `;
+            
+            const colors = {
+                success: 'var(--success-color)',
+                error: 'var(--error-color)',
+                warning: 'var(--warning-color)',
+                info: 'var(--info-color)'
+            };
+            notification.style.backgroundColor = colors[type] || colors.info;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+    
+    <!-- Expandable Sidebar JavaScript -->
+    <script src="../expandable-sidebar.js"></script>
+</body>
+</html>

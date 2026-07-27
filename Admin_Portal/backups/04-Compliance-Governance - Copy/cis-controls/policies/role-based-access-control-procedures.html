@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role-Based Access Control Procedures | CIS Control 6 | Air-Gapped AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <style>
+        .policy-container { max-width: 800px; margin: 0 auto; padding: 2rem; background: var(--background-primary); color: var(--text-primary); }
+        .policy-header { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid var(--primary-color); }
+        .policy-title { font-size: 2.5rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem; }
+        .policy-subtitle { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 1rem; }
+        .policy-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .meta-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); }
+        .meta-item i { color: var(--primary-color); }
+        .policy-section { margin-bottom: 2.5rem; }
+        .section-title { font-size: 1.5rem; font-weight: 600; color: var(--primary-color); margin-bottom: 1rem; border-left: 4px solid var(--primary-color); padding-left: 1rem; }
+        .section-content { line-height: 1.6; color: var(--text-primary); }
+        .section-content p { margin-bottom: 1rem; }
+        .section-content ul, .section-content ol { margin-bottom: 1rem; padding-left: 2rem; }
+        .section-content li { margin-bottom: 0.5rem; }
+        .highlight-box { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+        .highlight-box h4 { color: var(--primary-color); margin-bottom: 1rem; }
+        .cis-control-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+        .cis-tag { background: var(--primary-color); color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .procedure-step { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+        .step-number { display: inline-block; background: var(--primary-color); color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; font-weight: 600; margin-right: 1rem; }
+        .step-title { font-weight: 600; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .workflow-diagram { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; text-align: center; }
+        .workflow-step { display: inline-block; background: var(--primary-color); color: white; padding: 0.75rem 1.5rem; border-radius: 6px; margin: 0.5rem; font-weight: 500; }
+        .workflow-arrow { color: var(--primary-color); font-size: 1.5rem; margin: 0 0.5rem; }
+        .role-matrix { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .role-matrix th, .role-matrix td { border: 1px solid var(--border-color); padding: 0.75rem; text-align: left; }
+        .role-matrix th { background: var(--background-secondary); font-weight: 600; color: var(--primary-color); }
+        .role-level { padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .level-read { background: var(--info-color); color: white; }
+        .level-write { background: var(--warning-color); color: white; }
+        .level-admin { background: var(--danger-color); color: white; }
+        .level-full { background: var(--success-color); color: white; }
+    </style>
+</head>
+<body>
+    <div class="policy-container">
+        <!-- Policy Header -->
+        <div class="policy-header">
+            <h1 class="policy-title">Role-Based Access Control Procedures</h1>
+            <p class="policy-subtitle">Step-by-step procedures for implementing and managing role-based access control (RBAC) systems</p>
+            <div class="policy-meta">
+                <div class="meta-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Version 1.4</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Last Updated: March 30, 2024</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-user"></i>
+                    <span>Author: Security Team</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CIS Control 6</span>
+                </div>
+            </div>
+            <div class="cis-control-tags">
+                <span class="cis-tag">6.1</span>
+                <span class="cis-tag">6.2</span>
+                <span class="cis-tag">6.3</span>
+                <span class="cis-tag">6.4</span>
+                <span class="cis-tag">6.5</span>
+                <span class="cis-tag">6.6</span>
+                <span class="cis-tag">6.7</span>
+                <span class="cis-tag">6.8</span>
+            </div>
+        </div>
+
+        <!-- Purpose -->
+        <div class="policy-section">
+            <h2 class="section-title">Purpose</h2>
+            <div class="section-content">
+                <p>These procedures provide detailed step-by-step instructions for implementing and managing role-based access control (RBAC) systems across all enterprise systems and applications. The procedures ensure consistent application of access control policies and compliance with security requirements.</p>
+                <p>These procedures support CIS Control 6 requirements including access control policy establishment, unique passwords, dormant account management, administrator privilege restrictions, account review processes, multi-factor authentication, failed login attempt limits, and privileged access workstations.</p>
+            </div>
+        </div>
+
+        <!-- Scope -->
+        <div class="policy-section">
+            <h2 class="section-title">Scope</h2>
+            <div class="section-content">
+                <p>These procedures apply to all access controls within the organization, including:</p>
+                <ul>
+                    <li>User access to systems and applications</li>
+                    <li>Administrative and privileged access</li>
+                    <li>Network and infrastructure access</li>
+                    <li>Database and data access</li>
+                    <li>Cloud service access</li>
+                    <li>Remote and mobile access</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- RBAC Implementation Workflow -->
+        <div class="policy-section">
+            <h2 class="section-title">RBAC Implementation Workflow</h2>
+            <div class="section-content">
+                <div class="workflow-diagram">
+                    <div class="workflow-step">Role Definition</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">Permission Assignment</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">User Assignment</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">Access Review</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Role Definition Procedures -->
+        <div class="policy-section">
+            <h2 class="section-title">Role Definition Procedures</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Business Role Analysis
+                    </div>
+                    <p>Analyze business functions and identify required roles:</p>
+                    <ul>
+                        <li>Conduct business function analysis</li>
+                        <li>Identify job functions and responsibilities</li>
+                        <li>Map business processes and workflows</li>
+                        <li>Document role requirements and specifications</li>
+                        <li>Validate role definitions with stakeholders</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Role Hierarchy Design
+                    </div>
+                    <p>Design role hierarchy and inheritance structure:</p>
+                    <ul>
+                        <li>Define role hierarchy and relationships</li>
+                        <li>Establish role inheritance rules</li>
+                        <li>Design role composition and aggregation</li>
+                        <li>Document role hierarchy structure</li>
+                        <li>Validate hierarchy with business requirements</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Role Documentation
+                    </div>
+                    <p>Document role definitions and specifications:</p>
+                    <ul>
+                        <li>Create detailed role descriptions</li>
+                        <li>Document role responsibilities and authorities</li>
+                        <li>Define role boundaries and limitations</li>
+                        <li>Establish role naming conventions</li>
+                        <li>Create role documentation and reference materials</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Role Approval and Implementation
+                    </div>
+                    <p>Obtain approval and implement role definitions:</p>
+                    <ul>
+                        <li>Present role definitions to stakeholders</li>
+                        <li>Obtain formal approval from business owners</li>
+                        <li>Implement roles in identity management system</li>
+                        <li>Configure role-based access controls</li>
+                        <li>Document implementation and configuration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Permission Assignment Procedures -->
+        <div class="policy-section">
+            <h2 class="section-title">Permission Assignment Procedures</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Permission Analysis
+                    </div>
+                    <p>Analyze system permissions and access requirements:</p>
+                    <ul>
+                        <li>Inventory system permissions and capabilities</li>
+                        <li>Analyze permission requirements for each role</li>
+                        <li>Identify permission dependencies and relationships</li>
+                        <li>Document permission specifications</li>
+                        <li>Validate permission requirements with role owners</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Permission Mapping
+                    </div>
+                    <p>Map permissions to roles and create permission sets:</p>
+                    <ul>
+                        <li>Create permission sets for each role</li>
+                        <li>Map system permissions to role requirements</li>
+                        <li>Establish permission inheritance rules</li>
+                        <li>Document permission mappings and assignments</li>
+                        <li>Validate permission mappings with business requirements</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Permission Testing
+                    </div>
+                    <p>Test permission assignments and validate functionality:</p>
+                    <ul>
+                        <li>Create test accounts with role assignments</li>
+                        <li>Test permission functionality and access</li>
+                        <li>Validate permission boundaries and restrictions</li>
+                        <li>Document test results and issues</li>
+                        <li>Refine permission assignments based on test results</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Permission Implementation
+                    </div>
+                    <p>Implement permission assignments in production systems:</p>
+                    <ul>
+                        <li>Deploy permission assignments to production</li>
+                        <li>Configure role-based access controls</li>
+                        <li>Validate permission functionality in production</li>
+                        <li>Monitor permission usage and access patterns</li>
+                        <li>Document implementation and configuration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Assignment Procedures -->
+        <div class="policy-section">
+            <h2 class="section-title">User Assignment Procedures</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        User Role Request
+                    </div>
+                    <p>Process user role assignment requests:</p>
+                    <ul>
+                        <li>Receive and validate role assignment requests</li>
+                        <li>Verify user identity and employment status</li>
+                        <li>Assess role assignment requirements and justification</li>
+                        <li>Obtain appropriate approval for role assignment</li>
+                        <li>Document role assignment request and approval</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Role Assignment
+                    </div>
+                    <p>Assign roles to users and configure access:</p>
+                    <ul>
+                        <li>Assign appropriate roles to user accounts</li>
+                        <li>Configure role-based access controls</li>
+                        <li>Set up role inheritance and aggregation</li>
+                        <li>Configure role expiration and review dates</li>
+                        <li>Document role assignments and configurations</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Access Validation
+                    </div>
+                    <p>Validate user access and role functionality:</p>
+                    <ul>
+                        <li>Test user access to assigned systems and applications</li>
+                        <li>Validate role-based permissions and restrictions</li>
+                        <li>Verify access boundaries and limitations</li>
+                        <li>Document access validation results</li>
+                        <li>Address any access issues or problems</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        User Notification
+                    </div>
+                    <p>Notify users of role assignments and access:</p>
+                    <ul>
+                        <li>Send role assignment notifications to users</li>
+                        <li>Provide access instructions and guidelines</li>
+                        <li>Share relevant policies and procedures</li>
+                        <li>Schedule role review and training sessions</li>
+                        <li>Document user notifications and acknowledgments</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Access Review Procedures -->
+        <div class="policy-section">
+            <h2 class="section-title">Access Review Procedures</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Review Schedule and Planning
+                    </div>
+                    <p>Schedule and plan access reviews:</p>
+                    <ul>
+                        <li>Generate access review schedule based on risk levels</li>
+                        <li>Notify role owners and managers of upcoming reviews</li>
+                        <li>Provide review forms and documentation</li>
+                        <li>Set review deadlines and escalation procedures</li>
+                        <li>Document review schedule and notifications</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Access Rights Verification
+                    </div>
+                    <p>Verify current access rights and permissions:</p>
+                    <ul>
+                        <li>Review current user access rights and permissions</li>
+                        <li>Validate access against current job responsibilities</li>
+                        <li>Identify unused or excessive access rights</li>
+                        <li>Document access verification results</li>
+                        <li>Flag accounts requiring access adjustments</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Role Owner Validation
+                    </div>
+                    <p>Validate role ownership and business justification:</p>
+                    <ul>
+                        <li>Confirm role owner identity and employment status</li>
+                        <li>Validate business justification for role access</li>
+                        <li>Verify role usage and activity patterns</li>
+                        <li>Document validation results and findings</li>
+                        <li>Identify roles requiring deprovisioning or modification</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Review Completion and Documentation
+                    </div>
+                    <p>Complete review process and document results:</p>
+                    <ul>
+                        <li>Obtain formal approval from role owners</li>
+                        <li>Document all review findings and decisions</li>
+                        <li>Update role assignments and access controls</li>
+                        <li>Generate review reports and metrics</li>
+                        <li>Schedule follow-up reviews as needed</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Role Matrix -->
+        <div class="policy-section">
+            <h2 class="section-title">Role Matrix</h2>
+            <div class="section-content">
+                <p>Standard role definitions and permission levels:</p>
+                
+                <table class="role-matrix">
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Description</th>
+                            <th>Access Level</th>
+                            <th>Review Frequency</th>
+                            <th>Special Requirements</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Standard User</td>
+                            <td>Regular employee with basic business access</td>
+                            <td><span class="role-level level-read">Read/Write</span></td>
+                            <td>Annual</td>
+                            <td>MFA required</td>
+                        </tr>
+                        <tr>
+                            <td>Power User</td>
+                            <td>Employee with elevated access for specific functions</td>
+                            <td><span class="role-level level-write">Write/Execute</span></td>
+                            <td>Semi-annual</td>
+                            <td>Enhanced monitoring</td>
+                        </tr>
+                        <tr>
+                            <td>Administrator</td>
+                            <td>System administrator with administrative privileges</td>
+                            <td><span class="role-level level-admin">Administrative</span></td>
+                            <td>Quarterly</td>
+                            <td>PAM, session recording</td>
+                        </tr>
+                        <tr>
+                            <td>Super Administrator</td>
+                            <td>Full administrative access to all systems</td>
+                            <td><span class="role-level level-full">Full Access</span></td>
+                            <td>Monthly</td>
+                            <td>JIT access, enhanced monitoring</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tools and Technologies -->
+        <div class="policy-section">
+            <h2 class="section-title">Tools and Technologies</h2>
+            <div class="section-content">
+                <h3>Identity and Access Management (IAM) Systems</h3>
+                <ul>
+                    <li>Microsoft Active Directory and Azure AD</li>
+                    <li>Okta, Ping Identity, and Auth0</li>
+                    <li>IBM Security Identity and Access Management</li>
+                    <li>Oracle Identity and Access Management</li>
+                    <li>Custom RBAC solutions</li>
+                </ul>
+
+                <h3>Role-Based Access Control (RBAC) Tools</h3>
+                <ul>
+                    <li>Microsoft Azure RBAC</li>
+                    <li>AWS IAM Roles and Policies</li>
+                    <li>Google Cloud IAM</li>
+                    <li>Kubernetes RBAC</li>
+                    <li>Custom role management systems</li>
+                </ul>
+
+                <h3>Access Review and Compliance Tools</h3>
+                <ul>
+                    <li>ServiceNow Identity and Access Management</li>
+                    <li>SailPoint IdentityIQ</li>
+                    <li>RSA Identity Governance and Lifecycle</li>
+                    <li>CA Identity Manager</li>
+                    <li>Custom access review solutions</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Roles and Responsibilities -->
+        <div class="policy-section">
+            <h2 class="section-title">Roles and Responsibilities</h2>
+            <div class="section-content">
+                <h3>Identity and Access Management Team</h3>
+                <ul>
+                    <li>Implement and maintain RBAC systems</li>
+                    <li>Conduct role definitions and permission assignments</li>
+                    <li>Perform access reviews and compliance assessments</li>
+                    <li>Provide RBAC training and support</li>
+                    <li>Monitor RBAC compliance and effectiveness</li>
+                </ul>
+
+                <h3>Business Owners and Managers</h3>
+                <ul>
+                    <li>Define business roles and requirements</li>
+                    <li>Approve role assignments and modifications</li>
+                    <li>Participate in access review processes</li>
+                    <li>Validate business justification for access</li>
+                    <li>Ensure compliance with RBAC policies</li>
+                </ul>
+
+                <h3>System Administrators</h3>
+                <ul>
+                    <li>Implement RBAC controls on assigned systems</li>
+                    <li>Follow established RBAC procedures</li>
+                    <li>Report RBAC violations and issues</li>
+                    <li>Participate in access review processes</li>
+                    <li>Maintain system security posture</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Review and Updates -->
+        <div class="policy-section">
+            <h2 class="section-title">Review and Updates</h2>
+            <div class="section-content">
+                <p>These procedures will be reviewed and updated:</p>
+                <ul>
+                    <li>Annually as part of the access control policy review</li>
+                    <li>When new systems or technologies are introduced</li>
+                    <li>Following significant security incidents</li>
+                    <li>When regulatory requirements change</li>
+                    <li>Based on lessons learned from RBAC implementation</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- References -->
+        <div class="policy-section">
+            <h2 class="section-title">References</h2>
+            <div class="section-content">
+                <ul>
+                    <li>Access Control Policy v1.5</li>
+                    <li>CIS Controls v8 - Control 6: Access Control Management</li>
+                    <li>NIST SP 800-53: Security and Privacy Controls for Federal Information Systems</li>
+                    <li>ISO/IEC 27001: Information Security Management Systems</li>
+                    <li>NIST SP 800-63: Digital Identity Guidelines</li>
+                    <li>Organizational Identity and Access Management Policy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+

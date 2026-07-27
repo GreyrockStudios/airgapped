@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy Version Control | CIS Controls | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    
+    <style>
+        .version-control-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .version-control-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .version-control-description {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .version-timeline {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+        }
+        
+        .timeline-item:hover {
+            background: var(--background-hover);
+        }
+        
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+        
+        .version-badge {
+            background: var(--accent-primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-right: 1rem;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .version-info {
+            flex: 1;
+        }
+        
+        .version-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .version-meta {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .version-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-version {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-version.btn-view {
+            background: var(--accent-primary);
+            color: white;
+        }
+        
+        .btn-version.btn-compare {
+            background: var(--background-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-version.btn-download {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .btn-version:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .comparison-view {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            display: none;
+        }
+        
+        .comparison-view.show {
+            display: block;
+        }
+        
+        .comparison-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .comparison-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .comparison-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .comparison-panel {
+            background: var(--background-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+        }
+        
+        .comparison-panel h4 {
+            margin: 0 0 1rem 0;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+        
+        .diff-content {
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            color: var(--text-secondary);
+        }
+        
+        .diff-added {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--success-color);
+        }
+        
+        .diff-removed {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error-color);
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+        
+        .filter-select {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="breadcrumb">
+                    <a href="../compliance-dashboard.html">Compliance</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <a href="cis-controls.html">CIS Controls</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span>Policy Version Control</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-menu">
+                    <div class="user-avatar" onclick="toggleUserMenu()">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="../profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="../settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="../logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav class="app-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>CIS Controls</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="cis-controls.html"><i class="fas fa-shield-alt"></i> Overview</a></li>
+                <li><a href="document-management.html"><i class="fas fa-file-alt"></i> Document Management</a></li>
+                <li class="active"><a href="policy-version-control.html"><i class="fas fa-code-branch"></i> Version Control</a></li>
+                <li><a href="policy-assignment.html"><i class="fas fa-link"></i> Policy Assignment</a></li>
+                <li><a href="compliance-tracking.html"><i class="fas fa-chart-line"></i> Compliance Tracking</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="version-control-header">
+                <h1 class="version-control-title">Policy Version Control</h1>
+                <p class="version-control-description">
+                    Track and manage all policy versions with comprehensive change history, comparison tools, and audit trails for CIS Controls compliance.
+                </p>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Total Policy Versions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">18</div>
+                    <div class="stat-label">Active Controls</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">Recent Changes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Version Integrity</div>
+                </div>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="filter-controls">
+                <select class="filter-select" id="controlFilter">
+                    <option value="">All Controls</option>
+                    <option value="1">Control 1 - Asset Inventory</option>
+                    <option value="2">Control 2 - Software Inventory</option>
+                    <option value="3">Control 3 - Data Protection</option>
+                    <option value="4">Control 4 - Secure Configuration</option>
+                    <option value="5">Control 5 - Account Management</option>
+                    <option value="6">Control 6 - Access Control</option>
+                    <option value="7">Control 7 - Vulnerability Management</option>
+                    <option value="8">Control 8 - Audit Log Management</option>
+                    <option value="9">Control 9 - Email & Web Protection</option>
+                    <option value="10">Control 10 - Malware Defenses</option>
+                    <option value="11">Control 11 - Data Recovery</option>
+                    <option value="12">Control 12 - Network Infrastructure</option>
+                    <option value="13">Control 13 - Network Monitoring</option>
+                    <option value="14">Control 14 - Security Awareness</option>
+                    <option value="15">Control 15 - Service Provider</option>
+                    <option value="16">Control 16 - Application Security</option>
+                    <option value="17">Control 17 - Incident Response</option>
+                    <option value="18">Control 18 - Penetration Testing</option>
+                </select>
+                <select class="filter-select" id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="current">Current</option>
+                    <option value="archived">Archived</option>
+                    <option value="draft">Draft</option>
+                </select>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search policies...">
+            </div>
+
+            <!-- Version Timeline -->
+            <div class="version-timeline">
+                <h3 style="margin: 0 0 1.5rem 0; color: var(--text-primary);">Version History</h3>
+                
+                <div class="timeline-item">
+                    <div class="version-badge">v2.4</div>
+                    <div class="version-info">
+                        <div class="version-title">Incident Response Policy</div>
+                        <div class="version-meta">Control 17 • Updated by John Smith • 2 hours ago</div>
+                    </div>
+                    <div class="version-actions">
+                        <button class="btn-version btn-view" onclick="viewVersion('incident-response-policy', '2.4')">View</button>
+                        <button class="btn-version btn-compare" onclick="compareVersions('incident-response-policy', '2.4', '2.3')">Compare</button>
+                        <button class="btn-version btn-download" onclick="downloadVersion('incident-response-policy', '2.4')">Download</button>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="version-badge">v2.3</div>
+                    <div class="version-info">
+                        <div class="version-title">Application Security Policy</div>
+                        <div class="version-meta">Control 16 • Updated by Sarah Johnson • 1 day ago</div>
+                    </div>
+                    <div class="version-actions">
+                        <button class="btn-version btn-view" onclick="viewVersion('application-security-policy', '2.3')">View</button>
+                        <button class="btn-version btn-compare" onclick="compareVersions('application-security-policy', '2.3', '2.2')">Compare</button>
+                        <button class="btn-version btn-download" onclick="downloadVersion('application-security-policy', '2.3')">Download</button>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="version-badge">v2.2</div>
+                    <div class="version-info">
+                        <div class="version-title">Network Infrastructure Policy</div>
+                        <div class="version-meta">Control 12 • Updated by Mike Chen • 2 days ago</div>
+                    </div>
+                    <div class="version-actions">
+                        <button class="btn-version btn-view" onclick="viewVersion('network-infrastructure-policy', '2.2')">View</button>
+                        <button class="btn-version btn-compare" onclick="compareVersions('network-infrastructure-policy', '2.2', '2.1')">Compare</button>
+                        <button class="btn-version btn-download" onclick="downloadVersion('network-infrastructure-policy', '2.2')">Download</button>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="version-badge">v2.1</div>
+                    <div class="version-info">
+                        <div class="version-title">Security Awareness Policy</div>
+                        <div class="version-meta">Control 14 • Updated by Lisa Wang • 3 days ago</div>
+                    </div>
+                    <div class="version-actions">
+                        <button class="btn-version btn-view" onclick="viewVersion('security-awareness-policy', '2.1')">View</button>
+                        <button class="btn-version btn-compare" onclick="compareVersions('security-awareness-policy', '2.1', '2.0')">Compare</button>
+                        <button class="btn-version btn-download" onclick="downloadVersion('security-awareness-policy', '2.1')">Download</button>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="version-badge">v2.0</div>
+                    <div class="version-info">
+                        <div class="version-title">Data Recovery Policy</div>
+                        <div class="version-meta">Control 11 • Updated by David Brown • 1 week ago</div>
+                    </div>
+                    <div class="version-actions">
+                        <button class="btn-version btn-view" onclick="viewVersion('data-recovery-policy', '2.0')">View</button>
+                        <button class="btn-version btn-compare" onclick="compareVersions('data-recovery-policy', '2.0', '1.9')">Compare</button>
+                        <button class="btn-version btn-download" onclick="downloadVersion('data-recovery-policy', '2.0')">Download</button>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="version-badge">v1.9</div>
+                    <div class="version-info">
+                        <div class="version-title">Network Monitoring Policy</div>
+                        <div class="version-meta">Control 13 • Updated by Alex Rodriguez • 1 week ago</div>
+                    </div>
+                    <div class="version-actions">
+                        <button class="btn-version btn-view" onclick="viewVersion('network-monitoring-policy', '1.9')">View</button>
+                        <button class="btn-version btn-compare" onclick="compareVersions('network-monitoring-policy', '1.9', '1.8')">Compare</button>
+                        <button class="btn-version btn-download" onclick="downloadVersion('network-monitoring-policy', '1.9')">Download</button>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="version-badge">v1.8</div>
+                    <div class="version-info">
+                        <div class="version-title">Web Browser Security Policy</div>
+                        <div class="version-meta">Control 9 • Updated by Emma Davis • 2 weeks ago</div>
+                    </div>
+                    <div class="version-actions">
+                        <button class="btn-version btn-view" onclick="viewVersion('web-browser-security-policy', '1.8')">View</button>
+                        <button class="btn-version btn-compare" onclick="compareVersions('web-browser-security-policy', '1.8', '1.7')">Compare</button>
+                        <button class="btn-version btn-download" onclick="downloadVersion('web-browser-security-policy', '1.8')">Download</button>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="version-badge">v2.3</div>
+                    <div class="version-info">
+                        <div class="version-title">Malware Defense Policy</div>
+                        <div class="version-meta">Control 10 • Updated by Tom Wilson • 2 weeks ago</div>
+                    </div>
+                    <div class="version-actions">
+                        <button class="btn-version btn-view" onclick="viewVersion('malware-defense-policy', '2.3')">View</button>
+                        <button class="btn-version btn-compare" onclick="compareVersions('malware-defense-policy', '2.3', '2.2')">Compare</button>
+                        <button class="btn-version btn-download" onclick="downloadVersion('malware-defense-policy', '2.3')">Download</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison View -->
+            <div class="comparison-view" id="comparisonView">
+                <div class="comparison-header">
+                    <h3 class="comparison-title">Version Comparison</h3>
+                    <button class="btn-version btn-compare" onclick="closeComparison()">Close</button>
+                </div>
+                <div class="comparison-content">
+                    <div class="comparison-panel">
+                        <h4>Version 2.4 (Current)</h4>
+                        <div class="diff-content" id="currentVersion">
+                            <!-- Current version content will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="comparison-panel">
+                        <h4>Version 2.3 (Previous)</h4>
+                        <div class="diff-content" id="previousVersion">
+                            <!-- Previous version content will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // Sidebar toggle function
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('collapsed');
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Version Control Functions
+        function viewVersion(policyId, version) {
+            showNotification(`Opening version ${version} of ${policyId}`, 'info');
+            // In a real implementation, this would open the policy viewer
+            window.open(`policies/${policyId}-v${version}.html`, '_blank');
+        }
+
+        function downloadVersion(policyId, version) {
+            showNotification(`Downloading version ${version} of ${policyId}`, 'info');
+            
+            // Simulate file download
+            const content = `Policy: ${policyId}\nVersion: ${version}\nDownloaded: ${new Date().toISOString()}`;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${policyId}-v${version}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            setTimeout(() => {
+                showNotification(`Version ${version} downloaded successfully`, 'success');
+            }, 1000);
+        }
+
+        function compareVersions(policyId, version1, version2) {
+            showNotification(`Comparing versions ${version1} and ${version2} of ${policyId}`, 'info');
+            
+            // Show comparison view
+            const comparisonView = document.getElementById('comparisonView');
+            comparisonView.classList.add('show');
+            
+            // Simulate version content
+            const currentContent = `Policy: ${policyId}\nVersion: ${version1}\n\n1. Introduction\nThis policy establishes guidelines for ${policyId}.\n\n2. Scope\nThis policy applies to all systems and personnel.\n\n3. Requirements\n- Implement security controls\n- Regular monitoring\n- Incident response procedures\n\n4. Responsibilities\n- IT Security Team: Implementation\n- Management: Oversight\n- Users: Compliance`;
+            
+            const previousContent = `Policy: ${policyId}\nVersion: ${version2}\n\n1. Introduction\nThis policy establishes guidelines for ${policyId}.\n\n2. Scope\nThis policy applies to all systems.\n\n3. Requirements\n- Implement security controls\n- Regular monitoring\n\n4. Responsibilities\n- IT Security Team: Implementation\n- Management: Oversight`;
+            
+            document.getElementById('currentVersion').textContent = currentContent;
+            document.getElementById('previousVersion').textContent = previousContent;
+            
+            // Scroll to comparison view
+            comparisonView.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeComparison() {
+            const comparisonView = document.getElementById('comparisonView');
+            comparisonView.classList.remove('show');
+        }
+
+        // Filter functions
+        function filterVersions() {
+            const controlFilter = document.getElementById('controlFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            const searchInput = document.getElementById('searchInput').value.toLowerCase();
+            
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            timelineItems.forEach(item => {
+                const title = item.querySelector('.version-title').textContent.toLowerCase();
+                const meta = item.querySelector('.version-meta').textContent.toLowerCase();
+                
+                let show = true;
+                
+                if (controlFilter && !meta.includes(`control ${controlFilter}`)) {
+                    show = false;
+                }
+                
+                if (searchInput && !title.includes(searchInput) && !meta.includes(searchInput)) {
+                    show = false;
+                }
+                
+                item.style.display = show ? 'flex' : 'none';
+            });
+        }
+
+        // Event listeners for filters
+        document.getElementById('controlFilter').addEventListener('change', filterVersions);
+        document.getElementById('statusFilter').addEventListener('change', filterVersions);
+        document.getElementById('searchInput').addEventListener('input', filterVersions);
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

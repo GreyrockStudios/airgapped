@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINTRAC Business Relationships | Air-Gapped AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin-portal-styles.css">
+    <style>
+        .relationship-header { background: linear-gradient(135deg, var(--primary-color), var(--accent-primary)); color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; }
+        .relationship-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .relationship-subtitle { font-size: 1.25rem; color: rgba(255,255,255,0.95); margin-bottom: 1rem; line-height: 1.5; }
+        .relationship-badge { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.875rem; font-weight: 600; }
+        .relationship-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .stat-label { color: var(--text-secondary); font-size: 0.875rem; }
+        .relationship-tabs { display: flex; background: var(--background-secondary); border-radius: 8px; padding: 0.25rem; margin-bottom: 2rem; border: 1px solid var(--border-color); }
+        .tab-button { flex: 1; padding: 0.75rem 1rem; background: transparent; border: none; color: var(--text-secondary); font-weight: 500; border-radius: 6px; cursor: pointer; transition: all 0.2s ease; }
+        .tab-button.active { background: var(--primary-color); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .relationship-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .relationship-card { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .relationship-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .relationship-header-card { display: flex; align-items: center; margin-bottom: 1rem; }
+        .relationship-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-right: 1rem; }
+        .relationship-title-card { font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem; }
+        .relationship-subtitle-card { color: var(--text-secondary); font-size: 0.875rem; }
+        .relationship-description { color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem; }
+        .relationship-features { list-style: none; padding: 0; margin-bottom: 1.5rem; }
+        .relationship-features li { padding: 0.25rem 0; color: var(--text-secondary); font-size: 0.875rem; display: flex; align-items: center; }
+        .relationship-features li:before { content: "✓"; color: var(--success-color); font-weight: 600; margin-right: 0.5rem; }
+        .relationship-actions { display: flex; gap: 0.5rem; }
+        .btn-relationship { flex: 1; padding: 0.75rem 1rem; border-radius: 6px; font-weight: 500; text-decoration: none; text-align: center; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: var(--accent-primary); }
+        .btn-secondary { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { background: var(--background-primary); }
+        .relationship-list { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+        .relationship-item { display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border-color); transition: all 0.2s ease; }
+        .relationship-item:hover { background: var(--background-primary); }
+        .relationship-item:last-child { border-bottom: none; }
+        .relationship-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; margin-right: 1rem; }
+        .relationship-info { flex: 1; }
+        .relationship-name { font-weight: 600; margin-bottom: 0.25rem; }
+        .relationship-details { font-size: 0.875rem; color: var(--text-secondary); }
+        .relationship-status { padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 1rem; }
+        .status-active { background: var(--success-color); color: white; }
+        .status-pending { background: var(--warning-color); color: white; }
+        .status-suspended { background: var(--danger-color); color: white; }
+        .status-under-review { background: var(--info-color); color: white; }
+        .relationship-actions-list { display: flex; gap: 0.5rem; }
+        .btn-relationship-action { padding: 0.5rem 1rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-view { background: var(--info-color); color: white; }
+        .btn-edit { background: var(--warning-color); color: white; }
+        .btn-monitor { background: var(--success-color); color: white; }
+        .risk-indicator { position: absolute; top: 1rem; right: 1rem; width: 12px; height: 12px; border-radius: 50%; }
+        .risk-low { background: var(--success-color); }
+        .risk-medium { background: var(--warning-color); }
+        .risk-high { background: var(--danger-color); }
+        .relationship-form { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 2rem; margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary); }
+        .form-input { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; }
+        .form-input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.1); }
+        .form-select { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; }
+        .form-textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; min-height: 100px; resize: vertical; }
+        .form-actions { display: flex; gap: 1rem; justify-content: flex-end; }
+        .btn-form { padding: 0.75rem 2rem; border-radius: 6px; font-weight: 500; text-decoration: none; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-submit { background: var(--primary-color); color: white; }
+        .btn-cancel { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .relationship-alert { background: var(--warning-color); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; }
+        .relationship-alert i { margin-right: 0.5rem; font-size: 1.25rem; }
+        .monitoring-info { background: var(--info-color); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; }
+        .monitoring-info i { margin-right: 0.5rem; font-size: 1.25rem; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - Business Relationships</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">BUSINESS RELATIONSHIPS</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="compliance-dashboard.html" class="nav-link">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance.html" class="nav-link">
+                                <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>FINTRAC Overview</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance-program.html" class="nav-link">
+                                <i class="fas fa-cogs nav-icon"></i>
+                                <span>Compliance Program</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-client-verification.html" class="nav-link">
+                                <i class="fas fa-user-check nav-icon"></i>
+                                <span>Client Verification</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-pep-screening.html" class="nav-link">
+                                <i class="fas fa-user-shield nav-icon"></i>
+                                <span>PEP Screening</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-suspicious-transaction-reports.html" class="nav-link">
+                                <i class="fas fa-exclamation-triangle nav-icon"></i>
+                                <span>Suspicious Transactions</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-large-cash-reports.html" class="nav-link">
+                                <i class="fas fa-money-bill-wave nav-icon"></i>
+                                <span>Large Cash Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-virtual-currency-reports.html" class="nav-link">
+                                <i class="fas fa-coins nav-icon"></i>
+                                <span>Virtual Currency Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-record-keeping.html" class="nav-link">
+                                <i class="fas fa-archive nav-icon"></i>
+                                <span>Record Keeping</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="fas fa-handshake nav-icon"></i>
+                                <span>Business Relationships</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="fintrac-compliance-program.html" class="breadcrumb-link">FINTRAC Program</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Business Relationships</span>
+                    </div>
+                </nav>
+
+                <!-- Relationship Header -->
+                <div class="relationship-header">
+                    <h1 class="relationship-title">FINTRAC Business Relationships</h1>
+                    <p class="relationship-subtitle">Comprehensive business relationship management and ongoing monitoring system for FINTRAC compliance and anti-money laundering efforts.</p>
+                    <span class="relationship-badge">Active System - Updated January 2024</span>
+                </div>
+
+                <!-- Monitoring Information -->
+                <div class="monitoring-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Ongoing Monitoring:</strong> All business relationships must be subject to ongoing monitoring to detect unusual or suspicious activities and ensure continued compliance with FINTRAC requirements.
+                    </div>
+                </div>
+
+                <!-- Relationship Statistics -->
+                <div class="relationship-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">1,247</div>
+                        <div class="stat-label">Active Relationships</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">89</div>
+                        <div class="stat-label">High-Risk Relationships</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">156</div>
+                        <div class="stat-label">Under Review</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">Suspended</div>
+                    </div>
+                </div>
+
+                <!-- Relationship Tabs -->
+                <div class="relationship-tabs">
+                    <button class="tab-button active" onclick="showTab('relationship-types')">Relationship Types</button>
+                    <button class="tab-button" onclick="showTab('relationship-list')">Relationship List</button>
+                    <button class="tab-button" onclick="showTab('relationship-creation')">Create Relationship</button>
+                    <button class="tab-button" onclick="showTab('monitoring')">Monitoring</button>
+                </div>
+
+                <!-- Relationship Types Tab -->
+                <div id="relationship-types" class="tab-content active">
+                    <h2>Business Relationship Types</h2>
+                    <div class="relationship-grid">
+                        <!-- Client Relationships -->
+                        <div class="relationship-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="relationship-header-card">
+                                <div class="relationship-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <div class="relationship-title-card">Client Relationships</div>
+                                    <div class="relationship-subtitle-card">Individual and Corporate Clients</div>
+                                </div>
+                            </div>
+                            <p class="relationship-description">Management of individual and corporate client relationships including onboarding, verification, and ongoing monitoring.</p>
+                            <ul class="relationship-features">
+                                <li>Client onboarding and verification</li>
+                                <li>Risk assessment and classification</li>
+                                <li>Ongoing transaction monitoring</li>
+                                <li>Relationship review and updates</li>
+                            </ul>
+                            <div class="relationship-actions">
+                                <button class="btn-relationship btn-primary" onclick="openRelationshipType('client-relationships')">Manage Clients</button>
+                                <button class="btn-relationship btn-secondary" onclick="viewRelationshipDetails('client-relationships')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Business Partner Relationships -->
+                        <div class="relationship-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="relationship-header-card">
+                                <div class="relationship-icon">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <div>
+                                    <div class="relationship-title-card">Business Partner Relationships</div>
+                                    <div class="relationship-subtitle-card">Strategic Business Partners</div>
+                                </div>
+                            </div>
+                            <p class="relationship-description">Management of strategic business partner relationships including due diligence, risk assessment, and ongoing monitoring.</p>
+                            <ul class="relationship-features">
+                                <li>Partner due diligence and verification</li>
+                                <li>Risk assessment and classification</li>
+                                <li>Contract and agreement management</li>
+                                <li>Performance monitoring and reviews</li>
+                            </ul>
+                            <div class="relationship-actions">
+                                <button class="btn-relationship btn-primary" onclick="openRelationshipType('business-partners')">Manage Partners</button>
+                                <button class="btn-relationship btn-secondary" onclick="viewRelationshipDetails('business-partners')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Vendor Relationships -->
+                        <div class="relationship-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="relationship-header-card">
+                                <div class="relationship-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div>
+                                    <div class="relationship-title-card">Vendor Relationships</div>
+                                    <div class="relationship-subtitle-card">Third-Party Vendors</div>
+                                </div>
+                            </div>
+                            <p class="relationship-description">Management of third-party vendor relationships including supplier verification, risk assessment, and ongoing monitoring.</p>
+                            <ul class="relationship-features">
+                                <li>Vendor verification and onboarding</li>
+                                <li>Risk assessment and classification</li>
+                                <li>Contract and SLA management</li>
+                                <li>Performance monitoring and reviews</li>
+                            </ul>
+                            <div class="relationship-actions">
+                                <button class="btn-relationship btn-primary" onclick="openRelationshipType('vendor-relationships')">Manage Vendors</button>
+                                <button class="btn-relationship btn-secondary" onclick="viewRelationshipDetails('vendor-relationships')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Financial Institution Relationships -->
+                        <div class="relationship-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="relationship-header-card">
+                                <div class="relationship-icon">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <div>
+                                    <div class="relationship-title-card">Financial Institution Relationships</div>
+                                    <div class="relationship-subtitle-card">Banks and Financial Services</div>
+                                </div>
+                            </div>
+                            <p class="relationship-description">Management of relationships with banks, credit unions, and other financial institutions including correspondent banking.</p>
+                            <ul class="relationship-features">
+                                <li>Institution verification and licensing</li>
+                                <li>Correspondent banking due diligence</li>
+                                <li>Transaction monitoring and reporting</li>
+                                <li>Regulatory compliance monitoring</li>
+                            </ul>
+                            <div class="relationship-actions">
+                                <button class="btn-relationship btn-primary" onclick="openRelationshipType('financial-institutions')">Manage Institutions</button>
+                                <button class="btn-relationship btn-secondary" onclick="viewRelationshipDetails('financial-institutions')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Correspondent Banking Relationships -->
+                        <div class="relationship-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="relationship-header-card">
+                                <div class="relationship-icon">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <div>
+                                    <div class="relationship-title-card">Correspondent Banking</div>
+                                    <div class="relationship-subtitle-card">Cross-Border Banking</div>
+                                </div>
+                            </div>
+                            <p class="relationship-description">Management of correspondent banking relationships including enhanced due diligence and ongoing monitoring for cross-border transactions.</p>
+                            <ul class="relationship-features">
+                                <li>Enhanced due diligence procedures</li>
+                                <li>Cross-border transaction monitoring</li>
+                                <li>Sanctions and PEP screening</li>
+                                <li>Regulatory reporting and compliance</li>
+                            </ul>
+                            <div class="relationship-actions">
+                                <button class="btn-relationship btn-primary" onclick="openRelationshipType('correspondent-banking')">Manage Correspondent</button>
+                                <button class="btn-relationship btn-secondary" onclick="viewRelationshipDetails('correspondent-banking')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- High-Risk Relationships -->
+                        <div class="relationship-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="relationship-header-card">
+                                <div class="relationship-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div>
+                                    <div class="relationship-title-card">High-Risk Relationships</div>
+                                    <div class="relationship-subtitle-card">Enhanced Monitoring</div>
+                                </div>
+                            </div>
+                            <p class="relationship-description">Management of high-risk relationships requiring enhanced due diligence, ongoing monitoring, and special attention.</p>
+                            <ul class="relationship-features">
+                                <li>Enhanced due diligence procedures</li>
+                                <li>Increased monitoring frequency</li>
+                                <li>Senior management oversight</li>
+                                <li>Regular risk assessments</li>
+                            </ul>
+                            <div class="relationship-actions">
+                                <button class="btn-relationship btn-primary" onclick="openRelationshipType('high-risk-relationships')">Manage High-Risk</button>
+                                <button class="btn-relationship btn-secondary" onclick="viewRelationshipDetails('high-risk-relationships')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relationship List Tab -->
+                <div id="relationship-list" class="tab-content">
+                    <h2>Business Relationship Management</h2>
+                    
+                    <!-- Relationship Alert -->
+                    <div class="relationship-alert">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <strong>High Priority:</strong> 23 business relationships require immediate review due to risk assessment updates.
+                        </div>
+                    </div>
+                    
+                    <div class="relationship-list">
+                        <!-- Sample Relationship 1 -->
+                        <div class="relationship-item">
+                            <div class="relationship-avatar">CR</div>
+                            <div class="relationship-info">
+                                <div class="relationship-name">Corporate Client: ABC Manufacturing Ltd.</div>
+                                <div class="relationship-details">Type: Corporate Client | Established: 2023-05-15 | Last Review: 2024-01-10 | Risk Level: Medium</div>
+                            </div>
+                            <div class="relationship-status status-active">Active</div>
+                            <div class="relationship-actions-list">
+                                <button class="btn-relationship-action btn-view" onclick="viewRelationshipDetails('CR-001')">View</button>
+                                <button class="btn-relationship-action btn-edit" onclick="editRelationship('CR-001')">Edit</button>
+                                <button class="btn-relationship-action btn-monitor" onclick="monitorRelationship('CR-001')">Monitor</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Relationship 2 -->
+                        <div class="relationship-item">
+                            <div class="relationship-avatar">BP</div>
+                            <div class="relationship-info">
+                                <div class="relationship-name">Business Partner: XYZ Financial Services</div>
+                                <div class="relationship-details">Type: Business Partner | Established: 2023-08-20 | Last Review: 2024-01-15 | Risk Level: High</div>
+                            </div>
+                            <div class="relationship-status status-under-review">Under Review</div>
+                            <div class="relationship-actions-list">
+                                <button class="btn-relationship-action btn-view" onclick="viewRelationshipDetails('BP-001')">View</button>
+                                <button class="btn-relationship-action btn-edit" onclick="editRelationship('BP-001')">Edit</button>
+                                <button class="btn-relationship-action btn-monitor" onclick="monitorRelationship('BP-001')">Monitor</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Relationship 3 -->
+                        <div class="relationship-item">
+                            <div class="relationship-avatar">VR</div>
+                            <div class="relationship-info">
+                                <div class="relationship-name">Vendor: Global Tech Solutions</div>
+                                <div class="relationship-details">Type: Vendor | Established: 2023-03-10 | Last Review: 2024-01-05 | Risk Level: Low</div>
+                            </div>
+                            <div class="relationship-status status-active">Active</div>
+                            <div class="relationship-actions-list">
+                                <button class="btn-relationship-action btn-view" onclick="viewRelationshipDetails('VR-001')">View</button>
+                                <button class="btn-relationship-action btn-edit" onclick="editRelationship('VR-001')">Edit</button>
+                                <button class="btn-relationship-action btn-monitor" onclick="monitorRelationship('VR-001')">Monitor</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Relationship 4 -->
+                        <div class="relationship-item">
+                            <div class="relationship-avatar">FI</div>
+                            <div class="relationship-info">
+                                <div class="relationship-name">Financial Institution: International Bank Ltd.</div>
+                                <div class="relationship-details">Type: Financial Institution | Established: 2023-01-15 | Last Review: 2024-01-20 | Risk Level: High</div>
+                            </div>
+                            <div class="relationship-status status-suspended">Suspended</div>
+                            <div class="relationship-actions-list">
+                                <button class="btn-relationship-action btn-view" onclick="viewRelationshipDetails('FI-001')">View</button>
+                                <button class="btn-relationship-action btn-edit" onclick="editRelationship('FI-001')">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relationship Creation Tab -->
+                <div id="relationship-creation" class="tab-content">
+                    <h2>Create Business Relationship</h2>
+                    <div class="relationship-form">
+                        <h3>Relationship Information</h3>
+                        <form id="relationshipCreationForm">
+                            <div class="form-group">
+                                <label class="form-label" for="relationshipType">Relationship Type</label>
+                                <select id="relationshipType" class="form-select" required>
+                                    <option value="">Select relationship type</option>
+                                    <option value="client">Client Relationship</option>
+                                    <option value="business-partner">Business Partner</option>
+                                    <option value="vendor">Vendor Relationship</option>
+                                    <option value="financial-institution">Financial Institution</option>
+                                    <option value="correspondent-banking">Correspondent Banking</option>
+                                    <option value="high-risk">High-Risk Relationship</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="entityName">Entity Name</label>
+                                <input type="text" id="entityName" class="form-input" placeholder="Enter entity name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="entityType">Entity Type</label>
+                                <select id="entityType" class="form-select" required>
+                                    <option value="">Select entity type</option>
+                                    <option value="individual">Individual</option>
+                                    <option value="corporation">Corporation</option>
+                                    <option value="partnership">Partnership</option>
+                                    <option value="trust">Trust</option>
+                                    <option value="government">Government Entity</option>
+                                    <option value="non-profit">Non-Profit Organization</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="businessPurpose">Business Purpose</label>
+                                <textarea id="businessPurpose" class="form-textarea" placeholder="Describe the business purpose and nature of the relationship" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="riskLevel">Initial Risk Level</label>
+                                <select id="riskLevel" class="form-select" required>
+                                    <option value="">Select risk level</option>
+                                    <option value="low">Low Risk</option>
+                                    <option value="medium">Medium Risk</option>
+                                    <option value="high">High Risk</option>
+                                    <option value="very-high">Very High Risk</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="relationshipStartDate">Relationship Start Date</label>
+                                <input type="date" id="relationshipStartDate" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="dueDiligenceNotes">Due Diligence Notes</label>
+                                <textarea id="dueDiligenceNotes" class="form-textarea" placeholder="Include due diligence findings and verification details"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="monitoringRequirements">Monitoring Requirements</label>
+                                <textarea id="monitoringRequirements" class="form-textarea" placeholder="Specify ongoing monitoring requirements and frequency"></textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn-form btn-cancel" onclick="resetRelationshipForm()">Reset</button>
+                                <button type="submit" class="btn-form btn-submit">Create Relationship</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Monitoring Tab -->
+                <div id="monitoring" class="tab-content">
+                    <h2>Relationship Monitoring</h2>
+                    <div class="relationship-grid">
+                        <!-- Ongoing Monitoring -->
+                        <div class="relationship-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="relationship-header-card">
+                                <div class="relationship-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <div class="relationship-title-card">Ongoing Monitoring</div>
+                                    <div class="relationship-subtitle-card">Continuous Assessment</div>
+                                </div>
+                            </div>
+                            <p class="relationship-description">Continuous monitoring of business relationships to detect unusual patterns, changes in risk profile, and compliance issues.</p>
+                            <ul class="relationship-features">
+                                <li>Transaction pattern analysis</li>
+                                <li>Risk profile monitoring</li>
+                                <li>Compliance status tracking</li>
+                                <li>Alert generation and management</li>
+                            </ul>
+                            <div class="relationship-actions">
+                                <button class="btn-relationship btn-primary" onclick="openMonitoringSystem('ongoing-monitoring')">Access Monitoring</button>
+                                <button class="btn-relationship btn-secondary" onclick="viewMonitoringDetails('ongoing-monitoring')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Risk Assessment -->
+                        <div class="relationship-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="relationship-header-card">
+                                <div class="relationship-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <div class="relationship-title-card">Risk Assessment</div>
+                                    <div class="relationship-subtitle-card">Periodic Reviews</div>
+                                </div>
+                            </div>
+                            <p class="relationship-description">Regular risk assessments and reviews of business relationships to ensure appropriate risk classification and monitoring.</p>
+                            <ul class="relationship-features">
+                                <li>Periodic risk reviews</li>
+                                <li>Risk classification updates</li>
+                                <li>Enhanced due diligence triggers</li>
+                                <li>Risk mitigation strategies</li>
+                            </ul>
+                            <div class="relationship-actions">
+                                <button class="btn-relationship btn-primary" onclick="openMonitoringSystem('risk-assessment')">Conduct Assessment</button>
+                                <button class="btn-relationship btn-secondary" onclick="viewMonitoringDetails('risk-assessment')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Compliance Monitoring -->
+                        <div class="relationship-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="relationship-header-card">
+                                <div class="relationship-icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div>
+                                    <div class="relationship-title-card">Compliance Monitoring</div>
+                                    <div class="relationship-subtitle-card">Regulatory Compliance</div>
+                                </div>
+                            </div>
+                            <p class="relationship-description">Monitoring of business relationships for compliance with FINTRAC requirements and regulatory obligations.</p>
+                            <ul class="relationship-features">
+                                <li>Regulatory compliance tracking</li>
+                                <li>Documentation requirements</li>
+                                <li>Reporting obligations</li>
+                                <li>Audit trail maintenance</li>
+                            </ul>
+                            <div class="relationship-actions">
+                                <button class="btn-relationship btn-primary" onclick="openMonitoringSystem('compliance-monitoring')">Monitor Compliance</button>
+                                <button class="btn-relationship btn-secondary" onclick="viewMonitoringDetails('compliance-monitoring')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Tab Functions
+        function showTab(tabId) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+        }
+
+        // Relationship Functions
+        function openRelationshipType(relationshipType) {
+            showNotification(`Opening ${relationshipType} management...`, 'info');
+        }
+
+        function viewRelationshipDetails(relationshipType) {
+            showNotification(`Viewing details for ${relationshipType}...`, 'info');
+        }
+
+        // Relationship List Functions
+        function viewRelationshipDetails(relationshipId) {
+            showNotification(`Viewing relationship details for ${relationshipId}...`, 'info');
+        }
+
+        function editRelationship(relationshipId) {
+            showNotification(`Editing relationship ${relationshipId}...`, 'info');
+        }
+
+        function monitorRelationship(relationshipId) {
+            showNotification(`Monitoring relationship ${relationshipId}...`, 'info');
+        }
+
+        // Monitoring Functions
+        function openMonitoringSystem(monitoringType) {
+            showNotification(`Opening ${monitoringType} system...`, 'info');
+        }
+
+        function viewMonitoringDetails(monitoringType) {
+            showNotification(`Viewing details for ${monitoringType}...`, 'info');
+        }
+
+        // Form Functions
+        function resetRelationshipForm() {
+            document.getElementById('relationshipCreationForm').reset();
+            showNotification('Relationship form reset successfully', 'info');
+        }
+
+        // Form submission
+        document.getElementById('relationshipCreationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Business relationship created successfully', 'success');
+        });
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

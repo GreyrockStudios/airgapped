@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Test - Admin Portal</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Test with root stylesheet first -->
+    <link rel="stylesheet" href="../../styles.css">
+    
+    <!-- Admin Portal Styles -->
+    <link rel="stylesheet" href="../../admin-portal-styles.css">
+    
+    <style>
+        /* Test page specific styles */
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .test-section {
+            background: var(--background-primary);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .test-section h2 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .test-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .test-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--background-tertiary);
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .test-result.success {
+            background: var(--success-light);
+            color: var(--success-dark);
+            border: 1px solid var(--success-color);
+        }
+        
+        .test-result.error {
+            background: var(--error-light);
+            color: var(--error-dark);
+            border: 1px solid var(--error-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - Admin Portal</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="test-container" style="margin-top: 80px;">
+        <h1>Modal & Popup Test Page</h1>
+        <p>Testing modal functionality in Admin Portal environment</p>
+
+        <!-- Modal Tests -->
+        <div class="test-section">
+            <h2>Modal Tests</h2>
+            <div class="test-buttons">
+                <button class="btn btn-primary" onclick="testBasicModal()">Basic Modal</button>
+                <button class="btn btn-secondary" onclick="testModalOverlay()">Modal Overlay</button>
+                <button class="btn btn-success" onclick="testModalSizes()">Modal Sizes</button>
+                <button class="btn btn-warning" onclick="testModalWithForm()">Modal with Form</button>
+            </div>
+            <div id="modalTestResult" class="test-result" style="display: none;"></div>
+        </div>
+
+        <!-- Popup Tests -->
+        <div class="test-section">
+            <h2>Popup Tests</h2>
+            <div class="test-buttons">
+                <button class="btn btn-primary" onclick="testSimplePopup()">Simple Popup</button>
+                <button class="btn btn-secondary" onclick="testPopupPositions()">Popup Positions</button>
+                <button class="btn btn-success" onclick="testPopupManager()">Popup Manager</button>
+            </div>
+            <div id="popupTestResult" class="test-result" style="display: none;"></div>
+        </div>
+
+        <!-- Drawer Tests -->
+        <div class="test-section">
+            <h2>Drawer Tests</h2>
+            <div class="test-buttons">
+                <button class="btn btn-primary" onclick="testLeftDrawer()">Left Drawer</button>
+                <button class="btn btn-secondary" onclick="testRightDrawer()">Right Drawer</button>
+                <button class="btn btn-success" onclick="testTopDrawer()">Top Drawer</button>
+                <button class="btn btn-warning" onclick="testBottomDrawer()">Bottom Drawer</button>
+            </div>
+            <div id="drawerTestResult" class="test-result" style="display: none;"></div>
+        </div>
+
+        <!-- CSS Variable Tests -->
+        <div class="test-section">
+            <h2>CSS Variable Tests</h2>
+            <div class="test-buttons">
+                <button class="btn btn-primary" onclick="testCSSVariables()">Test CSS Variables</button>
+                <button class="btn btn-secondary" onclick="testThemeToggle()">Test Theme Toggle</button>
+            </div>
+            <div id="cssTestResult" class="test-result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Test Modals -->
+    <div class="modal-overlay" id="testModal">
+        <div class="modal modal-md">
+            <div class="modal-header">
+                <h2 class="modal-title">Test Modal</h2>
+                <button class="modal-close" onclick="closeTestModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>This is a test modal to verify functionality.</p>
+                <div class="alert alert-info">
+                    <strong>Test:</strong> Modal should be properly centered and styled.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeTestModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="closeTestModal()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Drawers -->
+    <div class="drawer drawer-left drawer-md" id="testLeftDrawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title">Test Left Drawer</h3>
+            <button class="drawer-close" onclick="closeTestLeftDrawer()">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <p>This is a test left drawer.</p>
+            <div class="card">
+                <div class="card-body">
+                    <h4>Drawer Content</h4>
+                    <p>Testing drawer functionality.</p>
+                </div>
+            </div>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn btn-secondary" onclick="closeTestLeftDrawer()">Close</button>
+        </div>
+    </div>
+
+    <div class="drawer drawer-right drawer-md" id="testRightDrawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title">Test Right Drawer</h3>
+            <button class="drawer-close" onclick="closeTestRightDrawer()">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <p>This is a test right drawer.</p>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn btn-primary" onclick="closeTestRightDrawer()">Apply</button>
+            <button class="btn btn-secondary" onclick="closeTestRightDrawer()">Cancel</button>
+        </div>
+    </div>
+
+    <div class="drawer drawer-top" id="testTopDrawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title">Test Top Drawer</h3>
+            <button class="drawer-close" onclick="closeTestTopDrawer()">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <p>This is a test top drawer.</p>
+        </div>
+    </div>
+
+    <div class="drawer drawer-bottom" id="testBottomDrawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title">Test Bottom Drawer</h3>
+            <button class="drawer-close" onclick="closeTestBottomDrawer()">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <p>This is a test bottom drawer.</p>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn btn-primary" onclick="closeTestBottomDrawer()">Confirm</button>
+            <button class="btn btn-secondary" onclick="closeTestBottomDrawer()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // Test Functions
+        function showTestResult(elementId, message, isSuccess = true) {
+            const result = document.getElementById(elementId);
+            result.style.display = 'block';
+            result.className = `test-result ${isSuccess ? 'success' : 'error'}`;
+            result.textContent = message;
+        }
+
+        // Modal Tests
+        function testBasicModal() {
+            try {
+                const modal = document.getElementById('testModal');
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                showTestResult('modalTestResult', 'Basic modal opened successfully', true);
+            } catch (error) {
+                showTestResult('modalTestResult', `Modal test failed: ${error.message}`, false);
+            }
+        }
+
+        function testModalOverlay() {
+            try {
+                // Test if modal overlay styles are working
+                const overlay = document.querySelector('.modal-overlay');
+                const styles = window.getComputedStyle(overlay);
+                const position = styles.position;
+                const zIndex = styles.zIndex;
+                
+                if (position === 'fixed' && zIndex !== 'auto') {
+                    showTestResult('modalTestResult', `Modal overlay styles working: position=${position}, z-index=${zIndex}`, true);
+                } else {
+                    showTestResult('modalTestResult', `Modal overlay styles issue: position=${position}, z-index=${zIndex}`, false);
+                }
+            } catch (error) {
+                showTestResult('modalTestResult', `Modal overlay test failed: ${error.message}`, false);
+            }
+        }
+
+        function testModalSizes() {
+            try {
+                const modal = document.getElementById('testModal');
+                const modalContent = modal.querySelector('.modal');
+                
+                // Test different sizes
+                const sizes = ['modal-sm', 'modal-md', 'modal-lg', 'modal-xl'];
+                let results = [];
+                
+                sizes.forEach(size => {
+                    modalContent.className = `modal ${size}`;
+                    const styles = window.getComputedStyle(modalContent);
+                    const maxWidth = styles.maxWidth;
+                    results.push(`${size}: ${maxWidth}`);
+                });
+                
+                // Reset to default
+                modalContent.className = 'modal modal-md';
+                
+                showTestResult('modalTestResult', `Modal sizes working: ${results.join(', ')}`, true);
+            } catch (error) {
+                showTestResult('modalTestResult', `Modal sizes test failed: ${error.message}`, false);
+            }
+        }
+
+        function testModalWithForm() {
+            try {
+                // Create a test modal with form
+                const testModal = document.createElement('div');
+                testModal.className = 'modal-overlay show';
+                testModal.innerHTML = `
+                    <div class="modal modal-md">
+                        <div class="modal-header">
+                            <h2 class="modal-title">Form Test Modal</h2>
+                            <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form>
+                                <div class="form-group">
+                                    <label class="form-label">Test Input</label>
+                                    <input type="text" class="form-input" placeholder="Enter test data">
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                            <button class="btn btn-primary" onclick="this.closest('.modal-overlay').remove()">Save</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(testModal);
+                document.body.style.overflow = 'hidden';
+                
+                showTestResult('modalTestResult', 'Form modal created and displayed successfully', true);
+            } catch (error) {
+                showTestResult('modalTestResult', `Form modal test failed: ${error.message}`, false);
+            }
+        }
+
+        // Popup Tests
+        function testSimplePopup() {
+            try {
+                const popup = document.createElement('div');
+                popup.className = 'popup';
+                popup.innerHTML = `
+                    <div class="popup-content">
+                        Test popup working!
+                        <button class="popup-close" onclick="this.closest('.popup').remove()">&times;</button>
+                    </div>
+                `;
+                
+                document.body.appendChild(popup);
+                
+                // Position near the button
+                const button = event.target;
+                const rect = button.getBoundingClientRect();
+                popup.style.left = (rect.left + rect.width / 2) + 'px';
+                popup.style.top = (rect.bottom + 8) + 'px';
+                
+                // Show popup
+                setTimeout(() => popup.classList.add('show'), 100);
+                
+                showTestResult('popupTestResult', 'Simple popup created and displayed successfully', true);
+            } catch (error) {
+                showTestResult('popupTestResult', `Simple popup test failed: ${error.message}`, false);
+            }
+        }
+
+        function testPopupPositions() {
+            try {
+                const positions = ['top', 'bottom', 'left', 'right'];
+                let results = [];
+                
+                positions.forEach(position => {
+                    const popup = document.createElement('div');
+                    popup.className = 'popup';
+                    popup.innerHTML = `<div class="popup-content">${position} popup</div>`;
+                    popup.style.position = 'fixed';
+                    popup.style.zIndex = '9999';
+                    
+                    // Position based on position type
+                    switch (position) {
+                        case 'top':
+                            popup.style.top = '100px';
+                            popup.style.left = '50%';
+                            popup.style.transform = 'translateX(-50%)';
+                            break;
+                        case 'bottom':
+                            popup.style.bottom = '100px';
+                            popup.style.left = '50%';
+                            popup.style.transform = 'translateX(-50%)';
+                            break;
+                        case 'left':
+                            popup.style.top = '50%';
+                            popup.style.left = '100px';
+                            popup.style.transform = 'translateY(-50%)';
+                            break;
+                        case 'right':
+                            popup.style.top = '50%';
+                            popup.style.right = '100px';
+                            popup.style.transform = 'translateY(-50%)';
+                            break;
+                    }
+                    
+                    document.body.appendChild(popup);
+                    popup.classList.add('show');
+                    
+                    results.push(position);
+                    
+                    // Remove after 2 seconds
+                    setTimeout(() => popup.remove(), 2000);
+                });
+                
+                showTestResult('popupTestResult', `Popup positions tested: ${results.join(', ')}`, true);
+            } catch (error) {
+                showTestResult('popupTestResult', `Popup positions test failed: ${error.message}`, false);
+            }
+        }
+
+        function testPopupManager() {
+            try {
+                if (window.popupManager) {
+                    showTestResult('popupTestResult', 'Popup manager is available and working', true);
+                } else {
+                    showTestResult('popupTestResult', 'Popup manager is not available', false);
+                }
+            } catch (error) {
+                showTestResult('popupTestResult', `Popup manager test failed: ${error.message}`, false);
+            }
+        }
+
+        // Drawer Tests
+        function testLeftDrawer() {
+            try {
+                const drawer = document.getElementById('testLeftDrawer');
+                drawer.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                showTestResult('drawerTestResult', 'Left drawer opened successfully', true);
+            } catch (error) {
+                showTestResult('drawerTestResult', `Left drawer test failed: ${error.message}`, false);
+            }
+        }
+
+        function testRightDrawer() {
+            try {
+                const drawer = document.getElementById('testRightDrawer');
+                drawer.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                showTestResult('drawerTestResult', 'Right drawer opened successfully', true);
+            } catch (error) {
+                showTestResult('drawerTestResult', `Right drawer test failed: ${error.message}`, false);
+            }
+        }
+
+        function testTopDrawer() {
+            try {
+                const drawer = document.getElementById('testTopDrawer');
+                drawer.classList.add('show');
+                showTestResult('drawerTestResult', 'Top drawer opened successfully', true);
+            } catch (error) {
+                showTestResult('drawerTestResult', `Top drawer test failed: ${error.message}`, false);
+            }
+        }
+
+        function testBottomDrawer() {
+            try {
+                const drawer = document.getElementById('testBottomDrawer');
+                drawer.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                showTestResult('drawerTestResult', 'Bottom drawer opened successfully', true);
+            } catch (error) {
+                showTestResult('drawerTestResult', `Bottom drawer test failed: ${error.message}`, false);
+            }
+        }
+
+        // CSS Variable Tests
+        function testCSSVariables() {
+            try {
+                const root = document.documentElement;
+                const computedStyle = getComputedStyle(root);
+                
+                const testVars = [
+                    '--primary-color',
+                    '--background-primary',
+                    '--text-primary',
+                    '--border-light',
+                    '--z-index-modal'
+                ];
+                
+                let results = [];
+                testVars.forEach(varName => {
+                    const value = computedStyle.getPropertyValue(varName).trim();
+                    results.push(`${varName}: ${value || 'not defined'}`);
+                });
+                
+                showTestResult('cssTestResult', `CSS variables: ${results.join(', ')}`, true);
+            } catch (error) {
+                showTestResult('cssTestResult', `CSS variables test failed: ${error.message}`, false);
+            }
+        }
+
+        function testThemeToggle() {
+            try {
+                const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('airgapped-theme', newTheme);
+                
+                showTestResult('cssTestResult', `Theme toggled from ${currentTheme} to ${newTheme}`, true);
+            } catch (error) {
+                showTestResult('cssTestResult', `Theme toggle test failed: ${error.message}`, false);
+            }
+        }
+
+        // Close Functions
+        function closeTestModal() {
+            const modal = document.getElementById('testModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function closeTestLeftDrawer() {
+            const drawer = document.getElementById('testLeftDrawer');
+            drawer.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function closeTestRightDrawer() {
+            const drawer = document.getElementById('testRightDrawer');
+            drawer.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function closeTestTopDrawer() {
+            const drawer = document.getElementById('testTopDrawer');
+            drawer.classList.remove('show');
+        }
+
+        function closeTestBottomDrawer() {
+            const drawer = document.getElementById('testBottomDrawer');
+            drawer.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // Close modals/drawers when clicking outside
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close on escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                // Close any open modals
+                document.querySelectorAll('.modal-overlay.show').forEach(modal => {
+                    modal.classList.remove('show');
+                });
+                
+                // Close any open drawers
+                document.querySelectorAll('.drawer.show').forEach(drawer => {
+                    drawer.classList.remove('show');
+                });
+                
+                document.body.style.overflow = '';
+            }
+        });
+    </script>
+</body>
+</html>
+

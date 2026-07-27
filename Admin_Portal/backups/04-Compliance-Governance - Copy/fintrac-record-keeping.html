@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINTRAC Record Keeping | Air-Gapped AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin-portal-styles.css">
+    <style>
+        .record-header { background: linear-gradient(135deg, var(--primary-color), var(--accent-primary)); color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; }
+        .record-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .record-subtitle { font-size: 1.25rem; color: rgba(255,255,255,0.95); margin-bottom: 1rem; line-height: 1.5; }
+        .record-badge { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.875rem; font-weight: 600; }
+        .record-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .stat-label { color: var(--text-secondary); font-size: 0.875rem; }
+        .record-tabs { display: flex; background: var(--background-secondary); border-radius: 8px; padding: 0.25rem; margin-bottom: 2rem; border: 1px solid var(--border-color); }
+        .tab-button { flex: 1; padding: 0.75rem 1rem; background: transparent; border: none; color: var(--text-secondary); font-weight: 500; border-radius: 6px; cursor: pointer; transition: all 0.2s ease; }
+        .tab-button.active { background: var(--primary-color); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .record-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .record-card { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .record-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .record-header-card { display: flex; align-items: center; margin-bottom: 1rem; }
+        .record-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-right: 1rem; }
+        .record-title-card { font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem; }
+        .record-subtitle-card { color: var(--text-secondary); font-size: 0.875rem; }
+        .record-description { color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem; }
+        .record-features { list-style: none; padding: 0; margin-bottom: 1.5rem; }
+        .record-features li { padding: 0.25rem 0; color: var(--text-secondary); font-size: 0.875rem; display: flex; align-items: center; }
+        .record-features li:before { content: "✓"; color: var(--success-color); font-weight: 600; margin-right: 0.5rem; }
+        .record-actions { display: flex; gap: 0.5rem; }
+        .btn-record { flex: 1; padding: 0.75rem 1rem; border-radius: 6px; font-weight: 500; text-decoration: none; text-align: center; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: var(--accent-primary); }
+        .btn-secondary { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { background: var(--background-primary); }
+        .record-list { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+        .record-item { display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border-color); transition: all 0.2s ease; }
+        .record-item:hover { background: var(--background-primary); }
+        .record-item:last-child { border-bottom: none; }
+        .record-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; margin-right: 1rem; }
+        .record-info { flex: 1; }
+        .record-name { font-weight: 600; margin-bottom: 0.25rem; }
+        .record-details { font-size: 0.875rem; color: var(--text-secondary); }
+        .record-status { padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 1rem; }
+        .status-compliant { background: var(--success-color); color: white; }
+        .status-non-compliant { background: var(--danger-color); color: white; }
+        .status-pending { background: var(--warning-color); color: white; }
+        .status-under-review { background: var(--info-color); color: white; }
+        .record-actions-list { display: flex; gap: 0.5rem; }
+        .btn-record-action { padding: 0.5rem 1rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-view { background: var(--info-color); color: white; }
+        .btn-edit { background: var(--warning-color); color: white; }
+        .btn-archive { background: var(--success-color); color: white; }
+        .risk-indicator { position: absolute; top: 1rem; right: 1rem; width: 12px; height: 12px; border-radius: 50%; }
+        .risk-low { background: var(--success-color); }
+        .risk-medium { background: var(--warning-color); }
+        .risk-high { background: var(--danger-color); }
+        .record-form { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 2rem; margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary); }
+        .form-input { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; }
+        .form-input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.1); }
+        .form-select { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; }
+        .form-textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; min-height: 100px; resize: vertical; }
+        .form-actions { display: flex; gap: 1rem; justify-content: flex-end; }
+        .btn-form { padding: 0.75rem 2rem; border-radius: 6px; font-weight: 500; text-decoration: none; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-submit { background: var(--primary-color); color: white; }
+        .btn-cancel { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .record-alert { background: var(--warning-color); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; }
+        .record-alert i { margin-right: 0.5rem; font-size: 1.25rem; }
+        .retention-info { background: var(--info-color); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; }
+        .retention-info i { margin-right: 0.5rem; font-size: 1.25rem; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - FINTRAC Record Keeping</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">RECORD KEEPING</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="compliance-dashboard.html" class="nav-link">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance.html" class="nav-link">
+                                <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>FINTRAC Overview</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance-program.html" class="nav-link">
+                                <i class="fas fa-cogs nav-icon"></i>
+                                <span>Compliance Program</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-client-verification.html" class="nav-link">
+                                <i class="fas fa-user-check nav-icon"></i>
+                                <span>Client Verification</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-pep-screening.html" class="nav-link">
+                                <i class="fas fa-user-shield nav-icon"></i>
+                                <span>PEP Screening</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-suspicious-transaction-reports.html" class="nav-link">
+                                <i class="fas fa-exclamation-triangle nav-icon"></i>
+                                <span>Suspicious Transactions</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-large-cash-reports.html" class="nav-link">
+                                <i class="fas fa-money-bill-wave nav-icon"></i>
+                                <span>Large Cash Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-virtual-currency-reports.html" class="nav-link">
+                                <i class="fas fa-coins nav-icon"></i>
+                                <span>Virtual Currency Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="fas fa-archive nav-icon"></i>
+                                <span>Record Keeping</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="fintrac-compliance-program.html" class="breadcrumb-link">FINTRAC Program</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Record Keeping</span>
+                    </div>
+                </nav>
+
+                <!-- Record Header -->
+                <div class="record-header">
+                    <h1 class="record-title">FINTRAC Record Keeping</h1>
+                    <p class="record-subtitle">Comprehensive record keeping system for FINTRAC compliance, document management, and regulatory requirements for mortgage administrators, brokers, and lenders.</p>
+                    <span class="record-badge">Active System - Updated January 2024</span>
+                </div>
+
+                <!-- Retention Information -->
+                <div class="retention-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Record Retention:</strong> All FINTRAC records must be retained for a minimum of 5 years from the date of the last transaction or the end of the business relationship.
+                    </div>
+                </div>
+
+                <!-- Record Statistics -->
+                <div class="record-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">15,847</div>
+                        <div class="stat-label">Total Records</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">14,892</div>
+                        <div class="stat-label">Compliant Records</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">955</div>
+                        <div class="stat-label">Non-Compliant</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2,847</div>
+                        <div class="stat-label">Pending Review</div>
+                    </div>
+                </div>
+
+                <!-- Record Tabs -->
+                <div class="record-tabs">
+                    <button class="tab-button active" onclick="showTab('record-types')">Record Types</button>
+                    <button class="tab-button" onclick="showTab('record-list')">Record List</button>
+                    <button class="tab-button" onclick="showTab('record-creation')">Create Record</button>
+                    <button class="tab-button" onclick="showTab('reports')">Reports</button>
+                </div>
+
+                <!-- Record Types Tab -->
+                <div id="record-types" class="tab-content active">
+                    <h2>FINTRAC Record Types</h2>
+                    <div class="record-grid">
+                        <!-- Client Identification Records -->
+                        <div class="record-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="record-header-card">
+                                <div class="record-icon">
+                                    <i class="fas fa-id-card"></i>
+                                </div>
+                                <div>
+                                    <div class="record-title-card">Client Identification Records</div>
+                                    <div class="record-subtitle-card">Identity Verification</div>
+                                </div>
+                            </div>
+                            <p class="record-description">Records of client identification and verification processes, including government-issued ID, address verification, and identity confirmation.</p>
+                            <ul class="record-features">
+                                <li>Government-issued ID records</li>
+                                <li>Address verification documents</li>
+                                <li>Identity confirmation records</li>
+                                <li>Verification method documentation</li>
+                            </ul>
+                            <div class="record-actions">
+                                <button class="btn-record btn-primary" onclick="openRecordType('client-identification')">Manage Records</button>
+                                <button class="btn-record btn-secondary" onclick="viewRecordDetails('client-identification')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Transaction Records -->
+                        <div class="record-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="record-header-card">
+                                <div class="record-icon">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <div>
+                                    <div class="record-title-card">Transaction Records</div>
+                                    <div class="record-subtitle-card">Transaction Documentation</div>
+                                </div>
+                            </div>
+                            <p class="record-description">Comprehensive records of all transactions, including large cash transactions, virtual currency transactions, and suspicious transactions.</p>
+                            <ul class="record-features">
+                                <li>Large cash transaction records</li>
+                                <li>Virtual currency transaction records</li>
+                                <li>Suspicious transaction records</li>
+                                <li>Transaction documentation</li>
+                            </ul>
+                            <div class="record-actions">
+                                <button class="btn-record btn-primary" onclick="openRecordType('transaction-records')">Manage Records</button>
+                                <button class="btn-record btn-secondary" onclick="viewRecordDetails('transaction-records')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Business Relationship Records -->
+                        <div class="record-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="record-header-card">
+                                <div class="record-icon">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <div>
+                                    <div class="record-title-card">Business Relationship Records</div>
+                                    <div class="record-subtitle-card">Relationship Documentation</div>
+                                </div>
+                            </div>
+                            <p class="record-description">Records of business relationships, including client onboarding, ongoing monitoring, and relationship management documentation.</p>
+                            <ul class="record-features">
+                                <li>Client onboarding records</li>
+                                <li>Ongoing monitoring documentation</li>
+                                <li>Relationship management records</li>
+                                <li>Business purpose documentation</li>
+                            </ul>
+                            <div class="record-actions">
+                                <button class="btn-record btn-primary" onclick="openRecordType('business-relationship')">Manage Records</button>
+                                <button class="btn-record btn-secondary" onclick="viewRecordDetails('business-relationship')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- PEP and Sanctions Records -->
+                        <div class="record-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="record-header-card">
+                                <div class="record-icon">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <div>
+                                    <div class="record-title-card">PEP and Sanctions Records</div>
+                                    <div class="record-subtitle-card">Risk Assessment</div>
+                                </div>
+                            </div>
+                            <p class="record-description">Records of PEP screening, sanctions checking, and enhanced due diligence activities for high-risk clients.</p>
+                            <ul class="record-features">
+                                <li>PEP screening records</li>
+                                <li>Sanctions checking documentation</li>
+                                <li>Enhanced due diligence records</li>
+                                <li>Risk assessment documentation</li>
+                            </ul>
+                            <div class="record-actions">
+                                <button class="btn-record btn-primary" onclick="openRecordType('pep-sanctions')">Manage Records</button>
+                                <button class="btn-record btn-secondary" onclick="viewRecordDetails('pep-sanctions')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Compliance Program Records -->
+                        <div class="record-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="record-header-card">
+                                <div class="record-icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div>
+                                    <div class="record-title-card">Compliance Program Records</div>
+                                    <div class="record-subtitle-card">Program Documentation</div>
+                                </div>
+                            </div>
+                            <p class="record-description">Records of compliance program activities, including policies, procedures, training, and program effectiveness monitoring.</p>
+                            <ul class="record-features">
+                                <li>Policy and procedure records</li>
+                                <li>Training documentation</li>
+                                <li>Program effectiveness monitoring</li>
+                                <li>Compliance audit records</li>
+                            </ul>
+                            <div class="record-actions">
+                                <button class="btn-record btn-primary" onclick="openRecordType('compliance-program')">Manage Records</button>
+                                <button class="btn-record btn-secondary" onclick="viewRecordDetails('compliance-program')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Reporting Records -->
+                        <div class="record-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="record-header-card">
+                                <div class="record-icon">
+                                    <i class="fas fa-file-export"></i>
+                                </div>
+                                <div>
+                                    <div class="record-title-card">Reporting Records</div>
+                                    <div class="record-subtitle-card">Report Documentation</div>
+                                </div>
+                            </div>
+                            <p class="record-description">Records of all reports submitted to FINTRAC, including STRs, LCTRs, VCTRs, and other regulatory reports.</p>
+                            <ul class="record-features">
+                                <li>STR submission records</li>
+                                <li>LCTR submission records</li>
+                                <li>VCTR submission records</li>
+                                <li>Report acknowledgment records</li>
+                            </ul>
+                            <div class="record-actions">
+                                <button class="btn-record btn-primary" onclick="openRecordType('reporting-records')">Manage Records</button>
+                                <button class="btn-record btn-secondary" onclick="viewRecordDetails('reporting-records')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Record List Tab -->
+                <div id="record-list" class="tab-content">
+                    <h2>Record Management</h2>
+                    
+                    <!-- Record Alert -->
+                    <div class="record-alert">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <strong>Compliance Alert:</strong> 955 records require immediate attention to meet FINTRAC record keeping requirements.
+                        </div>
+                    </div>
+                    
+                    <div class="record-list">
+                        <!-- Sample Record 1 -->
+                        <div class="record-item">
+                            <div class="record-avatar">CID</div>
+                            <div class="record-info">
+                                <div class="record-name">Client ID: CLI-001</div>
+                                <div class="record-details">Type: Client Identification | Created: 2024-01-15 | Last Updated: 2024-01-20 | Retention: 5 years</div>
+                            </div>
+                            <div class="record-status status-compliant">Compliant</div>
+                            <div class="record-actions-list">
+                                <button class="btn-record-action btn-view" onclick="viewRecordDetails('CLI-001')">View</button>
+                                <button class="btn-record-action btn-edit" onclick="editRecord('CLI-001')">Edit</button>
+                                <button class="btn-record-action btn-archive" onclick="archiveRecord('CLI-001')">Archive</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Record 2 -->
+                        <div class="record-item">
+                            <div class="record-avatar">TXN</div>
+                            <div class="record-info">
+                                <div class="record-name">Transaction: TXN-2024-001</div>
+                                <div class="record-details">Type: Large Cash Transaction | Created: 2024-01-16 | Last Updated: 2024-01-16 | Retention: 5 years</div>
+                            </div>
+                            <div class="record-status status-compliant">Compliant</div>
+                            <div class="record-actions-list">
+                                <button class="btn-record-action btn-view" onclick="viewRecordDetails('TXN-2024-001')">View</button>
+                                <button class="btn-record-action btn-edit" onclick="editRecord('TXN-2024-001')">Edit</button>
+                                <button class="btn-record-action btn-archive" onclick="archiveRecord('TXN-2024-001')">Archive</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Record 3 -->
+                        <div class="record-item">
+                            <div class="record-avatar">PEP</div>
+                            <div class="record-info">
+                                <div class="record-name">PEP Screening: PEP-2024-001</div>
+                                <div class="record-details">Type: PEP Screening | Created: 2024-01-17 | Last Updated: 2024-01-18 | Retention: 5 years</div>
+                            </div>
+                            <div class="record-status status-non-compliant">Non-Compliant</div>
+                            <div class="record-actions-list">
+                                <button class="btn-record-action btn-view" onclick="viewRecordDetails('PEP-2024-001')">View</button>
+                                <button class="btn-record-action btn-edit" onclick="editRecord('PEP-2024-001')">Edit</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Record 4 -->
+                        <div class="record-item">
+                            <div class="record-avatar">STR</div>
+                            <div class="record-info">
+                                <div class="record-name">Suspicious Transaction: STR-2024-001</div>
+                                <div class="record-details">Type: Suspicious Transaction Report | Created: 2024-01-18 | Last Updated: 2024-01-19 | Retention: 5 years</div>
+                            </div>
+                            <div class="record-status status-pending">Pending</div>
+                            <div class="record-actions-list">
+                                <button class="btn-record-action btn-view" onclick="viewRecordDetails('STR-2024-001')">View</button>
+                                <button class="btn-record-action btn-edit" onclick="editRecord('STR-2024-001')">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Record Creation Tab -->
+                <div id="record-creation" class="tab-content">
+                    <h2>Create FINTRAC Record</h2>
+                    <div class="record-form">
+                        <h3>Record Information</h3>
+                        <form id="recordCreationForm">
+                            <div class="form-group">
+                                <label class="form-label" for="recordType">Record Type</label>
+                                <select id="recordType" class="form-select" required>
+                                    <option value="">Select record type</option>
+                                    <option value="client-identification">Client Identification</option>
+                                    <option value="transaction-record">Transaction Record</option>
+                                    <option value="business-relationship">Business Relationship</option>
+                                    <option value="pep-sanctions">PEP and Sanctions</option>
+                                    <option value="compliance-program">Compliance Program</option>
+                                    <option value="reporting-record">Reporting Record</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="recordTitle">Record Title</label>
+                                <input type="text" id="recordTitle" class="form-input" placeholder="Enter record title" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="recordDescription">Record Description</label>
+                                <textarea id="recordDescription" class="form-textarea" placeholder="Provide detailed description of the record" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="recordDate">Record Date</label>
+                                <input type="date" id="recordDate" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="retentionPeriod">Retention Period (Years)</label>
+                                <select id="retentionPeriod" class="form-select" required>
+                                    <option value="">Select retention period</option>
+                                    <option value="5">5 Years (Standard)</option>
+                                    <option value="7">7 Years (Extended)</option>
+                                    <option value="10">10 Years (Long-term)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="recordContent">Record Content</label>
+                                <textarea id="recordContent" class="form-textarea" placeholder="Enter the content or details of the record" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="additionalNotes">Additional Notes</label>
+                                <textarea id="additionalNotes" class="form-textarea" placeholder="Include any additional notes or observations"></textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn-form btn-cancel" onclick="resetRecordForm()">Reset</button>
+                                <button type="submit" class="btn-form btn-submit">Create Record</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div id="reports" class="tab-content">
+                    <h2>Record Keeping Reports</h2>
+                    <div class="record-grid">
+                        <!-- Record Compliance Report -->
+                        <div class="record-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="record-header-card">
+                                <div class="record-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div>
+                                    <div class="record-title-card">Record Compliance Report</div>
+                                    <div class="record-subtitle-card">Compliance Overview</div>
+                                </div>
+                            </div>
+                            <p class="record-description">Comprehensive report on record keeping compliance, including compliance rates, non-compliance issues, and remediation activities.</p>
+                            <ul class="record-features">
+                                <li>Compliance rate analysis</li>
+                                <li>Non-compliance identification</li>
+                                <li>Remediation tracking</li>
+                                <li>Compliance trends</li>
+                            </ul>
+                            <div class="record-actions">
+                                <button class="btn-record btn-primary" onclick="generateRecordReport('compliance')">Generate Report</button>
+                                <button class="btn-record btn-secondary" onclick="viewReportDetails('compliance')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Retention Management Report -->
+                        <div class="record-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="record-header-card">
+                                <div class="record-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <div class="record-title-card">Retention Management Report</div>
+                                    <div class="record-subtitle-card">Retention Tracking</div>
+                                </div>
+                            </div>
+                            <p class="record-description">Detailed report on record retention management, including retention periods, expiration dates, and archival activities.</p>
+                            <ul class="record-features">
+                                <li>Retention period tracking</li>
+                                <li>Expiration date monitoring</li>
+                                <li>Archival activity reports</li>
+                                <li>Retention compliance</li>
+                            </ul>
+                            <div class="record-actions">
+                                <button class="btn-record btn-primary" onclick="generateRecordReport('retention')">Generate Report</button>
+                                <button class="btn-record btn-secondary" onclick="viewReportDetails('retention')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Audit Trail Report -->
+                        <div class="record-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="record-header-card">
+                                <div class="record-icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div>
+                                    <div class="record-title-card">Audit Trail Report</div>
+                                    <div class="record-subtitle-card">Audit Documentation</div>
+                                </div>
+                            </div>
+                            <p class="record-description">Complete audit trail of record keeping activities, including record creation, modifications, access, and archival.</p>
+                            <ul class="record-features">
+                                <li>Record creation audit trail</li>
+                                <li>Modification tracking</li>
+                                <li>Access log analysis</li>
+                                <li>Archival documentation</li>
+                            </ul>
+                            <div class="record-actions">
+                                <button class="btn-record btn-primary" onclick="generateRecordReport('audit-trail')">Generate Report</button>
+                                <button class="btn-record btn-secondary" onclick="viewReportDetails('audit-trail')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Tab Functions
+        function showTab(tabId) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+        }
+
+        // Record Functions
+        function openRecordType(recordType) {
+            showNotification(`Opening ${recordType} record management...`, 'info');
+        }
+
+        function viewRecordDetails(recordType) {
+            showNotification(`Viewing details for ${recordType} records...`, 'info');
+        }
+
+        // Record List Functions
+        function viewRecordDetails(recordId) {
+            showNotification(`Viewing record details for ${recordId}...`, 'info');
+        }
+
+        function editRecord(recordId) {
+            showNotification(`Editing record ${recordId}...`, 'info');
+        }
+
+        function archiveRecord(recordId) {
+            showNotification(`Archiving record ${recordId}...`, 'success');
+        }
+
+        // Report Functions
+        function generateRecordReport(reportType) {
+            showNotification(`Generating ${reportType} report...`, 'info');
+        }
+
+        function viewReportDetails(reportType) {
+            showNotification(`Viewing details for ${reportType} report...`, 'info');
+        }
+
+        // Form Functions
+        function resetRecordForm() {
+            document.getElementById('recordCreationForm').reset();
+            showNotification('Record form reset successfully', 'info');
+        }
+
+        // Form submission
+        document.getElementById('recordCreationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Record created successfully', 'success');
+        });
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

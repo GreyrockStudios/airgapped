@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board Reporting - Compliance Framework</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Board Reporting</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <div class="logo-text">
+                            <div class="logo-title">Air-Gapped AI</div>
+                            <div class="logo-subtitle">ADMIN PORTAL</div>
+                        </div>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../01-Main-Navigation/admin-portal.html" class="nav-link"><i class="fas fa-tachometer-alt nav-icon"></i><span>Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/alerts.html" class="nav-link"><i class="fas fa-bell nav-icon"></i><span>Alerts & Notifications</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/system-health.html" class="nav-link"><i class="fas fa-heartbeat nav-icon"></i><span>System Health</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>User & Access Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../02-User-Access-Management/iam.html" class="nav-link"><i class="fas fa-users nav-icon"></i><span>Identity & Access Management</span></a></li>
+                            <li class="nav-item"><a href="../02-User-Access-Management/rbac-management.html" class="nav-link"><i class="fas fa-shield-alt nav-icon"></i><span>RBAC Management</span></a></li>
+                            <li class="nav-item"><a href="../02-User-Access-Management/team-management.html" class="nav-link"><i class="fas fa-user-friends nav-icon"></i><span>Team Management</span></a></li>
+                            <li class="nav-item"><a href="../02-User-Access-Management/super-admin-dashboard.html" class="nav-link"><i class="fas fa-crown nav-icon"></i><span>Super Admin Dashboard</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Reporting & Analytics</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../06-Reporting-Analytics/board-reporting.html" class="nav-link active"><i class="fas fa-chart-bar nav-icon"></i><span>Board Reporting</span></a></li>
+                            <li class="nav-item"><a href="../06-Reporting-Analytics/custom-reports.html" class="nav-link"><i class="fas fa-chart-pie nav-icon"></i><span>Custom Reports</span></a></li>
+                            <li class="nav-item"><a href="../06-Reporting-Analytics/package-reporting.html" class="nav-link"><i class="fas fa-box nav-icon"></i><span>Package Reporting</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>AI System Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../03-AI-System-Management/ai-models.html" class="nav-link"><i class="fas fa-brain nav-icon"></i><span>AI Models</span></a></li>
+                            <li class="nav-item"><a href="../03-AI-System-Management/ai-analytics.html" class="nav-link"><i class="fas fa-chart-line nav-icon"></i><span>AI Analytics</span></a></li>
+                            <li class="nav-item"><a href="../03-AI-System-Management/ai-policies.html" class="nav-link"><i class="fas fa-cog nav-icon"></i><span>AI Policies</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Compliance & Governance</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../04-Compliance-Governance/compliance-dashboard.html" class="nav-link"><i class="fas fa-clipboard-check nav-icon"></i><span>Compliance Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../04-Compliance-Governance/fintrac-compliance.html" class="nav-link"><i class="fas fa-file-invoice nav-icon"></i><span>FINTRAC Compliance</span></a></li>
+                            <li class="nav-item"><a href="../04-Compliance-Governance/fsra-compliance.html" class="nav-link"><i class="fas fa-balance-scale nav-icon"></i><span>FSRA Compliance</span></a></li>
+                            <li class="nav-item"><a href="../04-Compliance-Governance/iso27001-compliance.html" class="nav-link"><i class="fas fa-certificate nav-icon"></i><span>ISO 27001 Compliance</span></a></li>
+                            <li class="nav-item"><a href="../04-Compliance-Governance/cis-controls.html" class="nav-link"><i class="fas fa-lock nav-icon"></i><span>CIS Controls</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Policy & Document Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/policy-management.html" class="nav-link"><i class="fas fa-file-alt nav-icon"></i><span>Policy Management</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/hr-policies.html" class="nav-link"><i class="fas fa-user-tie nav-icon"></i><span>HR Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/it-policies.html" class="nav-link"><i class="fas fa-laptop nav-icon"></i><span>IT Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/employment-policies.html" class="nav-link"><i class="fas fa-briefcase nav-icon"></i><span>Employment Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/lending-policies.html" class="nav-link"><i class="fas fa-hand-holding-usd nav-icon"></i><span>Lending Policies</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Data & Risk Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../07-Data-Risk-Management/data-sovereignty.html" class="nav-link"><i class="fas fa-database nav-icon"></i><span>Data Sovereignty</span></a></li>
+                            <li class="nav-item"><a href="../07-Data-Risk-Management/third-party-risk.html" class="nav-link"><i class="fas fa-exclamation-triangle nav-icon"></i><span>Third Party Risk</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Billing & Usage</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../08-Billing-Usage/billing-usage.html" class="nav-link"><i class="fas fa-credit-card nav-icon"></i><span>Billing & Usage</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Maintenance & Operations</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../09-Maintenance-Operations/system-maintenance.html" class="nav-link"><i class="fas fa-tools nav-icon"></i><span>System Maintenance</span></a></li>
+                            <li class="nav-item"><a href="../09-Maintenance-Operations/backup-recovery.html" class="nav-link"><i class="fas fa-hdd nav-icon"></i><span>Backup & Recovery</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Notifications & Alerts</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../10-Notifications-Alerts/alert-settings.html" class="nav-link"><i class="fas fa-cog nav-icon"></i><span>Alert Settings</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Customer Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../11-Customer-Management/customer-dashboard.html" class="nav-link"><i class="fas fa-users nav-icon"></i><span>Customer Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../11-Customer-Management/customer-profiles.html" class="nav-link"><i class="fas fa-user nav-icon"></i><span>Customer Profiles</span></a></li>
+                            <li class="nav-item"><a href="../11-Customer-Management/customer-onboarding.html" class="nav-link"><i class="fas fa-user-plus nav-icon"></i><span>Customer Onboarding</span></a></li>
+                            <li class="nav-item"><a href="../11-Customer-Management/customer-analytics.html" class="nav-link"><i class="fas fa-chart-line nav-icon"></i><span>Customer Analytics</span></a></li>
+                            <li class="nav-item"><a href="../11-Customer-Management/customer-billing.html" class="nav-link"><i class="fas fa-credit-card nav-icon"></i><span>Customer Billing</span></a></li>
+                            <li class="nav-item"><a href="../11-Customer-Management/customer-support.html" class="nav-link"><i class="fas fa-headset nav-icon"></i><span>Customer Support</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Integrations</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../12-Integrations/integration-dashboard.html" class="nav-link"><i class="fas fa-plug nav-icon"></i><span>Integration Dashboard</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>API Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../13-API-Integrations/api-dashboard.html" class="nav-link"><i class="fas fa-code nav-icon"></i><span>API Dashboard</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Module Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../14-Module-Management/module-dashboard.html" class="nav-link"><i class="fas fa-puzzle-piece nav-icon"></i><span>Module Dashboard</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Support & Ticketing</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../15-Support-Ticketing/ticket-dashboard.html" class="nav-link"><i class="fas fa-ticket-alt nav-icon"></i><span>Ticket Dashboard</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../../index.html" class="nav-link"><i class="fas fa-external-link-alt nav-icon"></i><span>Exit Admin</span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="admin-portal.html">Dashboard</a>
+                <span>/</span>
+                <a href="compliance-dashboard.html">Compliance</a>
+                <span>/</span>
+                <span>Board Reporting</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Board Reporting</h2>
+                    <p>Board of Directors Reporting Area with Automated Report Generation</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('newBoardReportModal')">
+                        <i class="fas fa-plus"></i> New Report
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateBoardPackage()">
+                        <i class="fas fa-file-pdf"></i> Generate Package
+                    </button>
+                </div>
+            </div>
+
+            <!-- Board Overview -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>24</h3>
+                        <p>Board Reports</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>8</h3>
+                        <p>Monthly Reports</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>96.8%</h3>
+                        <p>Report Accuracy</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>2.3</h3>
+                        <p>Avg. Days to Generate</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Categories -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Report Categories</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('reportCategoryManagementModal')">
+                            <i class="fas fa-cog"></i> Manage Categories
+                        </button>
+                    </div>
+                </div>
+                <div class="report-categories">
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Compliance Reports</h4>
+                                <p>Comprehensive compliance status and regulatory adherence reports</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">8</span>
+                                <span class="label">Reports</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Generated:</span>
+                                <span class="value">2024-03-25</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">Monthly</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-04-25</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewReportCategory('compliance')">View Reports</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageReportCategory('compliance')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Financial Reports</h4>
+                                <p>Financial performance, risk metrics, and business intelligence reports</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">6</span>
+                                <span class="label">Reports</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Generated:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">Monthly</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-04-20</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewReportCategory('financial')">View Reports</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageReportCategory('financial')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Risk Reports</h4>
+                                <p>Risk assessment, mitigation strategies, and incident management reports</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">5</span>
+                                <span class="label">Reports</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Generated:</span>
+                                <span class="value">2024-03-22</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">Monthly</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-04-22</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewReportCategory('risk')">View Reports</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageReportCategory('risk')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Operational Reports</h4>
+                                <p>Operational efficiency, performance metrics, and system health reports</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">5</span>
+                                <span class="label">Reports</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Generated:</span>
+                                <span class="value">2024-03-18</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">Monthly</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-04-18</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewReportCategory('operational')">View Reports</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageReportCategory('operational')">Manage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Reports -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Recent Reports</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('recentReportsModal')">
+                            <i class="fas fa-history"></i> View All
+                        </button>
+                    </div>
+                </div>
+                <div class="recent-reports-list">
+                    <div class="report-card">
+                        <div class="report-header">
+                            <div class="report-info">
+                                <h4>Monthly Compliance Report</h4>
+                                <p>Comprehensive compliance status across all regulatory frameworks</p>
+                            </div>
+                            <div class="report-status">
+                                <span class="status-badge completed">Completed</span>
+                            </div>
+                        </div>
+                        <div class="report-details">
+                            <div class="detail-item">
+                                <span class="label">Report ID:</span>
+                                <span class="value">BR-COMP-2024-03</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Generated:</span>
+                                <span class="value">2024-03-25</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Pages:</span>
+                                <span class="value">45</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Size:</span>
+                                <span class="value">2.3 MB</span>
+                            </div>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewBoardReport('BR-COMP-2024-03')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadBoardReport('BR-COMP-2024-03')">Download</button>
+                            <button class="btn btn-sm btn-warning" onclick="editBoardReport('BR-COMP-2024-03')">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-header">
+                            <div class="report-info">
+                                <h4>Financial Risk Assessment</h4>
+                                <p>Quarterly financial risk analysis and mitigation strategies</p>
+                            </div>
+                            <div class="report-status">
+                                <span class="status-badge completed">Completed</span>
+                            </div>
+                        </div>
+                        <div class="report-details">
+                            <div class="detail-item">
+                                <span class="label">Report ID:</span>
+                                <span class="value">BR-FIN-2024-Q1</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Generated:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Pages:</span>
+                                <span class="value">32</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Size:</span>
+                                <span class="value">1.8 MB</span>
+                            </div>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewBoardReport('BR-FIN-2024-Q1')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadBoardReport('BR-FIN-2024-Q1')">Download</button>
+                            <button class="btn btn-sm btn-warning" onclick="editBoardReport('BR-FIN-2024-Q1')">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-header">
+                            <div class="report-info">
+                                <h4>Operational Performance</h4>
+                                <p>Monthly operational metrics and system performance analysis</p>
+                            </div>
+                            <div class="report-status">
+                                <span class="status-badge in-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <div class="report-details">
+                            <div class="detail-item">
+                                <span class="label">Report ID:</span>
+                                <span class="value">BR-OPS-2024-03</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Started:</span>
+                                <span class="value">2024-03-22</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Progress:</span>
+                                <span class="value">75%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">ETA:</span>
+                                <span class="value">2024-03-28</span>
+                            </div>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewBoardReport('BR-OPS-2024-03')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadBoardReport('BR-OPS-2024-03')">Download</button>
+                            <button class="btn btn-sm btn-warning" onclick="editBoardReport('BR-OPS-2024-03')">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Templates -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Report Templates</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('reportTemplatesModal')">
+                            <i class="fas fa-file-alt"></i> Manage Templates
+                        </button>
+                    </div>
+                </div>
+                <div class="report-templates-list">
+                    <div class="template-card">
+                        <div class="template-header">
+                            <div class="template-info">
+                                <h4>Executive Summary Template</h4>
+                                <p>High-level executive summary for board presentations</p>
+                            </div>
+                            <div class="template-usage">
+                                <span class="usage-count">12</span>
+                                <span class="usage-label">Uses</span>
+                            </div>
+                        </div>
+                        <div class="template-details">
+                            <div class="detail-item">
+                                <span class="label">Template ID:</span>
+                                <span class="value">TMP-EXEC-001</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-15</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Sections:</span>
+                                <span class="value">8</span>
+                            </div>
+                        </div>
+                        <div class="template-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewReportTemplate('TMP-EXEC-001')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editReportTemplate('TMP-EXEC-001')">Edit</button>
+                            <button class="btn btn-sm btn-warning" onclick="useReportTemplate('TMP-EXEC-001')">Use</button>
+                        </div>
+                    </div>
+
+                    <div class="template-card">
+                        <div class="template-header">
+                            <div class="template-info">
+                                <h4>Compliance Dashboard Template</h4>
+                                <p>Comprehensive compliance status dashboard template</p>
+                            </div>
+                            <div class="template-usage">
+                                <span class="usage-count">8</span>
+                                <span class="usage-label">Uses</span>
+                            </div>
+                        </div>
+                        <div class="template-details">
+                            <div class="detail-item">
+                                <span class="label">Template ID:</span>
+                                <span class="value">TMP-COMP-002</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-18</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Sections:</span>
+                                <span class="value">12</span>
+                            </div>
+                        </div>
+                        <div class="template-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewReportTemplate('TMP-COMP-002')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editReportTemplate('TMP-COMP-002')">Edit</button>
+                            <button class="btn btn-sm btn-warning" onclick="useReportTemplate('TMP-COMP-002')">Use</button>
+                        </div>
+                    </div>
+
+                    <div class="template-card">
+                        <div class="template-header">
+                            <div class="template-info">
+                                <h4>Risk Assessment Template</h4>
+                                <p>Detailed risk assessment and mitigation strategy template</p>
+                            </div>
+                            <div class="template-usage">
+                                <span class="usage-count">6</span>
+                                <span class="usage-label">Uses</span>
+                            </div>
+                        </div>
+                        <div class="template-details">
+                            <div class="detail-item">
+                                <span class="label">Template ID:</span>
+                                <span class="value">TMP-RISK-003</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Sections:</span>
+                                <span class="value">10</span>
+                            </div>
+                        </div>
+                        <div class="template-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewReportTemplate('TMP-RISK-003')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editReportTemplate('TMP-RISK-003')">Edit</button>
+                            <button class="btn btn-sm btn-warning" onclick="useReportTemplate('TMP-RISK-003')">Use</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="newBoardReportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Board Report</h3>
+                <button class="close" onclick="closeModal('newBoardReportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newBoardReportForm">
+                    <div class="form-group">
+                        <label for="boardReportName">Report Name</label>
+                        <input type="text" id="boardReportName" placeholder="Enter report name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="boardReportCategory">Category</label>
+                        <select id="boardReportCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="compliance">Compliance</option>
+                            <option value="financial">Financial</option>
+                            <option value="risk">Risk</option>
+                            <option value="operational">Operational</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="boardReportDescription">Description</label>
+                        <textarea id="boardReportDescription" placeholder="Enter report description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="boardReportTemplate">Template</label>
+                        <select id="boardReportTemplate" required>
+                            <option value="">Select Template</option>
+                            <option value="TMP-EXEC-001">Executive Summary Template</option>
+                            <option value="TMP-COMP-002">Compliance Dashboard Template</option>
+                            <option value="TMP-RISK-003">Risk Assessment Template</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="boardReportFrequency">Frequency</label>
+                        <select id="boardReportFrequency" required>
+                            <option value="">Select Frequency</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="quarterly">Quarterly</option>
+                            <option value="annually">Annually</option>
+                            <option value="on-demand">On Demand</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="boardReportAssignedTo">Assigned To</label>
+                        <select id="boardReportAssignedTo" required>
+                            <option value="">Select Assignee</option>
+                            <option value="compliance-officer">Compliance Officer</option>
+                            <option value="risk-manager">Risk Manager</option>
+                            <option value="financial-analyst">Financial Analyst</option>
+                            <option value="board-secretary">Board Secretary</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newBoardReportModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createBoardReport()">Create Report</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="reportCategoryManagementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Report Categories</h3>
+                <button class="close" onclick="closeModal('reportCategoryManagementModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="report-category-management">
+                    <div class="category-list">
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Compliance Reports</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editReportCategory('compliance')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewReportCategoryStats('compliance')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Reports: 8</span>
+                                <span>Frequency: Monthly</span>
+                                <span>Last Generated: 2024-03-25</span>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Financial Reports</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editReportCategory('financial')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewReportCategoryStats('financial')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Reports: 6</span>
+                                <span>Frequency: Monthly</span>
+                                <span>Last Generated: 2024-03-20</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('reportCategoryManagementModal')">Close</button>
+                <button class="btn btn-primary" onclick="createNewReportCategory()">Create New Category</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../theme.js"></script>
+    <script src="../expandable-sidebar.js"></script>
+    <script>
+        // Board Reporting specific functions
+        function viewReportCategory(categoryId) {
+            const categoryData = {
+                'compliance': {
+                    name: "Compliance Reports",
+                    count: 8,
+                    description: "Comprehensive compliance status and regulatory adherence reports"
+                },
+                'financial': {
+                    name: "Financial Reports",
+                    count: 6,
+                    description: "Financial performance, risk metrics, and business intelligence reports"
+                },
+                'risk': {
+                    name: "Risk Reports",
+                    count: 5,
+                    description: "Risk assessment, mitigation strategies, and incident management reports"
+                },
+                'operational': {
+                    name: "Operational Reports",
+                    count: 5,
+                    description: "Operational efficiency, performance metrics, and system health reports"
+                }
+            };
+
+            const category = categoryData[categoryId];
+            if (category) {
+                alert(`Category: ${category.name}\n\nDescription: ${category.description}\n\nTotal Reports: ${category.count}\n\nThis would open a detailed view of all board reports in this category.`);
+            }
+        }
+
+        function manageReportCategory(categoryId) {
+            alert(`Managing report category ${categoryId} - This would open the category management interface.`);
+        }
+
+        function viewBoardReport(reportId) {
+            alert(`Viewing board report ${reportId} - This would show detailed report information including content, metrics, and analysis.`);
+        }
+
+        function downloadBoardReport(reportId) {
+            alert(`Downloading board report ${reportId} - This would generate and download a PDF version of the report.`);
+        }
+
+        function editBoardReport(reportId) {
+            alert(`Editing board report ${reportId} - This would open the report editor interface.`);
+        }
+
+        function viewReportTemplate(templateId) {
+            alert(`Viewing report template ${templateId} - This would show the template structure and configuration.`);
+        }
+
+        function editReportTemplate(templateId) {
+            alert(`Editing report template ${templateId} - This would open the template editor interface.`);
+        }
+
+        function useReportTemplate(templateId) {
+            alert(`Using report template ${templateId} - This would create a new report based on this template.`);
+        }
+
+        function createBoardReport() {
+            const form = document.getElementById('newBoardReportForm');
+            const formData = new FormData(form);
+            
+            alert('Board report created successfully!');
+            closeModal('newBoardReportModal');
+            form.reset();
+        }
+
+        function generateBoardPackage() {
+            alert('Generating board package... This would create a comprehensive package of all board reports for the current period.');
+        }
+
+        function editReportCategory(categoryId) {
+            alert(`Editing report category ${categoryId} - This would open the category configuration interface.`);
+        }
+
+        function viewReportCategoryStats(categoryId) {
+            alert(`Viewing statistics for report category ${categoryId} - This would show detailed analytics including report counts, generation times, and usage patterns.`);
+        }
+
+        function createNewReportCategory() {
+            alert('Creating new report category... This would open the category creation wizard.');
+        }
+    </script>
+</body>
+</html>
+
+
+

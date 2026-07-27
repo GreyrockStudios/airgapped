@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Management | CIS Controls Policy Templates | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    
+    <style>
+        .document-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .document-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .document-description {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .control-section {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .control-header {
+            background: var(--background-tertiary);
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .control-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .control-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+        
+        .control-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .control-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .upload-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .upload-btn:hover {
+            background: var(--accent-primary);
+        }
+        
+        .document-list {
+            padding: 1.5rem;
+        }
+        
+        .document-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            background: var(--background-primary);
+            transition: all 0.2s ease;
+        }
+        
+        .document-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .document-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            background: var(--background-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        .document-info {
+            flex: 1;
+        }
+        
+        .document-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .document-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .document-version {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .document-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-action {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-view {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .btn-download {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-versions {
+            background: var(--background-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-assign {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .sub-control-assignment {
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        .assigned-control {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.125rem 0.375rem;
+            border-radius: 3px;
+            margin-right: 0.25rem;
+            font-size: 0.7rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - Document Management</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">DOCUMENT MANAGEMENT</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="../compliance-dashboard.html" class="nav-link">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../cis-controls.html" class="nav-link">
+                                <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>CIS Controls v8</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="fas fa-file-alt nav-icon"></i>
+                                <span>Document Management</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="../admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../cis-controls.html" class="breadcrumb-link">CIS Controls v8</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Document Management</span>
+                    </div>
+                </nav>
+
+                <!-- Document Header -->
+                <div class="document-header">
+                    <h1 class="document-title">Document Management</h1>
+                    <p class="document-description">Policy Document Structure - Comprehensive policy templates and document management for all CIS Controls with version control, assignment tracking, and download capabilities.</p>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">18</div>
+                        <div class="stat-label">CIS Controls</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">156</div>
+                        <div class="stat-label">Policy Documents</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">89</div>
+                        <div class="stat-label">Sub-Controls</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">342</div>
+                        <div class="stat-label">Total Versions</div>
+                    </div>
+                </div>
+
+                <!-- Policy Document Structure -->
+                <h2>Policy Document Structure</h2>
+
+                <!-- CIS Control 1 - Asset Inventory -->
+                <div class="control-section">
+                    <div class="control-header">
+                        <div class="control-info">
+                            <div class="control-icon">
+                                <i class="fas fa-desktop"></i>
+                            </div>
+                            <div>
+                                <div class="control-title">CIS Control 1 - Asset Inventory</div>
+                                <div class="control-subtitle">Inventory and Control of Enterprise Assets</div>
+                            </div>
+                        </div>
+                        <button class="upload-btn" onclick="openUploadModal('control-01')">
+                            <i class="fas fa-upload"></i> Upload
+                        </button>
+                    </div>
+                    <div class="document-list">
+                        <!-- Asset Inventory Policy v2.1 -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Asset Inventory Policy v2.1.pdf</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-01-15</span>
+                                    <span>Size: 2.4 MB</span>
+                                    <span>Author: Compliance Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">1.1</span>
+                                    <span class="assigned-control">1.2</span>
+                                    <span class="assigned-control">1.3</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="viewDocument('asset-inventory-policy-v2.1')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('asset-inventory-policy-v2.1')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('asset-inventory-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('asset-inventory-policy-v2.1')">Assign</button>
+                            </div>
+                        </div>
+
+                        <!-- Asset Discovery Procedures -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-word"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Asset Discovery Procedures.docx</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-01-12</span>
+                                    <span>Size: 1.8 MB</span>
+                                    <span>Author: IT Operations</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">1.1</span>
+                                    <span class="assigned-control">1.4</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="viewDocument('asset-discovery-procedures')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('asset-discovery-procedures')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('asset-discovery-procedures')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('asset-discovery-procedures')">Assign</button>
+                            </div>
+                        </div>
+
+                        <!-- Unauthorized Asset Response Plan -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Unauthorized Asset Response Plan.pdf</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-01-10</span>
+                                    <span>Size: 3.2 MB</span>
+                                    <span>Author: Security Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">1.3</span>
+                                    <span class="assigned-control">1.5</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="viewDocument('unauthorized-asset-response')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('unauthorized-asset-response')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('unauthorized-asset-response')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('unauthorized-asset-response')">Assign</button>
+                            </div>
+                        </div>
+
+                        <!-- DHCP Logging Configuration Guide -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">DHCP Logging Configuration Guide.pdf</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-01-08</span>
+                                    <span>Size: 1.5 MB</span>
+                                    <span>Author: Network Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">1.4</span>
+                                    <span class="assigned-control">1.5</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="viewDocument('dhcp-logging-config')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('dhcp-logging-config')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('dhcp-logging-config')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('dhcp-logging-config')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CIS Control 2 - Software Inventory -->
+                <div class="control-section">
+                    <div class="control-header">
+                        <div class="control-info">
+                            <div class="control-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div>
+                                <div class="control-title">CIS Control 2 - Software Inventory</div>
+                                <div class="control-subtitle">Inventory and Control of Software Assets</div>
+                            </div>
+                        </div>
+                        <button class="upload-btn" onclick="openUploadModal('control-02')">
+                            <i class="fas fa-upload"></i> Upload
+                        </button>
+                    </div>
+                    <div class="document-list">
+                        <!-- Software Inventory Policy -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Software Inventory Policy v1.8.pdf</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-01-14</span>
+                                    <span>Size: 2.1 MB</span>
+                                    <span>Author: Software Asset Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">2.1</span>
+                                    <span class="assigned-control">2.2</span>
+                                    <span class="assigned-control">2.3</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/software-inventory-policy-v1.8.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('software-inventory-policy-v1.8')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('software-inventory-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('software-inventory-policy-v1.8')">Assign</button>
+                            </div>
+                        </div>
+
+                        <!-- Software Discovery Procedures -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-word"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Software Discovery Procedures.docx</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-01-11</span>
+                                    <span>Size: 1.9 MB</span>
+                                    <span>Author: IT Operations</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">2.1</span>
+                                    <span class="assigned-control">2.4</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/software-discovery-procedures.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('software-discovery-procedures')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('software-discovery-procedures')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('software-discovery-procedures')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CIS Control 3 - Data Protection -->
+                <div class="control-section">
+                    <div class="control-header">
+                        <div class="control-info">
+                            <div class="control-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <div class="control-title">CIS Control 3 - Data Protection</div>
+                                <div class="control-subtitle">Data Protection</div>
+                            </div>
+                        </div>
+                        <button class="upload-btn" onclick="openUploadModal('control-03')">
+                            <i class="fas fa-upload"></i> Upload
+                        </button>
+                    </div>
+                    <div class="document-list">
+                        <!-- Data Protection Policy -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Data Protection Policy v1.2.pdf</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-03-15</span>
+                                    <span>Size: 3.2 MB</span>
+                                    <span>Author: Security Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">3.1</span>
+                                    <span class="assigned-control">3.2</span>
+                                    <span class="assigned-control">3.3</span>
+                                    <span class="assigned-control">3.4</span>
+                                    <span class="assigned-control">3.5</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/data-protection-policy-v1.2.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('data-protection-policy-v1.2')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('data-protection-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('data-protection-policy-v1.2')">Assign</button>
+                            </div>
+                        </div>
+
+                        <!-- Data Classification Procedures -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-word"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Data Classification Procedures.docx</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-03-15</span>
+                                    <span>Size: 2.8 MB</span>
+                                    <span>Author: Security Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">3.1</span>
+                                    <span class="assigned-control">3.2</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/data-classification-procedures.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('data-classification-procedures')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('data-classification-procedures')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('data-classification-procedures')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CIS Control 4 - Secure Configuration -->
+                <div class="control-section">
+                    <div class="control-header">
+                        <div class="control-info">
+                            <div class="control-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div>
+                                <div class="control-title">CIS Control 4 - Secure Configuration</div>
+                                <div class="control-subtitle">Secure Configuration of Enterprise Assets and Software</div>
+                            </div>
+                        </div>
+                        <button class="upload-btn" onclick="openUploadModal('control-04')">
+                            <i class="fas fa-upload"></i> Upload
+                        </button>
+                    </div>
+                    <div class="document-list">
+                        <!-- Secure Configuration Policy -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Secure Configuration Policy v1.3.pdf</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-03-20</span>
+                                    <span>Size: 3.5 MB</span>
+                                    <span>Author: Security Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">4.1</span>
+                                    <span class="assigned-control">4.2</span>
+                                    <span class="assigned-control">4.3</span>
+                                    <span class="assigned-control">4.4</span>
+                                    <span class="assigned-control">4.5</span>
+                                    <span class="assigned-control">4.6</span>
+                                    <span class="assigned-control">4.7</span>
+                                    <span class="assigned-control">4.8</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/secure-configuration-policy-v1.3.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('secure-configuration-policy-v1.3')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('secure-configuration-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('secure-configuration-policy-v1.3')">Assign</button>
+                            </div>
+                        </div>
+
+                        <!-- Configuration Management Procedures -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-word"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Configuration Management Procedures.docx</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-03-20</span>
+                                    <span>Size: 2.9 MB</span>
+                                    <span>Author: Security Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">4.1</span>
+                                    <span class="assigned-control">4.2</span>
+                                    <span class="assigned-control">4.6</span>
+                                    <span class="assigned-control">4.8</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/configuration-management-procedures.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('configuration-management-procedures')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('configuration-management-procedures')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('configuration-management-procedures')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CIS Control 5 - Account Management -->
+                <div class="control-section">
+                    <div class="control-header">
+                        <div class="control-info">
+                            <div class="control-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <div class="control-title">CIS Control 5 - Account Management</div>
+                                <div class="control-subtitle">Account Management</div>
+                            </div>
+                        </div>
+                        <button class="upload-btn" onclick="openUploadModal('control-05')">
+                            <i class="fas fa-upload"></i> Upload
+                        </button>
+                    </div>
+                    <div class="document-list">
+                        <!-- Account Management Policy -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Account Management Policy v1.4.pdf</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-03-25</span>
+                                    <span>Size: 3.8 MB</span>
+                                    <span>Author: Security Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">5.1</span>
+                                    <span class="assigned-control">5.2</span>
+                                    <span class="assigned-control">5.3</span>
+                                    <span class="assigned-control">5.4</span>
+                                    <span class="assigned-control">5.5</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/account-management-policy-v1.4.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('account-management-policy-v1.4')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('account-management-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('account-management-policy-v1.4')">Assign</button>
+                            </div>
+                        </div>
+
+                        <!-- User Provisioning Procedures -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-word"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">User Provisioning Procedures.docx</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-03-25</span>
+                                    <span>Size: 3.2 MB</span>
+                                    <span>Author: Security Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">5.1</span>
+                                    <span class="assigned-control">5.2</span>
+                                    <span class="assigned-control">5.3</span>
+                                    <span class="assigned-control">5.4</span>
+                                    <span class="assigned-control">5.5</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/user-provisioning-procedures.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('user-provisioning-procedures')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('user-provisioning-procedures')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('user-provisioning-procedures')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CIS Control 6 - Access Control Management -->
+                <div class="control-section">
+                    <div class="control-header">
+                        <div class="control-info">
+                            <div class="control-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div>
+                                <div class="control-title">CIS Control 6 - Access Control Management</div>
+                                <div class="control-subtitle">Access Control Management</div>
+                            </div>
+                        </div>
+                        <button class="upload-btn" onclick="openUploadModal('control-06')">
+                            <i class="fas fa-upload"></i> Upload
+                        </button>
+                    </div>
+                    <div class="document-list">
+                        <!-- Access Control Policy -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Access Control Policy v1.5.pdf</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-03-30</span>
+                                    <span>Size: 4.1 MB</span>
+                                    <span>Author: Security Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">6.1</span>
+                                    <span class="assigned-control">6.2</span>
+                                    <span class="assigned-control">6.3</span>
+                                    <span class="assigned-control">6.4</span>
+                                    <span class="assigned-control">6.5</span>
+                                    <span class="assigned-control">6.6</span>
+                                    <span class="assigned-control">6.7</span>
+                                    <span class="assigned-control">6.8</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/access-control-policy-v1.5.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('access-control-policy-v1.5')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('access-control-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('access-control-policy-v1.5')">Assign</button>
+                            </div>
+                        </div>
+
+                        <!-- Role-Based Access Control Procedures -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-word"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Role-Based Access Control Procedures.docx</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-03-30</span>
+                                    <span>Size: 3.6 MB</span>
+                                    <span>Author: Security Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">6.1</span>
+                                    <span class="assigned-control">6.2</span>
+                                    <span class="assigned-control">6.3</span>
+                                    <span class="assigned-control">6.4</span>
+                                    <span class="assigned-control">6.5</span>
+                                    <span class="assigned-control">6.6</span>
+                                    <span class="assigned-control">6.7</span>
+                                    <span class="assigned-control">6.8</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/role-based-access-control-procedures.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('role-based-access-control-procedures')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('role-based-access-control-procedures')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('role-based-access-control-procedures')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CIS Control 7 - Continuous Vulnerability Management -->
+                <div class="control-section">
+                    <div class="control-header">
+                        <div class="control-info">
+                            <div class="control-icon">
+                                <i class="fas fa-bug"></i>
+                            </div>
+                            <div>
+                                <div class="control-title">CIS Control 7 - Continuous Vulnerability Management</div>
+                                <div class="control-subtitle">Continuous Vulnerability Management</div>
+                            </div>
+                        </div>
+                        <button class="upload-btn" onclick="openUploadModal('control-07')">
+                            <i class="fas fa-upload"></i> Upload
+                        </button>
+                    </div>
+                    <div class="document-list">
+                        <!-- Vulnerability Management Policy -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Vulnerability Management Policy v1.6.pdf</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-03-30</span>
+                                    <span>Size: 4.3 MB</span>
+                                    <span>Author: Security Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">7.1</span>
+                                    <span class="assigned-control">7.2</span>
+                                    <span class="assigned-control">7.3</span>
+                                    <span class="assigned-control">7.4</span>
+                                    <span class="assigned-control">7.5</span>
+                                    <span class="assigned-control">7.6</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/vulnerability-management-policy-v1.6.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('vulnerability-management-policy-v1.6')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('vulnerability-management-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('vulnerability-management-policy-v1.6')">Assign</button>
+                            </div>
+                        </div>
+
+                        <!-- Vulnerability Scanning Procedures -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-word"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Vulnerability Scanning Procedures.docx</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-03-30</span>
+                                    <span>Size: 3.9 MB</span>
+                                    <span>Author: Security Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">7.1</span>
+                                    <span class="assigned-control">7.2</span>
+                                    <span class="assigned-control">7.3</span>
+                                    <span class="assigned-control">7.4</span>
+                                    <span class="assigned-control">7.5</span>
+                                    <span class="assigned-control">7.6</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/vulnerability-scanning-procedures.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('vulnerability-scanning-procedures')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('vulnerability-scanning-procedures')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('vulnerability-scanning-procedures')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CIS Control 8 - Audit Log Management -->
+                <div class="control-section">
+                    <div class="control-header">
+                        <div class="control-info">
+                            <div class="control-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div>
+                                <div class="control-title">CIS Control 8 - Audit Log Management</div>
+                                <div class="control-subtitle">Audit Log Management</div>
+                            </div>
+                        </div>
+                        <button class="upload-btn" onclick="openUploadModal('control-08')">
+                            <i class="fas fa-upload"></i> Upload
+                        </button>
+                    </div>
+                    <div class="document-list">
+                        <!-- Audit Log Management Policy -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Audit Log Management Policy v1.7.pdf</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-03-30</span>
+                                    <span>Size: 4.5 MB</span>
+                                    <span>Author: Security Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">8.1</span>
+                                    <span class="assigned-control">8.2</span>
+                                    <span class="assigned-control">8.3</span>
+                                    <span class="assigned-control">8.4</span>
+                                    <span class="assigned-control">8.5</span>
+                                    <span class="assigned-control">8.6</span>
+                                    <span class="assigned-control">8.7</span>
+                                    <span class="assigned-control">8.8</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/audit-log-management-policy-v1.7.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('audit-log-management-policy-v1.7')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('audit-log-management-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('audit-log-management-policy-v1.7')">Assign</button>
+                            </div>
+                        </div>
+
+                        <!-- Log Collection Procedures -->
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-file-word"></i>
+                            </div>
+                            <div class="document-info">
+                                <div class="document-name">Log Collection Procedures.docx</div>
+                                <div class="document-meta">
+                                    <span>Last Modified: 2024-03-30</span>
+                                    <span>Size: 4.1 MB</span>
+                                    <span>Author: Security Team</span>
+                                </div>
+                                <div class="sub-control-assignment">
+                                    <span class="assigned-control">8.1</span>
+                                    <span class="assigned-control">8.2</span>
+                                    <span class="assigned-control">8.3</span>
+                                    <span class="assigned-control">8.4</span>
+                                    <span class="assigned-control">8.5</span>
+                                    <span class="assigned-control">8.6</span>
+                                    <span class="assigned-control">8.7</span>
+                                    <span class="assigned-control">8.8</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/log-collection-procedures.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('log-collection-procedures')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('log-collection-procedures')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('log-collection-procedures')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CIS Control 9 - Email and Web Browser Protections -->
+        <div class="control-section">
+            <div class="control-header">
+                <div class="control-info">
+                    <div class="control-title">CIS Control 9 - Email and Web Browser Protections</div>
+                    <div class="control-description">Implement email and web browser protections to prevent malicious content from being executed on enterprise systems.</div>
+                </div>
+                <div class="control-status">
+                    <span class="status-badge compliant">Compliant</span>
+                </div>
+            </div>
+            <div class="control-content">
+                <div class="policy-templates">
+                    <h4>Policy Templates</h4>
+                    <div class="template-grid">
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Email Security Policy</h5>
+                                <p>Comprehensive policy for email security controls and protections</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v2.1</span>
+                                <span class="template-date">2024-01-15</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">9.1</span>
+                                    <span class="assigned-control">9.2</span>
+                                    <span class="assigned-control">9.3</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/email-security-policy.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('email-security-policy')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('email-security-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('email-security-policy')">Assign</button>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Web Browser Security Policy</h5>
+                                <p>Policy for securing web browsers and preventing malicious content execution</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v1.8</span>
+                                <span class="template-date">2024-01-10</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">9.4</span>
+                                    <span class="assigned-control">9.5</span>
+                                    <span class="assigned-control">9.6</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/web-browser-security-policy.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('web-browser-security-policy')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('web-browser-security-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('web-browser-security-policy')">Assign</button>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Email Filtering Configuration</h5>
+                                <p>Configuration guide for email filtering and spam protection</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v1.5</span>
+                                <span class="template-date">2024-01-08</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">9.1</span>
+                                    <span class="assigned-control">9.2</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/email-filtering-configuration.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('email-filtering-configuration')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('email-filtering-configuration')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('email-filtering-configuration')">Assign</button>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Web Content Filtering Policy</h5>
+                                <p>Policy for web content filtering and URL blocking</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v1.3</span>
+                                <span class="template-date">2024-01-05</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">9.4</span>
+                                    <span class="assigned-control">9.5</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/web-content-filtering-policy.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('web-content-filtering-policy')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('web-content-filtering-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('web-content-filtering-policy')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CIS Control 10 - Malware Defenses -->
+        <div class="control-section">
+            <div class="control-header">
+                <div class="control-info">
+                    <div class="control-title">CIS Control 10 - Malware Defenses</div>
+                    <div class="control-description">Implement malware defenses to prevent malicious code from executing on enterprise systems.</div>
+                </div>
+                <div class="control-status">
+                    <span class="status-badge compliant">Compliant</span>
+                </div>
+            </div>
+            <div class="control-content">
+                <div class="policy-templates">
+                    <h4>Policy Templates</h4>
+                    <div class="template-grid">
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Malware Defense Policy</h5>
+                                <p>Comprehensive policy for malware prevention and detection systems</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v2.3</span>
+                                <span class="template-date">2024-01-20</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">10.1</span>
+                                    <span class="assigned-control">10.2</span>
+                                    <span class="assigned-control">10.3</span>
+                                    <span class="assigned-control">10.4</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/malware-defense-policy.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('malware-defense-policy')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('malware-defense-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('malware-defense-policy')">Assign</button>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Anti-Malware Configuration</h5>
+                                <p>Configuration guide for anti-malware software and real-time protection</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v1.9</span>
+                                <span class="template-date">2024-01-18</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">10.1</span>
+                                    <span class="assigned-control">10.2</span>
+                                    <span class="assigned-control">10.5</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/anti-malware-configuration.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('anti-malware-configuration')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('anti-malware-configuration')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('anti-malware-configuration')">Assign</button>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Malware Incident Response</h5>
+                                <p>Procedures for responding to malware incidents and containment</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v1.7</span>
+                                <span class="template-date">2024-01-15</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">10.6</span>
+                                    <span class="assigned-control">10.7</span>
+                                    <span class="assigned-control">10.8</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/malware-incident-response.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('malware-incident-response')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('malware-incident-response')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('malware-incident-response')">Assign</button>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Signature Management</h5>
+                                <p>Policy for managing malware signatures and threat intelligence</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v1.4</span>
+                                <span class="template-date">2024-01-12</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">10.9</span>
+                                    <span class="assigned-control">10.10</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/signature-management.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('signature-management')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('signature-management')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('signature-management')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CIS Control 11 - Data Recovery -->
+        <div class="control-section">
+            <div class="control-header">
+                <div class="control-info">
+                    <div class="control-title">CIS Control 11 - Data Recovery</div>
+                    <div class="control-description">Implement data recovery capabilities to restore data from backups in case of data loss or corruption.</div>
+                </div>
+                <div class="control-status">
+                    <span class="status-badge compliant">Compliant</span>
+                </div>
+            </div>
+            <div class="control-content">
+                <div class="policy-templates">
+                    <h4>Policy Templates</h4>
+                    <div class="template-grid">
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Data Recovery Policy</h5>
+                                <p>Comprehensive policy for data recovery procedures and backup management</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v2.0</span>
+                                <span class="template-date">2024-01-22</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">11.1</span>
+                                    <span class="assigned-control">11.2</span>
+                                    <span class="assigned-control">11.3</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/data-recovery-policy.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('data-recovery-policy')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('data-recovery-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('data-recovery-policy')">Assign</button>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Backup Procedures</h5>
+                                <p>Detailed procedures for creating and managing data backups</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v1.8</span>
+                                <span class="template-date">2024-01-20</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">11.1</span>
+                                    <span class="assigned-control">11.2</span>
+                                    <span class="assigned-control">11.4</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/backup-procedures.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('backup-procedures')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('backup-procedures')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('backup-procedures')">Assign</button>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Recovery Testing</h5>
+                                <p>Procedures for testing data recovery capabilities and backup integrity</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v1.6</span>
+                                <span class="template-date">2024-01-18</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">11.5</span>
+                                    <span class="assigned-control">11.6</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/recovery-testing.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('recovery-testing')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('recovery-testing')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('recovery-testing')">Assign</button>
+                            </div>
+                        </div>
+
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Business Continuity</h5>
+                                <p>Business continuity planning and disaster recovery procedures</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v1.5</span>
+                                <span class="template-date">2024-01-15</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">11.3</span>
+                                    <span class="assigned-control">11.6</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/business-continuity.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('business-continuity')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('business-continuity')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('business-continuity')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CIS Control 12 - Network Infrastructure Management -->
+        <div class="control-section">
+            <div class="control-header">
+                <div class="control-info">
+                    <div class="control-title">CIS Control 12 - Network Infrastructure Management</div>
+                    <div class="control-description">Establish, implement, and actively manage network infrastructure devices to prevent unauthorized access.</div>
+                </div>
+                <div class="control-status">
+                    <span class="status-badge compliant">Compliant</span>
+                </div>
+            </div>
+            <div class="control-content">
+                <div class="policy-templates">
+                    <h4>Policy Templates</h4>
+                    <div class="template-grid">
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Network Infrastructure Policy</h5>
+                                <p>Comprehensive policy for network device management and security</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v2.2</span>
+                                <span class="template-date">2024-01-25</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">12.1</span>
+                                    <span class="assigned-control">12.2</span>
+                                    <span class="assigned-control">12.3</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/network-infrastructure-policy.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('network-infrastructure-policy')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('network-infrastructure-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('network-infrastructure-policy')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CIS Control 13 - Network Monitoring and Defense -->
+        <div class="control-section">
+            <div class="control-header">
+                <div class="control-info">
+                    <div class="control-title">CIS Control 13 - Network Monitoring and Defense</div>
+                    <div class="control-description">Operate and maintain network monitoring and defense capabilities to detect and respond to threats.</div>
+                </div>
+                <div class="control-status">
+                    <span class="status-badge compliant">Compliant</span>
+                </div>
+            </div>
+            <div class="control-content">
+                <div class="policy-templates">
+                    <h4>Policy Templates</h4>
+                    <div class="template-grid">
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Network Monitoring Policy</h5>
+                                <p>Policy for network traffic monitoring and intrusion detection</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v1.9</span>
+                                <span class="template-date">2024-01-23</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">13.1</span>
+                                    <span class="assigned-control">13.2</span>
+                                    <span class="assigned-control">13.3</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/network-monitoring-policy.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('network-monitoring-policy')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('network-monitoring-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('network-monitoring-policy')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CIS Control 14 - Security Awareness and Skills Training -->
+        <div class="control-section">
+            <div class="control-header">
+                <div class="control-info">
+                    <div class="control-title">CIS Control 14 - Security Awareness and Skills Training</div>
+                    <div class="control-description">Establish and maintain a security awareness program to influence behavior among the workforce.</div>
+                </div>
+                <div class="control-status">
+                    <span class="status-badge compliant">Compliant</span>
+                </div>
+            </div>
+            <div class="control-content">
+                <div class="policy-templates">
+                    <h4>Policy Templates</h4>
+                    <div class="template-grid">
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Security Awareness Policy</h5>
+                                <p>Comprehensive security awareness training program and policies</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v2.1</span>
+                                <span class="template-date">2024-01-28</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">14.1</span>
+                                    <span class="assigned-control">14.2</span>
+                                    <span class="assigned-control">14.3</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/security-awareness-policy.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('security-awareness-policy')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('security-awareness-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('security-awareness-policy')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CIS Control 15 - Service Provider Management -->
+        <div class="control-section">
+            <div class="control-header">
+                <div class="control-info">
+                    <div class="control-title">CIS Control 15 - Service Provider Management</div>
+                    <div class="control-description">Establish and maintain a comprehensive service provider management program.</div>
+                </div>
+                <div class="control-status">
+                    <span class="status-badge compliant">Compliant</span>
+                </div>
+            </div>
+            <div class="control-content">
+                <div class="policy-templates">
+                    <h4>Policy Templates</h4>
+                    <div class="template-grid">
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Service Provider Policy</h5>
+                                <p>Policy for managing third-party service providers and vendors</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v1.8</span>
+                                <span class="template-date">2024-01-26</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">15.1</span>
+                                    <span class="assigned-control">15.2</span>
+                                    <span class="assigned-control">15.3</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/service-provider-policy.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('service-provider-policy')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('service-provider-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('service-provider-policy')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CIS Control 16 - Application Software Security -->
+        <div class="control-section">
+            <div class="control-header">
+                <div class="control-info">
+                    <div class="control-title">CIS Control 16 - Application Software Security</div>
+                    <div class="control-description">Manage the security life cycle of in-house developed, hosted, or acquired software.</div>
+                </div>
+                <div class="control-status">
+                    <span class="status-badge compliant">Compliant</span>
+                </div>
+            </div>
+            <div class="control-content">
+                <div class="policy-templates">
+                    <h4>Policy Templates</h4>
+                    <div class="template-grid">
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Application Security Policy</h5>
+                                <p>Comprehensive policy for secure software development and management</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v2.3</span>
+                                <span class="template-date">2024-01-30</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">16.1</span>
+                                    <span class="assigned-control">16.2</span>
+                                    <span class="assigned-control">16.3</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/application-security-policy.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('application-security-policy')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('application-security-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('application-security-policy')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CIS Control 17 - Incident Response Management -->
+        <div class="control-section">
+            <div class="control-header">
+                <div class="control-info">
+                    <div class="control-title">CIS Control 17 - Incident Response Management</div>
+                    <div class="control-description">Establish and maintain an incident response capability to prepare for, detect, and respond to cybersecurity incidents.</div>
+                </div>
+                <div class="control-status">
+                    <span class="status-badge compliant">Compliant</span>
+                </div>
+            </div>
+            <div class="control-content">
+                <div class="policy-templates">
+                    <h4>Policy Templates</h4>
+                    <div class="template-grid">
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Incident Response Policy</h5>
+                                <p>Comprehensive incident response procedures and management framework</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v2.4</span>
+                                <span class="template-date">2024-02-01</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">17.1</span>
+                                    <span class="assigned-control">17.2</span>
+                                    <span class="assigned-control">17.3</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/incident-response-policy.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('incident-response-policy')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('incident-response-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('incident-response-policy')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CIS Control 18 - Penetration Testing -->
+        <div class="control-section">
+            <div class="control-header">
+                <div class="control-info">
+                    <div class="control-title">CIS Control 18 - Penetration Testing</div>
+                    <div class="control-description">Test the effectiveness and resiliency of enterprise assets through identifying and exploiting weaknesses.</div>
+                </div>
+                <div class="control-status">
+                    <span class="status-badge compliant">Compliant</span>
+                </div>
+            </div>
+            <div class="control-content">
+                <div class="policy-templates">
+                    <h4>Policy Templates</h4>
+                    <div class="template-grid">
+                        <div class="template-card">
+                            <div class="template-header">
+                                <h5>Penetration Testing Policy</h5>
+                                <p>Comprehensive policy for penetration testing and vulnerability assessment</p>
+                            </div>
+                            <div class="template-meta">
+                                <span class="template-version">v1.7</span>
+                                <span class="template-date">2024-02-03</span>
+                                <div class="assigned-controls">
+                                    <span class="assigned-control">18.1</span>
+                                    <span class="assigned-control">18.2</span>
+                                    <span class="assigned-control">18.3</span>
+                                </div>
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn-action btn-view" onclick="window.open('policies/penetration-testing-policy.html', '_blank')">View</button>
+                                <button class="btn-action btn-download" onclick="downloadDocument('penetration-testing-policy')">Download</button>
+                                <button class="btn-action btn-versions" onclick="viewVersions('penetration-testing-policy')">Versions</button>
+                                <button class="btn-action btn-assign" onclick="assignDocument('penetration-testing-policy')">Assign</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Document Management Functions
+        function viewDocument(documentId) {
+            showNotification(`Opening document viewer for: ${documentId}`, 'info');
+            // In a real implementation, this would open a PDF viewer or document preview
+        }
+
+        function downloadDocument(documentId) {
+            showNotification(`Downloading document: ${documentId}`, 'success');
+            // In a real implementation, this would trigger a file download
+        }
+
+        function viewVersions(documentId) {
+            showNotification(`Opening version history for: ${documentId}`, 'info');
+            // In a real implementation, this would show a modal with version history
+        }
+
+        function assignDocument(documentId) {
+            showNotification(`Opening assignment dialog for: ${documentId}`, 'info');
+            // In a real implementation, this would open a modal to assign to sub-controls
+        }
+
+        function openUploadModal(controlId) {
+            showNotification(`Opening upload dialog for: ${controlId}`, 'info');
+            // In a real implementation, this would open a file upload modal
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>

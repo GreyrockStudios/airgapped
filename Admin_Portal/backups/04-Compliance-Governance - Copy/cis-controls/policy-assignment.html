@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy Assignment | CIS Controls | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    
+    <style>
+        .assignment-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .assignment-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .assignment-description {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .assignment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .assignment-panel {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        
+        .panel-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .control-selector {
+            margin-bottom: 1.5rem;
+        }
+        
+        .control-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+        
+        .sub-control-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+        }
+        
+        .sub-control-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+        }
+        
+        .sub-control-item:hover {
+            background: var(--background-hover);
+        }
+        
+        .sub-control-item:last-child {
+            border-bottom: none;
+        }
+        
+        .sub-control-checkbox {
+            margin-right: 0.75rem;
+        }
+        
+        .sub-control-info {
+            flex: 1;
+        }
+        
+        .sub-control-id {
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .sub-control-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .policy-selector {
+            margin-bottom: 1.5rem;
+        }
+        
+        .policy-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+        }
+        
+        .policy-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .policy-item:hover {
+            background: var(--background-hover);
+        }
+        
+        .policy-item.selected {
+            background: var(--accent-primary);
+            color: white;
+        }
+        
+        .policy-item:last-child {
+            border-bottom: none;
+        }
+        
+        .policy-icon {
+            margin-right: 0.75rem;
+            color: var(--accent-primary);
+        }
+        
+        .policy-info {
+            flex: 1;
+        }
+        
+        .policy-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .policy-meta {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+        
+        .assignment-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-assignment {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-assignment.btn-primary {
+            background: var(--accent-primary);
+            color: white;
+        }
+        
+        .btn-assignment.btn-secondary {
+            background: var(--background-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-assignment:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .assignment-results {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .results-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .assignment-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--background-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+        
+        .assignment-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .assignment-info {
+            flex: 1;
+        }
+        
+        .assignment-policy {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .assignment-controls {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .assignment-actions-small {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-small {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-small.btn-edit {
+            background: var(--accent-primary);
+            color: white;
+        }
+        
+        .btn-small.btn-remove {
+            background: var(--error-color);
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="breadcrumb">
+                    <a href="../compliance-dashboard.html">Compliance</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <a href="cis-controls.html">CIS Controls</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span>Policy Assignment</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-menu">
+                    <div class="user-avatar" onclick="toggleUserMenu()">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="../profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="../settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="../logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav class="app-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>CIS Controls</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="cis-controls.html"><i class="fas fa-shield-alt"></i> Overview</a></li>
+                <li><a href="document-management.html"><i class="fas fa-file-alt"></i> Document Management</a></li>
+                <li><a href="policy-version-control.html"><i class="fas fa-code-branch"></i> Version Control</a></li>
+                <li class="active"><a href="policy-assignment.html"><i class="fas fa-link"></i> Policy Assignment</a></li>
+                <li><a href="compliance-tracking.html"><i class="fas fa-chart-line"></i> Compliance Tracking</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="assignment-header">
+                <h1 class="assignment-title">Policy Assignment System</h1>
+                <p class="assignment-description">
+                    Link specific policies to individual CIS sub-controls for comprehensive compliance management and gap analysis.
+                </p>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Total Assignments</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">89</div>
+                    <div class="stat-label">Policies Assigned</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">18</div>
+                    <div class="stat-label">Controls Covered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">94%</div>
+                    <div class="stat-label">Coverage Rate</div>
+                </div>
+            </div>
+
+            <!-- Assignment Interface -->
+            <div class="assignment-grid">
+                <!-- Sub-Control Selection -->
+                <div class="assignment-panel">
+                    <h3 class="panel-title">
+                        <i class="fas fa-list-check"></i>
+                        Select Sub-Controls
+                    </h3>
+                    
+                    <div class="control-selector">
+                        <select class="control-select" id="controlSelect" onchange="loadSubControls()">
+                            <option value="">Select a CIS Control</option>
+                            <option value="1">Control 1 - Asset Inventory</option>
+                            <option value="2">Control 2 - Software Inventory</option>
+                            <option value="3">Control 3 - Data Protection</option>
+                            <option value="4">Control 4 - Secure Configuration</option>
+                            <option value="5">Control 5 - Account Management</option>
+                            <option value="6">Control 6 - Access Control</option>
+                            <option value="7">Control 7 - Vulnerability Management</option>
+                            <option value="8">Control 8 - Audit Log Management</option>
+                            <option value="9">Control 9 - Email & Web Protection</option>
+                            <option value="10">Control 10 - Malware Defenses</option>
+                            <option value="11">Control 11 - Data Recovery</option>
+                            <option value="12">Control 12 - Network Infrastructure</option>
+                            <option value="13">Control 13 - Network Monitoring</option>
+                            <option value="14">Control 14 - Security Awareness</option>
+                            <option value="15">Control 15 - Service Provider</option>
+                            <option value="16">Control 16 - Application Security</option>
+                            <option value="17">Control 17 - Incident Response</option>
+                            <option value="18">Control 18 - Penetration Testing</option>
+                        </select>
+                    </div>
+                    
+                    <div class="sub-control-list" id="subControlList">
+                        <div class="sub-control-item">
+                            <input type="checkbox" class="sub-control-checkbox" id="sub1.1" value="1.1">
+                            <div class="sub-control-info">
+                                <div class="sub-control-id">1.1 - Establish and Maintain Detailed Asset Inventory</div>
+                                <div class="sub-control-description">Maintain an accurate and up-to-date inventory of all technology assets</div>
+                            </div>
+                        </div>
+                        <div class="sub-control-item">
+                            <input type="checkbox" class="sub-control-checkbox" id="sub1.2" value="1.2">
+                            <div class="sub-control-info">
+                                <div class="sub-control-id">1.2 - Establish and Maintain Detailed Software Inventory</div>
+                                <div class="sub-control-description">Maintain an accurate and up-to-date inventory of all software assets</div>
+                            </div>
+                        </div>
+                        <div class="sub-control-item">
+                            <input type="checkbox" class="sub-control-checkbox" id="sub1.3" value="1.3">
+                            <div class="sub-control-info">
+                                <div class="sub-control-id">1.3 - Address Unauthorized Assets</div>
+                                <div class="sub-control-description">Address unauthorized assets on the network</div>
+                            </div>
+                        </div>
+                        <div class="sub-control-item">
+                            <input type="checkbox" class="sub-control-checkbox" id="sub1.4" value="1.4">
+                            <div class="sub-control-info">
+                                <div class="sub-control-id">1.4 - Address Unauthorized Software</div>
+                                <div class="sub-control-description">Address unauthorized software on the network</div>
+                            </div>
+                        </div>
+                        <div class="sub-control-item">
+                            <input type="checkbox" class="sub-control-checkbox" id="sub1.5" value="1.5">
+                            <div class="sub-control-info">
+                                <div class="sub-control-id">1.5 - Utilize DHCP Logging</div>
+                                <div class="sub-control-description">Utilize DHCP logging to update asset inventory</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Policy Selection -->
+                <div class="assignment-panel">
+                    <h3 class="panel-title">
+                        <i class="fas fa-file-contract"></i>
+                        Select Policy
+                    </h3>
+                    
+                    <div class="policy-selector">
+                        <div class="policy-list" id="policyList">
+                            <div class="policy-item" onclick="selectPolicy(this, 'asset-inventory-policy')">
+                                <i class="fas fa-file-alt policy-icon"></i>
+                                <div class="policy-info">
+                                    <div class="policy-name">Asset Inventory Policy</div>
+                                    <div class="policy-meta">v2.1 • Last updated 2 days ago</div>
+                                </div>
+                            </div>
+                            <div class="policy-item" onclick="selectPolicy(this, 'asset-discovery-procedures')">
+                                <i class="fas fa-file-alt policy-icon"></i>
+                                <div class="policy-info">
+                                    <div class="policy-name">Asset Discovery Procedures</div>
+                                    <div class="policy-meta">v1.8 • Last updated 1 week ago</div>
+                                </div>
+                            </div>
+                            <div class="policy-item" onclick="selectPolicy(this, 'unauthorized-asset-response')">
+                                <i class="fas fa-file-alt policy-icon"></i>
+                                <div class="policy-info">
+                                    <div class="policy-name">Unauthorized Asset Response</div>
+                                    <div class="policy-meta">v1.5 • Last updated 2 weeks ago</div>
+                                </div>
+                            </div>
+                            <div class="policy-item" onclick="selectPolicy(this, 'dhcp-logging-configuration')">
+                                <i class="fas fa-file-alt policy-icon"></i>
+                                <div class="policy-info">
+                                    <div class="policy-name">DHCP Logging Configuration</div>
+                                    <div class="policy-meta">v1.3 • Last updated 3 weeks ago</div>
+                                </div>
+                            </div>
+                            <div class="policy-item" onclick="selectPolicy(this, 'software-inventory-policy')">
+                                <i class="fas fa-file-alt policy-icon"></i>
+                                <div class="policy-info">
+                                    <div class="policy-name">Software Inventory Policy</div>
+                                    <div class="policy-meta">v2.0 • Last updated 1 week ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assignment Actions -->
+            <div class="assignment-actions">
+                <button class="btn-assignment btn-primary" onclick="createAssignment()">
+                    <i class="fas fa-link"></i> Create Assignment
+                </button>
+                <button class="btn-assignment btn-secondary" onclick="clearSelection()">
+                    <i class="fas fa-eraser"></i> Clear Selection
+                </button>
+                <button class="btn-assignment btn-secondary" onclick="exportAssignments()">
+                    <i class="fas fa-download"></i> Export Assignments
+                </button>
+            </div>
+
+            <!-- Assignment Results -->
+            <div class="assignment-results">
+                <h3 class="results-title">Current Assignments</h3>
+                
+                <div class="assignment-item">
+                    <div class="assignment-info">
+                        <div class="assignment-policy">Asset Inventory Policy</div>
+                        <div class="assignment-controls">Assigned to: 1.1, 1.2, 1.3</div>
+                    </div>
+                    <div class="assignment-actions-small">
+                        <button class="btn-small btn-edit" onclick="editAssignment('asset-inventory-policy')">Edit</button>
+                        <button class="btn-small btn-remove" onclick="removeAssignment('asset-inventory-policy')">Remove</button>
+                    </div>
+                </div>
+
+                <div class="assignment-item">
+                    <div class="assignment-info">
+                        <div class="assignment-policy">Software Inventory Policy</div>
+                        <div class="assignment-controls">Assigned to: 2.1, 2.2, 2.3</div>
+                    </div>
+                    <div class="assignment-actions-small">
+                        <button class="btn-small btn-edit" onclick="editAssignment('software-inventory-policy')">Edit</button>
+                        <button class="btn-small btn-remove" onclick="removeAssignment('software-inventory-policy')">Remove</button>
+                    </div>
+                </div>
+
+                <div class="assignment-item">
+                    <div class="assignment-info">
+                        <div class="assignment-policy">Data Protection Policy</div>
+                        <div class="assignment-controls">Assigned to: 3.1, 3.2, 3.3, 3.4</div>
+                    </div>
+                    <div class="assignment-actions-small">
+                        <button class="btn-small btn-edit" onclick="editAssignment('data-protection-policy')">Edit</button>
+                        <button class="btn-small btn-remove" onclick="removeAssignment('data-protection-policy')">Remove</button>
+                    </div>
+                </div>
+
+                <div class="assignment-item">
+                    <div class="assignment-info">
+                        <div class="assignment-policy">Secure Configuration Policy</div>
+                        <div class="assignment-controls">Assigned to: 4.1, 4.2, 4.3, 4.4, 4.5</div>
+                    </div>
+                    <div class="assignment-actions-small">
+                        <button class="btn-small btn-edit" onclick="editAssignment('secure-configuration-policy')">Edit</button>
+                        <button class="btn-small btn-remove" onclick="removeAssignment('secure-configuration-policy')">Remove</button>
+                    </div>
+                </div>
+
+                <div class="assignment-item">
+                    <div class="assignment-info">
+                        <div class="assignment-policy">Account Management Policy</div>
+                        <div class="assignment-controls">Assigned to: 5.1, 5.2, 5.3</div>
+                    </div>
+                    <div class="assignment-actions-small">
+                        <button class="btn-small btn-edit" onclick="editAssignment('account-management-policy')">Edit</button>
+                        <button class="btn-small btn-remove" onclick="removeAssignment('account-management-policy')">Remove</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // Sidebar toggle function
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('collapsed');
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Global variables
+        let selectedPolicy = null;
+        let selectedSubControls = [];
+
+        // Load sub-controls based on selected control
+        function loadSubControls() {
+            const controlSelect = document.getElementById('controlSelect');
+            const subControlList = document.getElementById('subControlList');
+            const selectedControl = controlSelect.value;
+            
+            if (!selectedControl) {
+                subControlList.innerHTML = '<div class="sub-control-item"><div class="sub-control-info"><div class="sub-control-id">Please select a CIS Control first</div></div></div>';
+                return;
+            }
+            
+            // Sample sub-controls for different controls
+            const subControls = {
+                '1': [
+                    { id: '1.1', title: 'Establish and Maintain Detailed Asset Inventory', description: 'Maintain an accurate and up-to-date inventory of all technology assets' },
+                    { id: '1.2', title: 'Establish and Maintain Detailed Software Inventory', description: 'Maintain an accurate and up-to-date inventory of all software assets' },
+                    { id: '1.3', title: 'Address Unauthorized Assets', description: 'Address unauthorized assets on the network' },
+                    { id: '1.4', title: 'Address Unauthorized Software', description: 'Address unauthorized software on the network' },
+                    { id: '1.5', title: 'Utilize DHCP Logging', description: 'Utilize DHCP logging to update asset inventory' }
+                ],
+                '2': [
+                    { id: '2.1', title: 'Establish and Maintain Detailed Software Inventory', description: 'Maintain an accurate and up-to-date inventory of all software assets' },
+                    { id: '2.2', title: 'Ensure Software is Supported by Vendor', description: 'Ensure all software is supported by the vendor' },
+                    { id: '2.3', title: 'Address Unauthorized Software', description: 'Address unauthorized software on the network' },
+                    { id: '2.4', title: 'Utilize Software Inventory Tools', description: 'Utilize software inventory tools to track software assets' },
+                    { id: '2.5', title: 'Integrate Software Inventory with Asset Management', description: 'Integrate software inventory with asset management system' }
+                ],
+                '3': [
+                    { id: '3.1', title: 'Establish and Maintain Data Protection Process', description: 'Establish and maintain a data protection process' },
+                    { id: '3.2', title: 'Establish and Maintain Data Classification', description: 'Establish and maintain data classification scheme' },
+                    { id: '3.3', title: 'Establish and Maintain Data Handling Requirements', description: 'Establish and maintain data handling requirements' },
+                    { id: '3.4', title: 'Encrypt Data on End-User Devices', description: 'Encrypt data on end-user devices' },
+                    { id: '3.5', title: 'Encrypt Data on Removable Media', description: 'Encrypt data on removable media' }
+                ]
+            };
+            
+            const controls = subControls[selectedControl] || [];
+            
+            subControlList.innerHTML = controls.map(control => `
+                <div class="sub-control-item">
+                    <input type="checkbox" class="sub-control-checkbox" id="sub${control.id}" value="${control.id}" onchange="updateSelectedSubControls()">
+                    <div class="sub-control-info">
+                        <div class="sub-control-id">${control.id} - ${control.title}</div>
+                        <div class="sub-control-description">${control.description}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Update selected sub-controls
+        function updateSelectedSubControls() {
+            const checkboxes = document.querySelectorAll('.sub-control-checkbox:checked');
+            selectedSubControls = Array.from(checkboxes).map(cb => cb.value);
+        }
+
+        // Select policy
+        function selectPolicy(element, policyId) {
+            // Remove previous selection
+            document.querySelectorAll('.policy-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Add selection to clicked item
+            element.classList.add('selected');
+            selectedPolicy = policyId;
+        }
+
+        // Create assignment
+        function createAssignment() {
+            if (!selectedPolicy) {
+                showNotification('Please select a policy first', 'error');
+                return;
+            }
+            
+            if (selectedSubControls.length === 0) {
+                showNotification('Please select at least one sub-control', 'error');
+                return;
+            }
+            
+            const policyName = document.querySelector('.policy-item.selected .policy-name').textContent;
+            const controlsText = selectedSubControls.join(', ');
+            
+            showNotification(`Assignment created: ${policyName} → ${controlsText}`, 'success');
+            
+            // Add to results (in a real implementation, this would be saved to the database)
+            const resultsContainer = document.querySelector('.assignment-results');
+            const newAssignment = document.createElement('div');
+            newAssignment.className = 'assignment-item';
+            newAssignment.innerHTML = `
+                <div class="assignment-info">
+                    <div class="assignment-policy">${policyName}</div>
+                    <div class="assignment-controls">Assigned to: ${controlsText}</div>
+                </div>
+                <div class="assignment-actions-small">
+                    <button class="btn-small btn-edit" onclick="editAssignment('${selectedPolicy}')">Edit</button>
+                    <button class="btn-small btn-remove" onclick="removeAssignment('${selectedPolicy}')">Remove</button>
+                </div>
+            `;
+            
+            resultsContainer.appendChild(newAssignment);
+            
+            // Clear selection
+            clearSelection();
+        }
+
+        // Clear selection
+        function clearSelection() {
+            selectedPolicy = null;
+            selectedSubControls = [];
+            
+            // Clear checkboxes
+            document.querySelectorAll('.sub-control-checkbox').forEach(cb => {
+                cb.checked = false;
+            });
+            
+            // Clear policy selection
+            document.querySelectorAll('.policy-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Reset control select
+            document.getElementById('controlSelect').value = '';
+            document.getElementById('subControlList').innerHTML = '<div class="sub-control-item"><div class="sub-control-info"><div class="sub-control-id">Please select a CIS Control first</div></div></div>';
+        }
+
+        // Edit assignment
+        function editAssignment(policyId) {
+            showNotification(`Editing assignment for ${policyId}`, 'info');
+            // In a real implementation, this would open an edit modal
+        }
+
+        // Remove assignment
+        function removeAssignment(policyId) {
+            if (confirm('Are you sure you want to remove this assignment?')) {
+                showNotification(`Assignment removed for ${policyId}`, 'success');
+                // In a real implementation, this would remove from database
+            }
+        }
+
+        // Export assignments
+        function exportAssignments() {
+            showNotification('Exporting assignments...', 'info');
+            
+            // Simulate export
+            const assignments = [
+                { policy: 'Asset Inventory Policy', controls: '1.1, 1.2, 1.3' },
+                { policy: 'Software Inventory Policy', controls: '2.1, 2.2, 2.3' },
+                { policy: 'Data Protection Policy', controls: '3.1, 3.2, 3.3, 3.4' }
+            ];
+            
+            const csvContent = 'Policy,Assigned Controls\n' + 
+                assignments.map(a => `"${a.policy}","${a.controls}"`).join('\n');
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'policy-assignments.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            setTimeout(() => {
+                showNotification('Assignments exported successfully', 'success');
+            }, 1000);
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

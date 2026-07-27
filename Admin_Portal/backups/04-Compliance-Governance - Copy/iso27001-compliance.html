@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISO 27001 Compliance - Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../admin-portal-styles.css">
+    
+    <style>
+        .iso-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .iso-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .iso-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .iso-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .iso-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .iso-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-primary);
+        }
+        
+        .iso-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 0.25rem 0 0 0;
+        }
+        
+        .compliance-status {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        
+        .status-indicator.compliant { background: var(--success-color); }
+        .status-indicator.partial { background: var(--warning-color); }
+        .status-indicator.non-compliant { background: var(--danger-color); }
+        
+        .iso-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .metric-item {
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        .iso-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-iso {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-secondary { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-success { background: var(--success-color); color: white; }
+        .btn-warning { background: var(--warning-color); color: white; }
+        
+        .btn-iso:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .controls-overview {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .control-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .category-card {
+            background: var(--background-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .category-title {
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+        }
+        
+        .category-count {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .certification-status {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .cert-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cert-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--background-tertiary);
+            border-radius: 8px;
+        }
+        
+        .cert-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .cert-value.valid { color: var(--success-color); }
+        .cert-value.expiring { color: var(--warning-color); }
+        .cert-value.expired { color: var(--danger-color); }
+        
+        .cert-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 0.5rem 0 0 0;
+        }
+        
+        .risk-assessment {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .risk-matrix {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .risk-cell {
+            aspect-ratio: 1;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .risk-low { background: var(--success-color); color: white; }
+        .risk-medium { background: var(--warning-color); color: white; }
+        .risk-high { background: var(--danger-color); color: white; }
+        
+        .continuous-improvement {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .pdca-cycle {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .pdca-step {
+            text-align: center;
+            padding: 1rem;
+            background: var(--background-tertiary);
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .pdca-step::after {
+            content: '→';
+            position: absolute;
+            right: -0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .pdca-step:last-child::after {
+            display: none;
+        }
+        
+        .pdca-title {
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+        }
+        
+        .pdca-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - ISO 27001 Compliance</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">ISO 27001</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="compliance-dashboard.html" class="nav-link">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="cis-controls.html" class="nav-link">
+                                <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>CIS Controls v8</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fsra-compliance.html" class="nav-link">
+                                <i class="fas fa-university nav-icon"></i>
+                                <span>FSRA Compliance</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="iso27001-compliance.html" class="nav-link active">
+                                <i class="fas fa-certificate nav-icon"></i>
+                                <span>ISO 27001</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="data-sovereignty.html" class="nav-link">
+                                <i class="fas fa-globe nav-icon"></i>
+                                <span>Data Sovereignty</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="policy-management.html" class="nav-link">
+                                <i class="fas fa-file-contract nav-icon"></i>
+                                <span>Policy Management</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">ISO 27001</span>
+                    </div>
+                </nav>
+
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>ISO 27001 Information Security Management System</h1>
+                    <p>Comprehensive ISMS framework implementation and certification management</p>
+                </div>
+
+                <!-- Page Actions -->
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('riskAssessmentModal')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1rem; height: 1rem;">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        Risk Assessment
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('auditModal')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1rem; height: 1rem;">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Internal Audit
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('managementReviewModal')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1rem; height: 1rem;">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        Management Review
+                    </button>
+                </div>
+
+                <!-- ISO 27001 Framework Cards -->
+                <div class="iso-grid">
+                    <!-- Information Security Policy -->
+                    <div class="iso-card">
+                        <div class="iso-header">
+                            <div class="iso-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="iso-title">Information Security Policy</h3>
+                                <p class="iso-subtitle">A.5.1 - Information Security Policies</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="iso-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Policy Coverage</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">3</div>
+                                <div class="metric-label">Policies Active</div>
+                            </div>
+                        </div>
+                        <div class="iso-actions">
+                            <button class="btn-iso btn-primary" onclick="viewSecurityPolicies()">View Policies</button>
+                            <button class="btn-iso btn-secondary" onclick="updatePolicy()">Update Policy</button>
+                        </div>
+                    </div>
+
+                    <!-- Asset Management -->
+                    <div class="iso-card">
+                        <div class="iso-header">
+                            <div class="iso-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div>
+                                <h3 class="iso-title">Asset Management</h3>
+                                <p class="iso-subtitle">A.8 - Asset Management</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="iso-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">98%</div>
+                                <div class="metric-label">Asset Coverage</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">2,847</div>
+                                <div class="metric-label">Assets Tracked</div>
+                            </div>
+                        </div>
+                        <div class="iso-actions">
+                            <button class="btn-iso btn-primary" onclick="viewAssetManagement()">View Assets</button>
+                            <button class="btn-iso btn-secondary" onclick="updateAssetInventory()">Update Inventory</button>
+                        </div>
+                    </div>
+
+                    <!-- Access Control -->
+                    <div class="iso-card">
+                        <div class="iso-header">
+                            <div class="iso-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div>
+                                <h3 class="iso-title">Access Control</h3>
+                                <p class="iso-subtitle">A.9 - Access Control</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="iso-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">97%</div>
+                                <div class="metric-label">Access Compliance</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">247</div>
+                                <div class="metric-label">Active Users</div>
+                            </div>
+                        </div>
+                        <div class="iso-actions">
+                            <button class="btn-iso btn-primary" onclick="viewAccessControl()">View Controls</button>
+                            <button class="btn-iso btn-secondary" onclick="reviewAccessRights()">Review Rights</button>
+                        </div>
+                    </div>
+
+                    <!-- Cryptography -->
+                    <div class="iso-card">
+                        <div class="iso-header">
+                            <div class="iso-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <div>
+                                <h3 class="iso-title">Cryptography</h3>
+                                <p class="iso-subtitle">A.10 - Cryptography</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="iso-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Encryption Coverage</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">AES-256</div>
+                                <div class="metric-label">Encryption Standard</div>
+                            </div>
+                        </div>
+                        <div class="iso-actions">
+                            <button class="btn-iso btn-primary" onclick="viewCryptography()">View Crypto</button>
+                            <button class="btn-iso btn-secondary" onclick="updateCryptoPolicy()">Update Policy</button>
+                        </div>
+                    </div>
+
+                    <!-- Operations Security -->
+                    <div class="iso-card">
+                        <div class="iso-header">
+                            <div class="iso-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div>
+                                <h3 class="iso-title">Operations Security</h3>
+                                <p class="iso-subtitle">A.12 - Operations Security</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator partial"></span>
+                            <span>Partially Compliant</span>
+                        </div>
+                        <div class="iso-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">92%</div>
+                                <div class="metric-label">Operations Compliance</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">2</div>
+                                <div class="metric-label">Pending Updates</div>
+                            </div>
+                        </div>
+                        <div class="iso-actions">
+                            <button class="btn-iso btn-primary" onclick="viewOperationsSecurity()">View Operations</button>
+                            <button class="btn-iso btn-warning" onclick="completePendingUpdates()">Complete Updates</button>
+                        </div>
+                    </div>
+
+                    <!-- Incident Management -->
+                    <div class="iso-card">
+                        <div class="iso-header">
+                            <div class="iso-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div>
+                                <h3 class="iso-title">Incident Management</h3>
+                                <p class="iso-subtitle">A.16 - Information Security Incident Management</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="iso-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">95%</div>
+                                <div class="metric-label">Response Time</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">0</div>
+                                <div class="metric-label">Open Incidents</div>
+                            </div>
+                        </div>
+                        <div class="iso-actions">
+                            <button class="btn-iso btn-primary" onclick="viewIncidentManagement()">View Incidents</button>
+                            <button class="btn-iso btn-secondary" onclick="testIncidentResponse()">Test Response</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls Overview -->
+                <div class="controls-overview">
+                    <h3 style="margin: 0 0 1.5rem 0; color: var(--text-primary);">ISO 27001 Controls Overview</h3>
+                    <div class="control-categories">
+                        <div class="category-card">
+                            <div class="category-title">A.5 - Information Security Policies</div>
+                            <div class="category-count">3/3</div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-title">A.6 - Organization of Information Security</div>
+                            <div class="category-count">7/7</div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-title">A.7 - Human Resource Security</div>
+                            <div class="category-count">6/6</div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-title">A.8 - Asset Management</div>
+                            <div class="category-count">10/10</div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-title">A.9 - Access Control</div>
+                            <div class="category-count">14/14</div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-title">A.10 - Cryptography</div>
+                            <div class="category-count">2/2</div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-title">A.11 - Physical and Environmental Security</div>
+                            <div class="category-count">15/15</div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-title">A.12 - Operations Security</div>
+                            <div class="category-count">14/14</div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-title">A.13 - Communications Security</div>
+                            <div class="category-count">7/7</div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-title">A.14 - System Acquisition, Development and Maintenance</div>
+                            <div class="category-count">13/13</div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-title">A.15 - Supplier Relationships</div>
+                            <div class="category-count">5/5</div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-title">A.16 - Information Security Incident Management</div>
+                            <div class="category-count">7/7</div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-title">A.17 - Information Security Aspects of Business Continuity</div>
+                            <div class="category-count">4/4</div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-title">A.18 - Compliance</div>
+                            <div class="category-count">8/8</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certification Status -->
+                <div class="certification-status">
+                    <h3 style="margin: 0 0 1.5rem 0; color: var(--text-primary);">ISO 27001 Certification Status</h3>
+                    <div class="cert-info">
+                        <div class="cert-item">
+                            <div class="cert-value valid">Valid</div>
+                            <div class="cert-label">Certification Status</div>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-value valid">2026-03-15</div>
+                            <div class="cert-label">Expiry Date</div>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-value valid">15</div>
+                            <div class="cert-label">Months Remaining</div>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-value valid">114/114</div>
+                            <div class="cert-label">Controls Implemented</div>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-value valid">95%</div>
+                            <div class="cert-label">Compliance Score</div>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-value valid">2024-09-15</div>
+                            <div class="cert-label">Last Audit</div>
+                        </div>
+                    </div>
+                    <div class="iso-actions">
+                        <button class="btn-iso btn-primary" onclick="viewCertification()">View Certificate</button>
+                        <button class="btn-iso btn-secondary" onclick="scheduleAudit()">Schedule Audit</button>
+                        <button class="btn-iso btn-success" onclick="renewCertification()">Renew Certification</button>
+                    </div>
+                </div>
+
+                <!-- Risk Assessment -->
+                <div class="risk-assessment">
+                    <h3 style="margin: 0 0 1.5rem 0; color: var(--text-primary);">Risk Assessment Matrix</h3>
+                    <div class="risk-matrix">
+                        <div class="risk-cell risk-low">L</div>
+                        <div class="risk-cell risk-low">L</div>
+                        <div class="risk-cell risk-medium">M</div>
+                        <div class="risk-cell risk-medium">M</div>
+                        <div class="risk-cell risk-high">H</div>
+                        <div class="risk-cell risk-low">L</div>
+                        <div class="risk-cell risk-low">L</div>
+                        <div class="risk-cell risk-medium">M</div>
+                        <div class="risk-cell risk-medium">M</div>
+                        <div class="risk-cell risk-high">H</div>
+                        <div class="risk-cell risk-low">L</div>
+                        <div class="risk-cell risk-low">L</div>
+                        <div class="risk-cell risk-medium">M</div>
+                        <div class="risk-cell risk-medium">M</div>
+                        <div class="risk-cell risk-high">H</div>
+                        <div class="risk-cell risk-low">L</div>
+                        <div class="risk-cell risk-low">L</div>
+                        <div class="risk-cell risk-medium">M</div>
+                        <div class="risk-cell risk-medium">M</div>
+                        <div class="risk-cell risk-high">H</div>
+                        <div class="risk-cell risk-low">L</div>
+                        <div class="risk-cell risk-low">L</div>
+                        <div class="risk-cell risk-medium">M</div>
+                        <div class="risk-cell risk-medium">M</div>
+                        <div class="risk-cell risk-high">H</div>
+                    </div>
+                    <div class="iso-actions" style="margin-top: 1.5rem;">
+                        <button class="btn-iso btn-primary" onclick="viewRiskMatrix()">View Risk Matrix</button>
+                        <button class="btn-iso btn-secondary" onclick="updateRiskAssessment()">Update Assessment</button>
+                    </div>
+                </div>
+
+                <!-- Continuous Improvement -->
+                <div class="continuous-improvement">
+                    <h3 style="margin: 0 0 1.5rem 0; color: var(--text-primary);">PDCA Continuous Improvement Cycle</h3>
+                    <div class="pdca-cycle">
+                        <div class="pdca-step">
+                            <div class="pdca-title">Plan</div>
+                            <div class="pdca-description">Establish ISMS objectives and processes</div>
+                        </div>
+                        <div class="pdca-step">
+                            <div class="pdca-title">Do</div>
+                            <div class="pdca-description">Implement and operate the ISMS</div>
+                        </div>
+                        <div class="pdca-step">
+                            <div class="pdca-title">Check</div>
+                            <div class="pdca-description">Monitor and review performance</div>
+                        </div>
+                        <div class="pdca-step">
+                            <div class="pdca-title">Act</div>
+                            <div class="pdca-description">Maintain and improve the ISMS</div>
+                        </div>
+                    </div>
+                    <div class="iso-actions" style="margin-top: 1.5rem;">
+                        <button class="btn-iso btn-primary" onclick="viewPDCACycle()">View PDCA Cycle</button>
+                        <button class="btn-iso btn-secondary" onclick="updateImprovementPlan()">Update Plan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Risk Assessment Modal -->
+    <div class="modal-overlay" id="riskAssessmentModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 class="modal-title">ISO 27001 Risk Assessment</h2>
+                <button class="modal-close" onclick="closeModal('riskAssessmentModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="riskAssessmentForm">
+                    <div class="form-group">
+                        <label for="riskScope">Risk Assessment Scope</label>
+                        <select id="riskScope" class="form-control" required>
+                            <option value="">Select Scope...</option>
+                            <option value="full">Full ISMS Scope</option>
+                            <option value="department">Department Specific</option>
+                            <option value="process">Process Specific</option>
+                            <option value="asset">Asset Specific</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="riskMethodology">Risk Assessment Methodology</label>
+                        <select id="riskMethodology" class="form-control" required>
+                            <option value="">Select Methodology...</option>
+                            <option value="iso27005">ISO 27005</option>
+                            <option value="octave">OCTAVE</option>
+                            <option value="nist">NIST SP 800-30</option>
+                            <option value="custom">Custom Methodology</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="riskCriteria">Risk Criteria</label>
+                        <select id="riskCriteria" class="form-control" required>
+                            <option value="">Select Criteria...</option>
+                            <option value="standard">Standard Criteria</option>
+                            <option value="custom">Custom Criteria</option>
+                            <option value="industry">Industry Specific</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('riskAssessmentModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="runRiskAssessment()">Run Assessment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Modal System
+        let currentModal = null;
+
+        function openModal(modalId) {
+            if (currentModal) {
+                closeModal();
+            }
+            
+            const modal = document.getElementById(modalId);
+            if (!modal) {
+                console.error('Modal not found:', modalId);
+                return;
+            }
+            
+            modal.classList.add('show');
+            currentModal = modalId;
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal(modalId = null) {
+            const modal = modalId ? document.getElementById(modalId) : document.querySelector('.modal-overlay.show');
+            
+            if (modal) {
+                modal.classList.remove('show');
+            }
+            
+            currentModal = null;
+            document.body.classList.remove('modal-open');
+        }
+
+        // ESC key to close
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && currentModal) {
+                closeModal();
+            }
+        });
+
+        // Click outside to close
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal();
+            }
+        });
+
+        // ISO 27001 Functions
+        function viewSecurityPolicies() {
+            showNotification('Information Security Policies opened', 'info');
+        }
+
+        function updatePolicy() {
+            showNotification('Security policy update initiated', 'info');
+        }
+
+        function viewAssetManagement() {
+            showNotification('Asset Management system opened', 'info');
+        }
+
+        function updateAssetInventory() {
+            showNotification('Asset inventory update started', 'info');
+        }
+
+        function viewAccessControl() {
+            showNotification('Access Control management opened', 'info');
+        }
+
+        function reviewAccessRights() {
+            showNotification('Access rights review initiated', 'info');
+        }
+
+        function viewCryptography() {
+            showNotification('Cryptography management opened', 'info');
+        }
+
+        function updateCryptoPolicy() {
+            showNotification('Cryptography policy update started', 'info');
+        }
+
+        function viewOperationsSecurity() {
+            showNotification('Operations Security opened', 'info');
+        }
+
+        function completePendingUpdates() {
+            showNotification('Pending operations updates completed', 'success');
+        }
+
+        function viewIncidentManagement() {
+            showNotification('Incident Management system opened', 'info');
+        }
+
+        function testIncidentResponse() {
+            showNotification('Incident response test initiated', 'info');
+        }
+
+        function viewCertification() {
+            showNotification('ISO 27001 certificate opened', 'info');
+        }
+
+        function scheduleAudit() {
+            showNotification('Internal audit scheduled successfully', 'success');
+        }
+
+        function renewCertification() {
+            showNotification('Certification renewal process started', 'info');
+        }
+
+        function viewRiskMatrix() {
+            showNotification('Risk assessment matrix opened', 'info');
+        }
+
+        function updateRiskAssessment() {
+            showNotification('Risk assessment update initiated', 'info');
+        }
+
+        function viewPDCACycle() {
+            showNotification('PDCA cycle details opened', 'info');
+        }
+
+        function updateImprovementPlan() {
+            showNotification('Continuous improvement plan updated', 'success');
+        }
+
+        function runRiskAssessment() {
+            const form = document.getElementById('riskAssessmentForm');
+            const formData = new FormData(form);
+            
+            const scope = formData.get('riskScope');
+            const methodology = formData.get('riskMethodology');
+            const criteria = formData.get('riskCriteria');
+            
+            if (!scope || !methodology || !criteria) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            showNotification('ISO 27001 risk assessment started successfully', 'success');
+            closeModal('riskAssessmentModal');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

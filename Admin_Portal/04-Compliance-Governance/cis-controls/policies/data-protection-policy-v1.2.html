@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Protection Policy v1.2 | CIS Control 3 | Air-Gapped AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <style>
+        .policy-container { max-width: 800px; margin: 0 auto; padding: 2rem; background: var(--background-primary); color: var(--text-primary); }
+        .policy-header { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid var(--primary-color); }
+        .policy-title { font-size: 2.5rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem; }
+        .policy-subtitle { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 1rem; }
+        .policy-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .meta-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); }
+        .meta-item i { color: var(--primary-color); }
+        .policy-section { margin-bottom: 2.5rem; }
+        .section-title { font-size: 1.5rem; font-weight: 600; color: var(--primary-color); margin-bottom: 1rem; border-left: 4px solid var(--primary-color); padding-left: 1rem; }
+        .section-content { line-height: 1.6; color: var(--text-primary); }
+        .section-content p { margin-bottom: 1rem; }
+        .section-content ul, .section-content ol { margin-bottom: 1rem; padding-left: 2rem; }
+        .section-content li { margin-bottom: 0.5rem; }
+        .highlight-box { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+        .highlight-box h4 { color: var(--primary-color); margin-bottom: 1rem; }
+        .cis-control-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+        .cis-tag { background: var(--primary-color); color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .compliance-level { display: inline-block; background: var(--success-color); color: white; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="policy-container">
+        <!-- Policy Header -->
+        <div class="policy-header">
+            <h1 class="policy-title">Data Protection Policy</h1>
+            <p class="policy-subtitle">Comprehensive data protection framework for enterprise information assets</p>
+            <div class="policy-meta">
+                <div class="meta-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Version 1.2</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Last Updated: March 15, 2024</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-user"></i>
+                    <span>Author: Security Team</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CIS Control 3</span>
+                </div>
+            </div>
+            <div class="cis-control-tags">
+                <span class="cis-tag">3.1</span>
+                <span class="cis-tag">3.2</span>
+                <span class="cis-tag">3.3</span>
+                <span class="cis-tag">3.4</span>
+                <span class="cis-tag">3.5</span>
+            </div>
+        </div>
+
+        <!-- Purpose -->
+        <div class="policy-section">
+            <h2 class="section-title">Purpose</h2>
+            <div class="section-content">
+                <p>This Data Protection Policy establishes comprehensive guidelines and procedures for protecting enterprise data assets from unauthorized access, disclosure, modification, or destruction. The policy aligns with CIS Control 3 (Data Protection) requirements and ensures compliance with regulatory standards and industry best practices.</p>
+                <p>The policy covers data classification, encryption, access controls, data loss prevention, and incident response procedures to maintain the confidentiality, integrity, and availability of organizational information assets.</p>
+            </div>
+        </div>
+
+        <!-- Scope -->
+        <div class="policy-section">
+            <h2 class="section-title">Scope</h2>
+            <div class="section-content">
+                <p>This policy applies to all employees, contractors, vendors, and third parties who have access to organizational data assets, including:</p>
+                <ul>
+                    <li>All data stored on enterprise systems, networks, and devices</li>
+                    <li>Data in transit across internal and external networks</li>
+                    <li>Data processed by third-party services and cloud providers</li>
+                    <li>Physical and digital data storage media</li>
+                    <li>Backup and archival data systems</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Data Classification -->
+        <div class="policy-section">
+            <h2 class="section-title">Data Classification Framework</h2>
+            <div class="section-content">
+                <p>All organizational data must be classified according to the following categories:</p>
+                
+                <div class="highlight-box">
+                    <h4>Public Data</h4>
+                    <p>Information that can be freely shared with the public without any restrictions. Examples include marketing materials, public announcements, and general company information.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>Internal Data</h4>
+                    <p>Information intended for internal use only. Examples include internal procedures, organizational charts, and non-sensitive business documents.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>Confidential Data</h4>
+                    <p>Information that could cause harm to the organization if disclosed. Examples include financial records, customer data, and proprietary business information.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>Restricted Data</h4>
+                    <p>Information that requires the highest level of protection. Examples include personal identifiable information (PII), health records, and trade secrets.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Protection Controls -->
+        <div class="policy-section">
+            <h2 class="section-title">Data Protection Controls</h2>
+            <div class="section-content">
+                <h3>3.1 Establish and Maintain a Data Management Process</h3>
+                <p>Organizations must establish and maintain a comprehensive data management process that includes:</p>
+                <ul>
+                    <li>Data inventory and classification procedures</li>
+                    <li>Data lifecycle management policies</li>
+                    <li>Data retention and disposal guidelines</li>
+                    <li>Data quality assurance processes</li>
+                </ul>
+
+                <h3>3.2 Establish and Maintain a Data Recovery Process</h3>
+                <p>A robust data recovery process must be implemented to ensure business continuity:</p>
+                <ul>
+                    <li>Regular backup procedures for all critical data</li>
+                    <li>Recovery time objectives (RTO) and recovery point objectives (RPO)</li>
+                    <li>Testing and validation of recovery procedures</li>
+                    <li>Documentation of recovery processes and procedures</li>
+                </ul>
+
+                <h3>3.3 Establish and Maintain a Data Loss Prevention Process</h3>
+                <p>Data loss prevention (DLP) measures must be implemented to protect sensitive information:</p>
+                <ul>
+                    <li>Network-based DLP solutions for data in transit</li>
+                    <li>Endpoint DLP solutions for data at rest</li>
+                    <li>Content inspection and classification capabilities</li>
+                    <li>Incident response procedures for data loss events</li>
+                </ul>
+
+                <h3>3.4 Establish and Maintain a Data Encryption Process</h3>
+                <p>Encryption must be implemented to protect data at rest and in transit:</p>
+                <ul>
+                    <li>Strong encryption algorithms (AES-256 or equivalent)</li>
+                    <li>Key management and rotation procedures</li>
+                    <li>Encryption for data at rest on all storage devices</li>
+                    <li>Encryption for data in transit across networks</li>
+                </ul>
+
+                <h3>3.5 Establish and Maintain a Data Access Control Process</h3>
+                <p>Access controls must be implemented to ensure only authorized users can access data:</p>
+                <ul>
+                    <li>Role-based access control (RBAC) implementation</li>
+                    <li>Principle of least privilege access</li>
+                    <li>Regular access reviews and recertification</li>
+                    <li>Multi-factor authentication for sensitive data access</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Roles and Responsibilities -->
+        <div class="policy-section">
+            <h2 class="section-title">Roles and Responsibilities</h2>
+            <div class="section-content">
+                <h3>Data Protection Officer (DPO)</h3>
+                <ul>
+                    <li>Oversee implementation of data protection policies</li>
+                    <li>Conduct regular compliance assessments</li>
+                    <li>Coordinate with legal and compliance teams</li>
+                    <li>Manage data protection incident response</li>
+                </ul>
+
+                <h3>IT Security Team</h3>
+                <ul>
+                    <li>Implement technical data protection controls</li>
+                    <li>Monitor data access and usage patterns</li>
+                    <li>Maintain encryption and DLP systems</li>
+                    <li>Conduct security assessments and audits</li>
+                </ul>
+
+                <h3>Data Owners</h3>
+                <ul>
+                    <li>Classify data according to sensitivity levels</li>
+                    <li>Approve access requests for their data</li>
+                    <li>Ensure data is properly protected</li>
+                    <li>Participate in data protection training</li>
+                </ul>
+
+                <h3>All Employees</h3>
+                <ul>
+                    <li>Follow data protection policies and procedures</li>
+                    <li>Report suspected data breaches immediately</li>
+                    <li>Participate in data protection training</li>
+                    <li>Use data only for authorized business purposes</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Compliance and Monitoring -->
+        <div class="policy-section">
+            <h2 class="section-title">Compliance and Monitoring</h2>
+            <div class="section-content">
+                <p>Regular monitoring and compliance assessments must be conducted to ensure effective implementation of data protection controls:</p>
+                <ul>
+                    <li>Quarterly data protection assessments</li>
+                    <li>Annual penetration testing and vulnerability assessments</li>
+                    <li>Regular access reviews and recertification</li>
+                    <li>Incident response testing and validation</li>
+                </ul>
+                
+                <div class="highlight-box">
+                    <h4>Compliance Requirements</h4>
+                    <p>This policy ensures compliance with:</p>
+                    <ul>
+                        <li>CIS Controls v8 - Control 3 (Data Protection)</li>
+                        <li>GDPR (General Data Protection Regulation)</li>
+                        <li>CCPA (California Consumer Privacy Act)</li>
+                        <li>Industry-specific regulations (HIPAA, SOX, etc.)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review and Updates -->
+        <div class="policy-section">
+            <h2 class="section-title">Review and Updates</h2>
+            <div class="section-content">
+                <p>This policy will be reviewed and updated annually or as needed to reflect changes in:</p>
+                <ul>
+                    <li>Regulatory requirements and compliance standards</li>
+                    <li>Technology and security best practices</li>
+                    <li>Organizational structure and business processes</li>
+                    <li>Threat landscape and security incidents</li>
+                </ul>
+                <p>All updates must be approved by the Data Protection Officer and communicated to all relevant stakeholders.</p>
+            </div>
+        </div>
+
+        <!-- Version Control -->
+        <div class="policy-section">
+            <h2 class="section-title">Version Control</h2>
+            <div class="section-content">
+                <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                    <thead>
+                        <tr style="background: var(--background-secondary);">
+                            <th style="border: 1px solid var(--border-color); padding: 0.75rem; text-align: left;">Version</th>
+                            <th style="border: 1px solid var(--border-color); padding: 0.75rem; text-align: left;">Date</th>
+                            <th style="border: 1px solid var(--border-color); padding: 0.75rem; text-align: left;">Changes</th>
+                            <th style="border: 1px solid var(--border-color); padding: 0.75rem; text-align: left;">Author</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid var(--border-color); padding: 0.75rem;">1.2</td>
+                            <td style="border: 1px solid var(--border-color); padding: 0.75rem;">2024-03-15</td>
+                            <td style="border: 1px solid var(--border-color); padding: 0.75rem;">Updated encryption requirements and DLP procedures</td>
+                            <td style="border: 1px solid var(--border-color); padding: 0.75rem;">Security Team</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid var(--border-color); padding: 0.75rem;">1.1</td>
+                            <td style="border: 1px solid var(--border-color); padding: 0.75rem;">2024-01-10</td>
+                            <td style="border: 1px solid var(--border-color); padding: 0.75rem;">Initial policy creation</td>
+                            <td style="border: 1px solid var(--border-color); padding: 0.75rem;">Security Team</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- References -->
+        <div class="policy-section">
+            <h2 class="section-title">References</h2>
+            <div class="section-content">
+                <ul>
+                    <li>CIS Controls v8 - Control 3: Data Protection</li>
+                    <li>NIST SP 800-53: Security and Privacy Controls for Federal Information Systems</li>
+                    <li>ISO/IEC 27001: Information Security Management Systems</li>
+                    <li>GDPR: General Data Protection Regulation</li>
+                    <li>Organizational Data Classification Policy</li>
+                    <li>Incident Response Policy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+

@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Analytics & Performance - Admin Portal</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    
+    <style>
+        /* Analytics Dashboard */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .analytics-card {
+            background: var(--background-primary);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .analytics-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .analytics-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .analytics-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .analytics-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .analytics-icon.requests { background: rgba(59, 130, 246, 0.2); color: var(--info-color); }
+        .analytics-icon.accuracy { background: rgba(16, 185, 129, 0.2); color: var(--success-color); }
+        .analytics-icon.performance { background: rgba(245, 158, 11, 0.2); color: var(--warning-color); }
+        .analytics-icon.cost { background: rgba(139, 92, 246, 0.2); color: var(--accent-color); }
+
+        .analytics-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .analytics-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .analytics-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .trend-up { color: var(--success-color); }
+        .trend-down { color: var(--danger-color); }
+        .trend-stable { color: var(--text-secondary); }
+
+        /* Chart Containers */
+        .chart-container {
+            background: var(--background-primary);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .chart-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chart-select {
+            padding: 0.5rem;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            background: var(--background-secondary);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        /* Mock Charts */
+        .mock-chart {
+            height: 300px;
+            background: linear-gradient(45deg, var(--background-tertiary), var(--background-secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            border: 2px dashed var(--border-light);
+            margin: 1rem 0;
+        }
+
+        .mock-chart.small {
+            height: 200px;
+        }
+
+        /* Performance Metrics */
+        .performance-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .performance-metric {
+            text-align: center;
+            padding: 1rem;
+            background: var(--background-tertiary);
+            border-radius: 8px;
+        }
+
+        .performance-metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .performance-metric-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Model Performance Table */
+        .model-performance-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--background-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .model-performance-table th,
+        .model-performance-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .model-performance-table th {
+            background: var(--background-tertiary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .model-performance-table tr:hover {
+            background: var(--background-tertiary);
+        }
+
+        .performance-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .performance-excellent { background: rgba(16, 185, 129, 0.2); color: var(--success-color); }
+        .performance-good { background: rgba(59, 130, 246, 0.2); color: var(--info-color); }
+        .performance-average { background: rgba(245, 158, 11, 0.2); color: var(--warning-color); }
+        .performance-poor { background: rgba(239, 68, 68, 0.2); color: var(--danger-color); }
+
+        /* Time Range Selector */
+        .time-range-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .time-range-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            background: var(--background-secondary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .time-range-btn:hover {
+            border-color: var(--primary-color);
+            background: var(--background-tertiary);
+        }
+
+        .time-range-btn.active {
+            background: var(--primary-color);
+            color: var(--background-primary);
+            border-color: var(--primary-color);
+        }
+
+        /* Export Controls */
+        .export-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .export-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            background: var(--background-secondary);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .export-btn:hover {
+            border-color: var(--primary-color);
+            background: var(--background-tertiary);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            background: var(--background-secondary);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            border: 2px solid var(--border-light);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .close {
+            color: var(--text-secondary);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - Admin Portal</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">AD</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">System Administrator</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-section">
+                        <div class="dropdown-section-title">Profile</div>
+                        <a href="#" class="dropdown-item" onclick="showProfileModal()">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                            <span>View Profile</span>
+                        </a>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">ADMIN PORTAL</div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <!-- Main Navigation Section -->
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../01-Main-Navigation/admin-portal.html" class="nav-link"><i class="fas fa-tachometer-alt nav-icon"></i><span>Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/alerts.html" class="nav-link"><i class="fas fa-bell nav-icon"></i><span>Alerts & Notifications</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/system-health.html" class="nav-link"><i class="fas fa-heartbeat nav-icon"></i><span>System Health</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- User & Access Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>User & Access Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../02-User-Access-Management/iam.html" class="nav-link"><i class="fas fa-users nav-icon"></i><span>Identity & Access Management</span></a></li>
+                            <li class="nav-item"><a href="../02-User-Access-Management/rbac-management.html" class="nav-link"><i class="fas fa-shield-alt nav-icon"></i><span>RBAC Management</span></a></li>
+                            <li class="nav-item"><a href="../02-User-Access-Management/team-management.html" class="nav-link"><i class="fas fa-user-friends nav-icon"></i><span>Team Management</span></a></li>
+                            <li class="nav-item"><a href="../02-User-Access-Management/super-admin-dashboard.html" class="nav-link"><i class="fas fa-crown nav-icon"></i><span>Super Admin Dashboard</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- AI System Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>AI System Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../03-AI-System-Management/ai-models.html" class="nav-link"><i class="fas fa-brain nav-icon"></i><span>AI Models</span></a></li>
+                            <li class="nav-item"><a href="../03-AI-System-Management/ai-analytics.html" class="nav-link active"><i class="fas fa-chart-line nav-icon"></i><span>AI Analytics</span></a></li>
+                            <li class="nav-item"><a href="../03-AI-System-Management/ai-policies.html" class="nav-link"><i class="fas fa-cog nav-icon"></i><span>AI Policies</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Actions Section -->
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../../index.html" class="nav-link"><i class="fas fa-external-link-alt nav-icon"></i><span>Exit Admin</span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">AI Analytics</span>
+                    </div>
+                </nav>
+
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>AI Analytics & Performance</h1>
+                    <p>Monitor AI model performance, usage analytics, and cost analysis</p>
+                </div>
+
+                <!-- Time Range Selector -->
+                <div class="time-range-selector">
+                    <button class="time-range-btn" onclick="setTimeRange('1h')">1 Hour</button>
+                    <button class="time-range-btn" onclick="setTimeRange('24h')">24 Hours</button>
+                    <button class="time-range-btn active" onclick="setTimeRange('7d')">7 Days</button>
+                    <button class="time-range-btn" onclick="setTimeRange('30d')">30 Days</button>
+                    <button class="time-range-btn" onclick="setTimeRange('90d')">90 Days</button>
+                </div>
+
+                <!-- Export Controls -->
+                <div class="export-controls">
+                    <a href="#" class="export-btn" onclick="exportData('csv')">
+                        <i class="fas fa-file-csv"></i>
+                        <span>Export CSV</span>
+                    </a>
+                    <a href="#" class="export-btn" onclick="exportData('pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Export PDF</span>
+                    </a>
+                    <a href="#" class="export-btn" onclick="exportData('excel')">
+                        <i class="fas fa-file-excel"></i>
+                        <span>Export Excel</span>
+                    </a>
+                </div>
+
+                <!-- Analytics Overview -->
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <h3 class="analytics-title">Total Requests</h3>
+                            <div class="analytics-icon requests">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                        </div>
+                        <div class="analytics-value">1,247</div>
+                        <div class="analytics-label">AI requests this week</div>
+                        <div class="analytics-trend trend-up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>12% increase from last week</span>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <h3 class="analytics-title">Average Accuracy</h3>
+                            <div class="analytics-icon accuracy">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                        </div>
+                        <div class="analytics-value">98.7%</div>
+                        <div class="analytics-label">Model accuracy</div>
+                        <div class="analytics-trend trend-up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>0.3% improvement</span>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <h3 class="analytics-title">Response Time</h3>
+                            <div class="analytics-icon performance">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+                        <div class="analytics-value">245ms</div>
+                        <div class="analytics-label">Average response time</div>
+                        <div class="analytics-trend trend-down">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>15ms faster than last week</span>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <h3 class="analytics-title">Cost per Request</h3>
+                            <div class="analytics-icon cost">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                        </div>
+                        <div class="analytics-value">$0.023</div>
+                        <div class="analytics-label">Average cost per request</div>
+                        <div class="analytics-trend trend-stable">
+                            <i class="fas fa-minus"></i>
+                            <span>No change from last week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Usage Trends Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Usage Trends</h3>
+                        <div class="chart-controls">
+                            <select class="chart-select" onchange="updateChart('usage', this.value)">
+                                <option value="requests">Requests</option>
+                                <option value="users">Active Users</option>
+                                <option value="cost">Cost</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mock-chart">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Usage Trends Chart</span>
+                    </div>
+                </div>
+
+                <!-- Model Performance -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Model Performance</h3>
+                        <div class="chart-controls">
+                            <select class="chart-select" onchange="updateChart('performance', this.value)">
+                                <option value="accuracy">Accuracy</option>
+                                <option value="response_time">Response Time</option>
+                                <option value="throughput">Throughput</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="performance-metrics">
+                        <div class="performance-metric">
+                            <div class="performance-metric-value">98.7%</div>
+                            <div class="performance-metric-label">GPT-4 Accuracy</div>
+                        </div>
+                        <div class="performance-metric">
+                            <div class="performance-metric-value">96.2%</div>
+                            <div class="performance-metric-label">Vision Model</div>
+                        </div>
+                        <div class="performance-metric">
+                            <div class="performance-metric-value">94.8%</div>
+                            <div class="performance-metric-label">NLP Processor</div>
+                        </div>
+                        <div class="performance-metric">
+                            <div class="performance-metric-value">87.3%</div>
+                            <div class="performance-metric-label">Predictive Model</div>
+                        </div>
+                    </div>
+                    <div class="mock-chart small">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Model Performance Chart</span>
+                    </div>
+                </div>
+
+                <!-- Detailed Model Performance -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Detailed Model Performance</h3>
+                    </div>
+                    <table class="model-performance-table">
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Type</th>
+                                <th>Accuracy</th>
+                                <th>Response Time</th>
+                                <th>Requests</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>GPT-4 Air-Gapped</td>
+                                <td>Large Language Model</td>
+                                <td>98.7%</td>
+                                <td>245ms</td>
+                                <td>1,247</td>
+                                <td><span class="performance-badge performance-excellent">Excellent</span></td>
+                                <td>
+                                    <button class="btn btn-outline btn-small" onclick="viewModelDetails('gpt4')">Details</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Computer Vision v2.1</td>
+                                <td>Image Recognition</td>
+                                <td>96.2%</td>
+                                <td>89ms</td>
+                                <td>3,456</td>
+                                <td><span class="performance-badge performance-excellent">Excellent</span></td>
+                                <td>
+                                    <button class="btn btn-outline btn-small" onclick="viewModelDetails('cv')">Details</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>NLP Processor</td>
+                                <td>Natural Language Processing</td>
+                                <td>94.8%</td>
+                                <td>156ms</td>
+                                <td>892</td>
+                                <td><span class="performance-badge performance-good">Good</span></td>
+                                <td>
+                                    <button class="btn btn-outline btn-small" onclick="viewModelDetails('nlp')">Details</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Predictive Analytics</td>
+                                <td>Time Series Model</td>
+                                <td>87.3%</td>
+                                <td>312ms</td>
+                                <td>234</td>
+                                <td><span class="performance-badge performance-average">Average</span></td>
+                                <td>
+                                    <button class="btn btn-outline btn-small" onclick="viewModelDetails('predictive')">Details</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Cost Analysis -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Cost Analysis</h3>
+                        <div class="chart-controls">
+                            <select class="chart-select" onchange="updateChart('cost', this.value)">
+                                <option value="daily">Daily</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="monthly">Monthly</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mock-chart">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Cost Analysis Chart</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Model Details Modal -->
+    <div id="modelDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Model Performance Details</h3>
+                <span class="close" onclick="closeModal('modelDetailsModal')">&times;</span>
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Performance Metrics</h4>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">98.7%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">245ms</div>
+                        <div class="stat-label">Avg Response Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1,247</div>
+                        <div class="stat-label">Total Requests</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">$28.47</div>
+                        <div class="stat-label">Total Cost</div>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="closeModal('modelDetailsModal')">Close</button>
+                <button class="btn btn-primary" onclick="exportModelReport()">Export Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script src="../expandable-sidebar.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Time Range Functions
+        function setTimeRange(range) {
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.time-range-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Update mock data based on time range
+            const mockData = generateMockData(range);
+            updateDashboardData(mockData);
+            
+            // Show notification
+            showNotification(`Analytics updated for ${getRangeDisplayName(range)}`, 'success');
+        }
+
+        function getRangeDisplayName(range) {
+            const names = {
+                '1h': 'Last Hour',
+                '24h': 'Last 24 Hours',
+                '7d': 'Last 7 Days',
+                '30d': 'Last 30 Days',
+                '90d': 'Last 90 Days'
+            };
+            return names[range] || range;
+        }
+
+        function generateMockData(range) {
+            const multipliers = {
+                '1h': 0.1,
+                '24h': 1,
+                '7d': 7,
+                '30d': 30,
+                '90d': 90
+            };
+            
+            const multiplier = multipliers[range] || 1;
+            
+            return {
+                totalRequests: Math.floor(2400 * multiplier + Math.random() * 500),
+                avgResponseTime: Math.floor(120 + Math.random() * 50),
+                successRate: (98.5 + Math.random() * 1.5).toFixed(1),
+                activeModels: Math.floor(3 + Math.random() * 2),
+                dataProcessed: (1.8 * multiplier + Math.random() * 0.5).toFixed(1),
+                errors: Math.floor(12 * multiplier + Math.random() * 8)
+            };
+        }
+
+        function updateDashboardData(data) {
+            // Update the stats cards with new data
+            const statCards = document.querySelectorAll('.stat-card .stat-number');
+            if (statCards.length >= 6) {
+                statCards[0].textContent = data.totalRequests.toLocaleString();
+                statCards[1].textContent = data.avgResponseTime + 'ms';
+                statCards[2].textContent = data.successRate + '%';
+                statCards[3].textContent = data.activeModels;
+                statCards[4].textContent = data.dataProcessed + ' TB';
+                statCards[5].textContent = data.errors;
+            }
+        }
+
+        // Chart Functions
+        function updateChart(type, value) {
+            // Simulate chart updates
+            showNotification(`Chart updated: ${type} = ${value}`, 'info');
+            
+            // In a real implementation, this would update the actual charts
+            // For now, we'll just demonstrate the concept
+            switch (type) {
+                case 'timeframe':
+                    console.log('Updating chart timeframe to:', value);
+                    break;
+                case 'model':
+                    console.log('Filtering chart by model:', value);
+                    break;
+                case 'metric':
+                    console.log('Changing chart metric to:', value);
+                    break;
+                default:
+                    console.log('Updating chart:', type, 'with value:', value);
+            }
+        }
+
+        // Export Functions
+        function exportData(format) {
+            // Generate sample analytics data
+            const analyticsData = {
+                timestamp: new Date().toISOString(),
+                reportType: 'AI Analytics Export',
+                format: format.toUpperCase(),
+                timeRange: getActiveTimeRange(),
+                data: {
+                    summary: {
+                        totalRequests: 24576,
+                        avgResponseTime: 156,
+                        successRate: 98.7,
+                        activeModels: 4,
+                        dataProcessed: 12.8,
+                        totalErrors: 84
+                    },
+                    modelPerformance: [
+                        { name: 'GPT-4 Turbo', requests: 8242, avgTime: 145, successRate: 99.1 },
+                        { name: 'Computer Vision', requests: 6834, avgTime: 187, successRate: 97.8 },
+                        { name: 'NLP Processor', requests: 5234, avgTime: 132, successRate: 99.4 },
+                        { name: 'Predictive Analytics', requests: 4266, avgTime: 198, successRate: 96.9 }
+                    ],
+                    timeSeriesData: generateTimeSeriesData(),
+                    resourceMetrics: {
+                        cpu: 67.4,
+                        memory: 82.1,
+                        storage: 78.3,
+                        network: 23.7
+                    }
+                }
+            };
+
+            // Create and download file based on format
+            let blob, filename, mimeType;
+            
+            switch (format.toLowerCase()) {
+                case 'csv':
+                    const csvData = convertToCSV(analyticsData);
+                    blob = new Blob([csvData], { type: 'text/csv' });
+                    filename = `ai-analytics-${new Date().toISOString().split('T')[0]}.csv`;
+                    mimeType = 'text/csv';
+                    break;
+                    
+                case 'pdf':
+                    // Simulate PDF generation
+                    const pdfContent = `AI Analytics Report - ${new Date().toLocaleDateString()}\n\nGenerated at: ${new Date().toLocaleString()}\nFormat: PDF\n\nThis is a sample PDF export of AI analytics data.`;
+                    blob = new Blob([pdfContent], { type: 'application/pdf' });
+                    filename = `ai-analytics-${new Date().toISOString().split('T')[0]}.pdf`;
+                    mimeType = 'application/pdf';
+                    break;
+                    
+                case 'excel':
+                    // Simulate Excel generation  
+                    const excelData = JSON.stringify(analyticsData, null, 2);
+                    blob = new Blob([excelData], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                    filename = `ai-analytics-${new Date().toISOString().split('T')[0]}.xlsx`;
+                    mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+                    break;
+                    
+                default:
+                    blob = new Blob([JSON.stringify(analyticsData, null, 2)], { type: 'application/json' });
+                    filename = `ai-analytics-${new Date().toISOString().split('T')[0]}.json`;
+                    mimeType = 'application/json';
+            }
+
+            // Create download link
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showNotification(`Analytics data exported as ${format.toUpperCase()}`, 'success');
+        }
+
+        function getActiveTimeRange() {
+            const activeBtn = document.querySelector('.time-range-btn.active');
+            return activeBtn ? activeBtn.textContent : '7 Days';
+        }
+
+        function generateTimeSeriesData() {
+            const data = [];
+            for (let i = 0; i < 24; i++) {
+                data.push({
+                    hour: i,
+                    requests: Math.floor(Math.random() * 500) + 100,
+                    responseTime: Math.floor(Math.random() * 100) + 120,
+                    errors: Math.floor(Math.random() * 10)
+                });
+            }
+            return data;
+        }
+
+        function convertToCSV(data) {
+            let csv = 'Metric,Value\n';
+            csv += `Total Requests,${data.data.summary.totalRequests}\n`;
+            csv += `Avg Response Time,${data.data.summary.avgResponseTime}ms\n`;
+            csv += `Success Rate,${data.data.summary.successRate}%\n`;
+            csv += `Active Models,${data.data.summary.activeModels}\n`;
+            csv += `Data Processed,${data.data.summary.dataProcessed}TB\n`;
+            csv += `Total Errors,${data.data.summary.totalErrors}\n\n`;
+            
+            csv += 'Model Performance\n';
+            csv += 'Model Name,Requests,Avg Time,Success Rate\n';
+            data.data.modelPerformance.forEach(model => {
+                csv += `${model.name},${model.requests},${model.avgTime}ms,${model.successRate}%\n`;
+            });
+            
+            return csv;
+        }
+
+        // Model Functions
+        function viewModelDetails(modelId) {
+            // Generate sample model data based on modelId
+            const modelData = generateModelData(modelId);
+            populateModelModal(modelData);
+            openModal('modelDetailsModal');
+        }
+
+        function generateModelData(modelId) {
+            const models = {
+                'gpt4': {
+                    name: 'GPT-4 Turbo',
+                    version: '4.0.1',
+                    status: 'Active',
+                    uptime: '99.1%',
+                    requests: 8242,
+                    avgResponseTime: 145,
+                    successRate: 99.1,
+                    lastUpdated: '2024-01-15 14:30:25',
+                    description: 'Advanced language model for complex reasoning and generation tasks'
+                },
+                'cv': {
+                    name: 'Computer Vision',
+                    version: '2.3.4',
+                    status: 'Active',
+                    uptime: '97.8%',
+                    requests: 6834,
+                    avgResponseTime: 187,
+                    successRate: 97.8,
+                    lastUpdated: '2024-01-15 14:28:12',
+                    description: 'Image recognition and analysis model for visual data processing'
+                },
+                'nlp': {
+                    name: 'NLP Processor',
+                    version: '1.8.2',
+                    status: 'Active',
+                    uptime: '99.4%',
+                    requests: 5234,
+                    avgResponseTime: 132,
+                    successRate: 99.4,
+                    lastUpdated: '2024-01-15 14:25:43',
+                    description: 'Natural language processing for text analysis and understanding'
+                },
+                'predictive': {
+                    name: 'Predictive Analytics',
+                    version: '3.1.0',
+                    status: 'Active',
+                    uptime: '96.9%',
+                    requests: 4266,
+                    avgResponseTime: 198,
+                    successRate: 96.9,
+                    lastUpdated: '2024-01-15 14:22:07',
+                    description: 'Machine learning model for predictive analysis and forecasting'
+                }
+            };
+            
+            return models[modelId] || {
+                name: 'Unknown Model',
+                version: '1.0.0',
+                status: 'Unknown',
+                uptime: '0%',
+                requests: 0,
+                avgResponseTime: 0,
+                successRate: 0,
+                lastUpdated: 'Never',
+                description: 'Model information not available'
+            };
+        }
+
+        function populateModelModal(data) {
+            // Update modal content with model data
+            const modal = document.getElementById('modelDetailsModal');
+            const title = modal.querySelector('.modal-title');
+            const body = modal.querySelector('.modal-body');
+            
+            if (title) {
+                title.textContent = `${data.name} - Model Details`;
+            }
+            
+            if (body) {
+                body.innerHTML = `
+                    <div style="display: grid; gap: 1.5rem;">
+                        <div class="model-info-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <div class="info-card" style="background: var(--background-tertiary); padding: 1rem; border-radius: 8px;">
+                                <h4 style="margin: 0 0 0.5rem 0; color: var(--primary-color);">Model Version</h4>
+                                <p style="margin: 0; font-size: 1.2rem; font-weight: bold;">${data.version}</p>
+                            </div>
+                            <div class="info-card" style="background: var(--background-tertiary); padding: 1rem; border-radius: 8px;">
+                                <h4 style="margin: 0 0 0.5rem 0; color: var(--primary-color);">Status</h4>
+                                <p style="margin: 0; font-size: 1.2rem; font-weight: bold; color: var(--success-color);">${data.status}</p>
+                            </div>
+                            <div class="info-card" style="background: var(--background-tertiary); padding: 1rem; border-radius: 8px;">
+                                <h4 style="margin: 0 0 0.5rem 0; color: var(--primary-color);">Uptime</h4>
+                                <p style="margin: 0; font-size: 1.2rem; font-weight: bold;">${data.uptime}</p>
+                            </div>
+                            <div class="info-card" style="background: var(--background-tertiary); padding: 1rem; border-radius: 8px;">
+                                <h4 style="margin: 0 0 0.5rem 0; color: var(--primary-color);">Success Rate</h4>
+                                <p style="margin: 0; font-size: 1.2rem; font-weight: bold;">${data.successRate}%</p>
+                            </div>
+                        </div>
+                        
+                        <div class="performance-metrics" style="background: var(--background-tertiary); padding: 1.5rem; border-radius: 8px;">
+                            <h4 style="margin: 0 0 1rem 0; color: var(--primary-color);">Performance Metrics</h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                                <div style="text-align: center;">
+                                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--text-primary);">${data.requests.toLocaleString()}</div>
+                                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Total Requests</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--text-primary);">${data.avgResponseTime}ms</div>
+                                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Avg Response Time</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--success-color);">${data.successRate}%</div>
+                                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Success Rate</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="model-description" style="background: var(--background-tertiary); padding: 1.5rem; border-radius: 8px;">
+                            <h4 style="margin: 0 0 1rem 0; color: var(--primary-color);">Description</h4>
+                            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">${data.description}</p>
+                        </div>
+                        
+                        <div class="model-metadata" style="background: var(--background-tertiary); padding: 1.5rem; border-radius: 8px;">
+                            <h4 style="margin: 0 0 1rem 0; color: var(--primary-color);">Metadata</h4>
+                            <div style="display: grid; gap: 0.5rem;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--text-secondary);">Last Updated:</span>
+                                    <span style="color: var(--text-primary);">${data.lastUpdated}</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--text-secondary);">Model ID:</span>
+                                    <span style="color: var(--text-primary); font-family: monospace;">${data.name.toLowerCase().replace(/\s+/g, '-')}-${data.version}</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--text-secondary);">Resource Usage:</span>
+                                    <span style="color: var(--text-primary);">Normal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function exportModelReport() {
+            // Get the current model data from the modal
+            const modal = document.getElementById('modelDetailsModal');
+            const modelName = modal.querySelector('.modal-title')?.textContent || 'Unknown Model';
+            
+            // Generate comprehensive model report
+            const reportData = {
+                timestamp: new Date().toISOString(),
+                reportType: 'AI Model Performance Report',
+                modelName: modelName,
+                generatedBy: 'Admin User',
+                period: 'Last 30 Days',
+                data: {
+                    overview: {
+                        modelName: modelName,
+                        version: '2.1.0',
+                        status: 'Active',
+                        uptime: '98.7%',
+                        totalRequests: 124567,
+                        successfulRequests: 122845,
+                        failedRequests: 1722,
+                        avgResponseTime: 156
+                    },
+                    performanceMetrics: {
+                        hourlyThroughput: 521,
+                        peakHourlyThroughput: 892,
+                        minHourlyThroughput: 234,
+                        avgCpuUsage: 67.4,
+                        avgMemoryUsage: 82.1,
+                        avgGpuUsage: 89.3
+                    },
+                    errorAnalysis: {
+                        timeoutErrors: 1234,
+                        validationErrors: 345,
+                        systemErrors: 143,
+                        totalErrors: 1722,
+                        errorRate: 1.38
+                    },
+                    recommendations: [
+                        'Consider scaling up during peak hours (2-4 PM)',
+                        'Monitor memory usage - approaching threshold',
+                        'Update model to latest version for improved performance',
+                        'Implement caching for frequently requested operations'
+                    ]
+                }
+            };
+
+            // Create and download the report
+            const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `model-report-${modelName.toLowerCase().replace(/\s+/g, '-')}-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showNotification(`Model report for ${modelName} exported successfully`, 'success');
+            closeModal('modelDetailsModal');
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Profile modal functions
+        function showProfileModal() {
+            // Create a simple profile modal using openModal system
+            // In a real implementation, this would open a proper profile modal
+            showNotification('Profile functionality would be available here', 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification-banner ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 10000;
+                background: var(--background-primary);
+                border: 1px solid var(--border-light);
+                border-radius: 8px;
+                padding: 1rem 1.5rem;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                max-width: 400px;
+                animation: slideInRight 0.3s ease;
+            `;
+            
+            // Set colors based on type
+            switch (type) {
+                case 'success':
+                    notification.style.borderLeftColor = 'var(--success-color)';
+                    notification.style.borderLeftWidth = '4px';
+                    break;
+                case 'error':
+                    notification.style.borderLeftColor = 'var(--danger-color)';
+                    notification.style.borderLeftWidth = '4px';
+                    break;
+                case 'warning':
+                    notification.style.borderLeftColor = 'var(--warning-color)';
+                    notification.style.borderLeftWidth = '4px';
+                    break;
+                default:
+                    notification.style.borderLeftColor = 'var(--info-color)';
+                    notification.style.borderLeftWidth = '4px';
+            }
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="color: var(--text-primary); font-size: 0.9rem;">${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" 
+                            style="background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1rem; padding: 0; margin-left: auto;">&times;</button>
+                </div>
+            `;
+            
+            // Add animation styles
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideInRight {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            if (!document.querySelector('style[data-notification-styles]')) {
+                style.setAttribute('data-notification-styles', 'true');
+                document.head.appendChild(style);
+            }
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.style.animation = 'slideInRight 0.3s ease reverse';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Policies - Compliance Framework</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>AI Policies</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <div class="logo-text">
+                            <div class="logo-title">Air-Gapped AI</div>
+                            <div class="logo-subtitle">ADMIN PORTAL</div>
+                        </div>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    
+                    <!-- Main Navigation Section -->
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item">
+                                    <a href="../01-Main-Navigation/admin-portal.html" class="nav-link">
+                                    <i class="fas fa-tachometer-alt nav-icon"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                    <a href="../01-Main-Navigation/alerts.html" class="nav-link">
+                                    <i class="fas fa-bell nav-icon"></i>
+                                    <span>Alerts & Notifications</span>
+                                </a>
+                            </li>
+                                <li class="nav-item">
+                                    <a href="../01-Main-Navigation/system-health.html" class="nav-link">
+                                        <i class="fas fa-heartbeat nav-icon"></i>
+                                        <span>System Health</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- User & Access Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>User & Access Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                        <li class="nav-item">
+                                <a href="../02-User-Access-Management/iam.html" class="nav-link">
+                                    <i class="fas fa-users nav-icon"></i>
+                                    <span>Identity & Access Management</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../02-User-Access-Management/rbac-management.html" class="nav-link">
+                                    <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>RBAC Management</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                                <a href="../02-User-Access-Management/team-management.html" class="nav-link">
+                                    <i class="fas fa-user-friends nav-icon"></i>
+                                    <span>Team Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../02-User-Access-Management/super-admin-dashboard.html" class="nav-link">
+                                    <i class="fas fa-crown nav-icon"></i>
+                                    <span>Super Admin Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+                    </div>
+
+                    <!-- AI System Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>AI System Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-models.html" class="nav-link">
+                                    <i class="fas fa-brain nav-icon"></i>
+                                    <span>AI Models</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-analytics.html" class="nav-link">
+                                    <i class="fas fa-chart-line nav-icon"></i>
+                                    <span>AI Analytics</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-policies.html" class="nav-link active">
+                                    <i class="fas fa-cog nav-icon"></i>
+                                    <span>AI Policies</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Compliance & Governance Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Compliance & Governance</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/compliance-dashboard.html" class="nav-link">
+                                    <i class="fas fa-clipboard-check nav-icon"></i>
+                                    <span>Compliance Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/fintrac-compliance.html" class="nav-link">
+                                    <i class="fas fa-file-invoice nav-icon"></i>
+                                    <span>FINTRAC Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/fsra-compliance.html" class="nav-link">
+                                    <i class="fas fa-balance-scale nav-icon"></i>
+                                    <span>FSRA Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/iso27001-compliance.html" class="nav-link">
+                                    <i class="fas fa-certificate nav-icon"></i>
+                                    <span>ISO 27001 Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/cis-controls.html" class="nav-link">
+                                    <i class="fas fa-lock nav-icon"></i>
+                                    <span>CIS Controls</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Policy & Document Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Policy & Document Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/policy-management.html" class="nav-link">
+                                    <i class="fas fa-file-alt nav-icon"></i>
+                                    <span>Policy Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/hr-policies.html" class="nav-link">
+                                    <i class="fas fa-user-tie nav-icon"></i>
+                                    <span>HR Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/it-policies.html" class="nav-link">
+                                    <i class="fas fa-laptop nav-icon"></i>
+                                    <span>IT Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/employment-policies.html" class="nav-link">
+                                    <i class="fas fa-briefcase nav-icon"></i>
+                                    <span>Employment Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/lending-policies.html" class="nav-link">
+                                    <i class="fas fa-hand-holding-usd nav-icon"></i>
+                                    <span>Lending Policies</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Reporting & Analytics Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Reporting & Analytics</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/board-reporting.html" class="nav-link">
+                                    <i class="fas fa-chart-bar nav-icon"></i>
+                                    <span>Board Reporting</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/custom-reports.html" class="nav-link">
+                                    <i class="fas fa-chart-pie nav-icon"></i>
+                                    <span>Custom Reports</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/package-reporting.html" class="nav-link">
+                                    <i class="fas fa-box nav-icon"></i>
+                                    <span>Package Reporting</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Data & Risk Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Data & Risk Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../07-Data-Risk-Management/data-sovereignty.html" class="nav-link">
+                                    <i class="fas fa-database nav-icon"></i>
+                                    <span>Data Sovereignty</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../07-Data-Risk-Management/third-party-risk.html" class="nav-link">
+                                    <i class="fas fa-exclamation-triangle nav-icon"></i>
+                                    <span>Third Party Risk</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Billing & Usage Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Billing & Usage</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../08-Billing-Usage/billing-usage.html" class="nav-link">
+                                    <i class="fas fa-credit-card nav-icon"></i>
+                                    <span>Billing & Usage</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Maintenance & Operations Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Maintenance & Operations</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../09-Maintenance-Operations/system-maintenance.html" class="nav-link">
+                                    <i class="fas fa-tools nav-icon"></i>
+                                    <span>System Maintenance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../09-Maintenance-Operations/backup-recovery.html" class="nav-link">
+                                    <i class="fas fa-hdd nav-icon"></i>
+                                    <span>Backup & Recovery</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Notifications & Alerts Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Notifications & Alerts</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../10-Notifications-Alerts/alert-settings.html" class="nav-link">
+                                    <i class="fas fa-cog nav-icon"></i>
+                                    <span>Alert Settings</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Customer Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Customer Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-dashboard.html" class="nav-link">
+                                    <i class="fas fa-users nav-icon"></i>
+                                    <span>Customer Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-profiles.html" class="nav-link">
+                                    <i class="fas fa-user nav-icon"></i>
+                                    <span>Customer Profiles</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-onboarding.html" class="nav-link">
+                                    <i class="fas fa-user-plus nav-icon"></i>
+                                    <span>Customer Onboarding</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-analytics.html" class="nav-link">
+                                    <i class="fas fa-chart-line nav-icon"></i>
+                                    <span>Customer Analytics</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-billing.html" class="nav-link">
+                                    <i class="fas fa-credit-card nav-icon"></i>
+                                    <span>Customer Billing</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-support.html" class="nav-link">
+                                    <i class="fas fa-headset nav-icon"></i>
+                                    <span>Customer Support</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Integrations Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Integrations</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../12-Integrations/integration-dashboard.html" class="nav-link">
+                                    <i class="fas fa-plug nav-icon"></i>
+                                    <span>Integration Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- API Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>API Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../13-API-Integrations/api-dashboard.html" class="nav-link">
+                                    <i class="fas fa-code nav-icon"></i>
+                                    <span>API Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Module Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Module Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../14-Module-Management/module-dashboard.html" class="nav-link">
+                                    <i class="fas fa-puzzle-piece nav-icon"></i>
+                                    <span>Module Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Support & Ticketing Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Support & Ticketing</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../15-Support-Ticketing/ticket-dashboard.html" class="nav-link">
+                                    <i class="fas fa-ticket-alt nav-icon"></i>
+                                    <span>Ticket Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Actions Section -->
+                    <div class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                                <a href="../../index.html" class="nav-link">
+                                <i class="fas fa-external-link-alt nav-icon"></i>
+                                <span>Exit Admin</span>
+                            </a>
+                        </li>
+                </ul>
+            </div>
+        </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="admin-portal.html">Dashboard</a>
+                <span>/</span>
+                <a href="compliance-dashboard.html">Compliance</a>
+                <span>/</span>
+                <span>AI Policies</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>AI Policies</h2>
+                    <p>AI System Compliance and Governance Framework</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('newAIPolicyModal')">
+                        <i class="fas fa-plus"></i> New AI Policy
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateAIComplianceReport()">
+                        <i class="fas fa-file-pdf"></i> AI Compliance Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Overview -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>23</h3>
+                        <p>AI Policies</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>8</h3>
+                        <p>AI Models</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>96.4%</h3>
+                        <p>AI Compliance</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>3</h3>
+                        <p>AI Incidents</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Policy Categories -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>AI Policy Categories</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('aiCategoryManagementModal')">
+                            <i class="fas fa-cog"></i> Manage Categories
+                        </button>
+                    </div>
+                </div>
+                <div class="ai-policy-categories">
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>AI Security & Privacy</h4>
+                                <p>Policies governing AI system security, data privacy, and protection mechanisms</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">8</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">98.5%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-20</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewAICategoryPolicies('ai-security-privacy')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageAICategory('ai-security-privacy')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>AI Ethics & Bias</h4>
+                                <p>Policies ensuring ethical AI use, bias mitigation, and fairness in AI decisions</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">6</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-18</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">97.2%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-18</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewAICategoryPolicies('ai-ethics-bias')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageAICategory('ai-ethics-bias')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>AI Model Management</h4>
+                                <p>Policies for AI model development, deployment, monitoring, and lifecycle management</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">5</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-22</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">96.8%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-22</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewAICategoryPolicies('ai-model-management')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageAICategory('ai-model-management')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>AI Governance & Oversight</h4>
+                                <p>Policies for AI governance structures, oversight mechanisms, and accountability</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">4</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-25</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">98.1%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-25</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewAICategoryPolicies('ai-governance-oversight')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageAICategory('ai-governance-oversight')">Manage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Models -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>AI Models</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('aiModelManagementModal')">
+                            <i class="fas fa-plus"></i> Manage Models
+                        </button>
+                    </div>
+                </div>
+                <div class="ai-models-list">
+                    <div class="model-card">
+                        <div class="model-header">
+                            <div class="model-info">
+                                <h4>Credit Risk Assessment Model</h4>
+                                <p>Machine learning model for evaluating credit risk in mortgage applications</p>
+                            </div>
+                            <div class="model-status">
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="model-details">
+                            <div class="detail-item">
+                                <span class="label">Model ID:</span>
+                                <span class="value">AI-CR-001</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Version:</span>
+                                <span class="value">v2.3</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Accuracy:</span>
+                                <span class="value">94.2%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Training:</span>
+                                <span class="value">2024-03-15</span>
+                            </div>
+                        </div>
+                        <div class="model-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewAIModel('AI-CR-001')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageAIModel('AI-CR-001')">Manage</button>
+                            <button class="btn btn-sm btn-warning" onclick="retrainAIModel('AI-CR-001')">Retrain</button>
+                        </div>
+                    </div>
+
+                    <div class="model-card">
+                        <div class="model-header">
+                            <div class="model-info">
+                                <h4>Fraud Detection Model</h4>
+                                <p>AI model for detecting fraudulent activities in financial transactions</p>
+                            </div>
+                            <div class="model-status">
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="model-details">
+                            <div class="detail-item">
+                                <span class="label">Model ID:</span>
+                                <span class="value">AI-FD-002</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Version:</span>
+                                <span class="value">v1.8</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Accuracy:</span>
+                                <span class="value">96.7%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Training:</span>
+                                <span class="value">2024-03-18</span>
+                            </div>
+                        </div>
+                        <div class="model-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewAIModel('AI-FD-002')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageAIModel('AI-FD-002')">Manage</button>
+                            <button class="btn btn-sm btn-warning" onclick="retrainAIModel('AI-FD-002')">Retrain</button>
+                        </div>
+                    </div>
+
+                    <div class="model-card">
+                        <div class="model-header">
+                            <div class="model-info">
+                                <h4>Customer Service Chatbot</h4>
+                                <p>Natural language processing model for customer service interactions</p>
+                            </div>
+                            <div class="model-status">
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="model-details">
+                            <div class="detail-item">
+                                <span class="label">Model ID:</span>
+                                <span class="value">AI-CS-003</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Version:</span>
+                                <span class="value">v3.1</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Accuracy:</span>
+                                <span class="value">89.5%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Training:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                        </div>
+                        <div class="model-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewAIModel('AI-CS-003')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageAIModel('AI-CS-003')">Manage</button>
+                            <button class="btn btn-sm btn-warning" onclick="retrainAIModel('AI-CS-003')">Retrain</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Compliance Monitoring -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>AI Compliance Monitoring</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('aiComplianceMonitoringModal')">
+                            <i class="fas fa-chart-line"></i> View Analytics
+                        </button>
+                    </div>
+                </div>
+                <div class="ai-compliance-monitoring">
+                    <div class="monitoring-metrics">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Model Performance</h4>
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="metric-value">94.2%</div>
+                            <div class="metric-trend positive">+2.1% vs last month</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Bias Detection</h4>
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div class="metric-value">98.7%</div>
+                            <div class="metric-trend positive">+0.8% vs last month</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Privacy Compliance</h4>
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="metric-value">99.1%</div>
+                            <div class="metric-trend positive">+0.3% vs last month</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Security Incidents</h4>
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="metric-value">0</div>
+                            <div class="metric-trend positive">-100% vs last month</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Incident Management -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>AI Incident Management</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('aiIncidentManagementModal')">
+                            <i class="fas fa-exclamation-triangle"></i> Manage Incidents
+                        </button>
+                    </div>
+                </div>
+                <div class="ai-incidents-list">
+                    <div class="incident-card resolved">
+                        <div class="incident-header">
+                            <div class="incident-info">
+                                <h4>Model Bias Detection</h4>
+                                <p>Credit risk model showed bias against certain demographic groups</p>
+                            </div>
+                            <div class="incident-status">
+                                <span class="status-badge resolved">Resolved</span>
+                            </div>
+                        </div>
+                        <div class="incident-details">
+                            <div class="detail-item">
+                                <span class="label">Incident ID:</span>
+                                <span class="value">AI-INC-001</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Date:</span>
+                                <span class="value">2024-03-15</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Severity:</span>
+                                <span class="value">High</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Resolution:</span>
+                                <span class="value">Model retrained with bias mitigation</span>
+                            </div>
+                        </div>
+                        <div class="incident-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewAIIncident('AI-INC-001')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editAIIncident('AI-INC-001')">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="incident-card resolved">
+                        <div class="incident-header">
+                            <div class="incident-info">
+                                <h4>Data Privacy Breach</h4>
+                                <p>Unauthorized access to training data during model development</p>
+                            </div>
+                            <div class="incident-status">
+                                <span class="status-badge resolved">Resolved</span>
+                            </div>
+                        </div>
+                        <div class="incident-details">
+                            <div class="detail-item">
+                                <span class="label">Incident ID:</span>
+                                <span class="value">AI-INC-002</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Date:</span>
+                                <span class="value">2024-03-10</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Severity:</span>
+                                <span class="value">Medium</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Resolution:</span>
+                                <span class="value">Access controls implemented</span>
+                            </div>
+                        </div>
+                        <div class="incident-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewAIIncident('AI-INC-002')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editAIIncident('AI-INC-002')">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="../theme.js"></script>
+        <script src="../expandable-sidebar.js"></script>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="newAIPolicyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New AI Policy</h3>
+                <button class="close" onclick="closeModal('newAIPolicyModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newAIPolicyForm">
+                    <div class="form-group">
+                        <label for="aiPolicyName">Policy Name</label>
+                        <input type="text" id="aiPolicyName" placeholder="Enter policy name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="aiPolicyCategory">Category</label>
+                        <select id="aiPolicyCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="ai-security-privacy">AI Security & Privacy</option>
+                            <option value="ai-ethics-bias">AI Ethics & Bias</option>
+                            <option value="ai-model-management">AI Model Management</option>
+                            <option value="ai-governance-oversight">AI Governance & Oversight</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="aiPolicyDescription">Description</label>
+                        <textarea id="aiPolicyDescription" placeholder="Enter policy description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="aiPolicyContent">Policy Content</label>
+                        <textarea id="aiPolicyContent" placeholder="Enter policy content" rows="5"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="aiReviewDate">Review Date</label>
+                        <input type="date" id="aiReviewDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="aiAssignedTo">Assigned To</label>
+                        <select id="aiAssignedTo" required>
+                            <option value="">Select Assignee</option>
+                            <option value="ai-governance-officer">AI Governance Officer</option>
+                            <option value="ai-ethics-officer">AI Ethics Officer</option>
+                            <option value="ai-security-manager">AI Security Manager</option>
+                            <option value="compliance-officer">Compliance Officer</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newAIPolicyModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createAIPolicy()">Create Policy</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="aiCategoryManagementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage AI Policy Categories</h3>
+                <button class="close" onclick="closeModal('aiCategoryManagementModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="ai-category-management">
+                    <div class="category-list">
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>AI Security & Privacy</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editAICategory('ai-security-privacy')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewAICategoryStats('ai-security-privacy')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Policies: 8</span>
+                                <span>Compliance: 98.5%</span>
+                                <span>Last Updated: 2024-03-20</span>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>AI Ethics & Bias</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editAICategory('ai-ethics-bias')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewAICategoryStats('ai-ethics-bias')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Policies: 6</span>
+                                <span>Compliance: 97.2%</span>
+                                <span>Last Updated: 2024-03-18</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('aiCategoryManagementModal')">Close</button>
+                <button class="btn btn-primary" onclick="createNewAICategory()">Create New Category</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-portal-scripts.js"></script>
+    <script>
+        // AI Policies specific functions
+        function viewAICategoryPolicies(categoryId) {
+            const categoryData = {
+                'ai-security-privacy': {
+                    name: "AI Security & Privacy",
+                    count: 8,
+                    description: "Policies governing AI system security, data privacy, and protection mechanisms"
+                },
+                'ai-ethics-bias': {
+                    name: "AI Ethics & Bias",
+                    count: 6,
+                    description: "Policies ensuring ethical AI use, bias mitigation, and fairness in AI decisions"
+                },
+                'ai-model-management': {
+                    name: "AI Model Management",
+                    count: 5,
+                    description: "Policies for AI model development, deployment, monitoring, and lifecycle management"
+                },
+                'ai-governance-oversight': {
+                    name: "AI Governance & Oversight",
+                    count: 4,
+                    description: "Policies for AI governance structures, oversight mechanisms, and accountability"
+                }
+            };
+
+            const category = categoryData[categoryId];
+            if (category) {
+                alert(`Category: ${category.name}\n\nDescription: ${category.description}\n\nTotal Policies: ${category.count}\n\nThis would open a detailed view of all AI policies in this category.`);
+            }
+        }
+
+        function manageAICategory(categoryId) {
+            alert(`Managing AI category ${categoryId} - This would open the category management interface.`);
+        }
+
+        function viewAIModel(modelId) {
+            alert(`Viewing AI model ${modelId} - This would show detailed model information including performance metrics, training data, and compliance status.`);
+        }
+
+        function manageAIModel(modelId) {
+            alert(`Managing AI model ${modelId} - This would open the model management interface.`);
+        }
+
+        function retrainAIModel(modelId) {
+            alert(`Retraining AI model ${modelId} - This would initiate the model retraining process.`);
+        }
+
+        function viewAIIncident(incidentId) {
+            alert(`Viewing AI incident ${incidentId} - This would show detailed incident information including impact, resolution steps, and prevention measures.`);
+        }
+
+        function editAIIncident(incidentId) {
+            alert(`Editing AI incident ${incidentId} - This would open the incident editor interface.`);
+        }
+
+        function createAIPolicy() {
+            const form = document.getElementById('newAIPolicyForm');
+            const formData = new FormData(form);
+            
+            alert('AI policy created successfully!');
+            closeModal('newAIPolicyModal');
+            form.reset();
+        }
+
+        function generateAIComplianceReport() {
+            alert('Generating AI compliance report... This would create a comprehensive PDF report of AI policy compliance metrics and status.');
+        }
+
+        function editAICategory(categoryId) {
+            alert(`Editing AI category ${categoryId} - This would open the category configuration interface.`);
+        }
+
+        function viewAICategoryStats(categoryId) {
+            alert(`Viewing statistics for AI category ${categoryId} - This would show detailed analytics including policy counts, compliance rates, and incident trends.`);
+        }
+
+        function createNewAICategory() {
+            alert('Creating new AI policy category... This would open the category creation wizard.');
+        }
+    </script>
+</body>
+</html>
+
+
+

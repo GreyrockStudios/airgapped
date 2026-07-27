@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Sovereignty - Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin-portal-styles.css">
+    
+    <style>
+        .sovereignty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .sovereignty-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .sovereignty-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .sovereignty-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .sovereignty-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .sovereignty-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-primary);
+        }
+        
+        .sovereignty-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 0.25rem 0 0 0;
+        }
+        
+        .compliance-status {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        
+        .status-indicator.compliant { background: var(--success-color); }
+        .status-indicator.partial { background: var(--warning-color); }
+        .status-indicator.non-compliant { background: var(--danger-color); }
+        
+        .sovereignty-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .metric-item {
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        .sovereignty-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-sovereignty {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-secondary { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-success { background: var(--success-color); color: white; }
+        .btn-warning { background: var(--warning-color); color: white; }
+        
+        .btn-sovereignty:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .data-residency {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .region-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .region-card {
+            background: var(--background-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .region-title {
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+        }
+        
+        .region-status {
+            font-size: 0.875rem;
+            margin: 0;
+        }
+        
+        .region-status.compliant { color: var(--success-color); }
+        .region-status.warning { color: var(--warning-color); }
+        .region-status.non-compliant { color: var(--danger-color); }
+        
+        .cross-border-transfers {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .transfer-list {
+            margin-top: 1rem;
+        }
+        
+        .transfer-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .transfer-item:last-child {
+            border-bottom: none;
+        }
+        
+        .transfer-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 0.875rem;
+        }
+        
+        .transfer-icon.allowed { background: var(--success-color); color: white; }
+        .transfer-icon.restricted { background: var(--warning-color); color: white; }
+        .transfer-icon.prohibited { background: var(--danger-color); color: white; }
+        
+        .transfer-content {
+            flex: 1;
+        }
+        
+        .transfer-title {
+            font-weight: 500;
+            margin: 0 0 0.25rem 0;
+            color: var(--text-primary);
+        }
+        
+        .transfer-description {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        .data-classification {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .classification-levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .level-card {
+            background: var(--background-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .level-title {
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+        }
+        
+        .level-count {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .level-count.public { color: var(--info-color); }
+        .level-count.internal { color: var(--warning-color); }
+        .level-count.confidential { color: var(--danger-color); }
+        .level-count.restricted { color: var(--primary-color); }
+        
+        .level-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 0.5rem 0 0 0;
+        }
+        
+        .privacy-controls {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .privacy-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .privacy-item {
+            background: var(--background-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .privacy-title {
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+        }
+        
+        .privacy-status {
+            font-size: 0.875rem;
+            margin: 0;
+        }
+        
+        .privacy-status.implemented { color: var(--success-color); }
+        .privacy-status.partial { color: var(--warning-color); }
+        .privacy-status.not-implemented { color: var(--danger-color); }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - Data Sovereignty</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">DATA SOVEREIGNTY</div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../01-Main-Navigation/admin-portal.html" class="nav-link"><i class="fas fa-tachometer-alt nav-icon"></i><span>Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/alerts.html" class="nav-link"><i class="fas fa-bell nav-icon"></i><span>Alerts & Notifications</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/system-health.html" class="nav-link"><i class="fas fa-heartbeat nav-icon"></i><span>System Health</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Data & Risk Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../07-Data-Risk-Management/data-sovereignty.html" class="nav-link active"><i class="fas fa-database nav-icon"></i><span>Data Sovereignty</span></a></li>
+                            <li class="nav-item"><a href="../07-Data-Risk-Management/third-party-risk.html" class="nav-link"><i class="fas fa-exclamation-triangle nav-icon"></i><span>Third Party Risk</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../../index.html" class="nav-link"><i class="fas fa-external-link-alt nav-icon"></i><span>Exit Admin</span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Data Sovereignty</span>
+                    </div>
+                </nav>
+
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Data Sovereignty Management</h1>
+                    <p>Geographic data residency compliance and cross-border transfer controls</p>
+                </div>
+
+                <!-- Page Actions -->
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('dataResidencyModal')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1rem; height: 1rem;">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        Data Residency Check
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('transferAssessmentModal')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1rem; height: 1rem;">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Transfer Assessment
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('privacyImpactModal')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1rem; height: 1rem;">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        Privacy Impact Assessment
+                    </button>
+                </div>
+
+                <!-- Data Sovereignty Framework Cards -->
+                <div class="sovereignty-grid">
+                    <!-- Geographic Data Residency -->
+                    <div class="sovereignty-card">
+                        <div class="sovereignty-header">
+                            <div class="sovereignty-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="sovereignty-title">Geographic Data Residency</h3>
+                                <p class="sovereignty-subtitle">Regional Data Storage Compliance</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="sovereignty-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Residency Compliance</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">8</div>
+                                <div class="metric-label">Regions Covered</div>
+                            </div>
+                        </div>
+                        <div class="sovereignty-actions">
+                            <button class="btn-sovereignty btn-primary" onclick="viewDataResidency()">View Regions</button>
+                            <button class="btn-sovereignty btn-secondary" onclick="updateResidencyRules()">Update Rules</button>
+                        </div>
+                    </div>
+
+                    <!-- Cross-Border Transfers -->
+                    <div class="sovereignty-card">
+                        <div class="sovereignty-header">
+                            <div class="sovereignty-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="sovereignty-title">Cross-Border Transfers</h3>
+                                <p class="sovereignty-subtitle">International Data Transfer Controls</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="sovereignty-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">95%</div>
+                                <div class="metric-label">Transfer Compliance</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">12</div>
+                                <div class="metric-label">Approved Routes</div>
+                            </div>
+                        </div>
+                        <div class="sovereignty-actions">
+                            <button class="btn-sovereignty btn-primary" onclick="viewTransferControls()">View Controls</button>
+                            <button class="btn-sovereignty btn-secondary" onclick="approveNewTransfer()">Approve Transfer</button>
+                        </div>
+                    </div>
+
+                    <!-- Data Classification -->
+                    <div class="sovereignty-card">
+                        <div class="sovereignty-header">
+                            <div class="sovereignty-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <div>
+                                <h3 class="sovereignty-title">Data Classification</h3>
+                                <p class="sovereignty-subtitle">Sensitivity-Based Data Handling</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="sovereignty-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">98%</div>
+                                <div class="metric-label">Classification Coverage</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">4</div>
+                                <div class="metric-label">Classification Levels</div>
+                            </div>
+                        </div>
+                        <div class="sovereignty-actions">
+                            <button class="btn-sovereignty btn-primary" onclick="viewDataClassification()">View Classification</button>
+                            <button class="btn-sovereignty btn-secondary" onclick="updateClassification()">Update Rules</button>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Controls -->
+                    <div class="sovereignty-card">
+                        <div class="sovereignty-header">
+                            <div class="sovereignty-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div>
+                                <h3 class="sovereignty-title">Privacy Controls</h3>
+                                <p class="sovereignty-subtitle">GDPR, CCPA, and Local Privacy Laws</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="sovereignty-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">97%</div>
+                                <div class="metric-label">Privacy Compliance</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">15</div>
+                                <div class="metric-label">Privacy Controls</div>
+                            </div>
+                        </div>
+                        <div class="sovereignty-actions">
+                            <button class="btn-sovereignty btn-primary" onclick="viewPrivacyControls()">View Controls</button>
+                            <button class="btn-sovereignty btn-secondary" onclick="updatePrivacySettings()">Update Settings</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Residency by Region -->
+                <div class="data-residency">
+                    <h3 style="margin: 0 0 1.5rem 0; color: var(--text-primary);">Data Residency by Region</h3>
+                    <div class="region-grid">
+                        <div class="region-card">
+                            <div class="region-title">🇺🇸 United States</div>
+                            <div class="region-status compliant">Fully Compliant</div>
+                        </div>
+                        <div class="region-card">
+                            <div class="region-title">🇪🇺 European Union</div>
+                            <div class="region-status compliant">GDPR Compliant</div>
+                        </div>
+                        <div class="region-card">
+                            <div class="region-title">🇨🇦 Canada</div>
+                            <div class="region-status compliant">PIPEDA Compliant</div>
+                        </div>
+                        <div class="region-card">
+                            <div class="region-title">🇦🇺 Australia</div>
+                            <div class="region-status compliant">Privacy Act Compliant</div>
+                        </div>
+                        <div class="region-card">
+                            <div class="region-title">🇯🇵 Japan</div>
+                            <div class="region-status compliant">APPI Compliant</div>
+                        </div>
+                        <div class="region-card">
+                            <div class="region-title">🇬🇧 United Kingdom</div>
+                            <div class="region-status compliant">UK GDPR Compliant</div>
+                        </div>
+                        <div class="region-card">
+                            <div class="region-title">🇸🇬 Singapore</div>
+                            <div class="region-status compliant">PDPA Compliant</div>
+                        </div>
+                        <div class="region-card">
+                            <div class="region-title">🇧🇷 Brazil</div>
+                            <div class="region-status compliant">LGPD Compliant</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cross-Border Transfer Controls -->
+                <div class="cross-border-transfers">
+                    <h3 style="margin: 0 0 1.5rem 0; color: var(--text-primary);">Cross-Border Transfer Controls</h3>
+                    <div class="transfer-list">
+                        <div class="transfer-item">
+                            <div class="transfer-icon allowed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="transfer-content">
+                                <div class="transfer-title">EU-US Data Privacy Framework</div>
+                                <div class="transfer-description">Adequacy decision approved for EU-US transfers</div>
+                            </div>
+                        </div>
+                        <div class="transfer-item">
+                            <div class="transfer-icon allowed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="transfer-content">
+                                <div class="transfer-title">Standard Contractual Clauses (SCCs)</div>
+                                <div class="transfer-description">EU Commission approved SCCs for international transfers</div>
+                            </div>
+                        </div>
+                        <div class="transfer-item">
+                            <div class="transfer-icon allowed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="transfer-content">
+                                <div class="transfer-title">Binding Corporate Rules (BCRs)</div>
+                                <div class="transfer-description">Intra-group data transfers with approved BCRs</div>
+                            </div>
+                        </div>
+                        <div class="transfer-item">
+                            <div class="transfer-icon restricted">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="transfer-content">
+                                <div class="transfer-title">China Data Transfer Restrictions</div>
+                                <div class="transfer-description">Restricted transfers to China - requires approval</div>
+                            </div>
+                        </div>
+                        <div class="transfer-item">
+                            <div class="transfer-icon prohibited">
+                                <i class="fas fa-ban"></i>
+                            </div>
+                            <div class="transfer-content">
+                                <div class="transfer-title">Russia Data Transfer Ban</div>
+                                <div class="transfer-description">Prohibited transfers to Russia due to sanctions</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Classification Levels -->
+                <div class="data-classification">
+                    <h3 style="margin: 0 0 1.5rem 0; color: var(--text-primary);">Data Classification Levels</h3>
+                    <div class="classification-levels">
+                        <div class="level-card">
+                            <div class="level-title">Public</div>
+                            <div class="level-count public">1,247</div>
+                            <div class="level-label">Publicly available data</div>
+                        </div>
+                        <div class="level-card">
+                            <div class="level-title">Internal</div>
+                            <div class="level-count internal">3,892</div>
+                            <div class="level-label">Internal use only</div>
+                        </div>
+                        <div class="level-card">
+                            <div class="level-title">Confidential</div>
+                            <div class="level-count confidential">1,156</div>
+                            <div class="level-label">Confidential business data</div>
+                        </div>
+                        <div class="level-card">
+                            <div class="level-title">Restricted</div>
+                            <div class="level-count restricted">234</div>
+                            <div class="level-label">Highly sensitive data</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy Controls Matrix -->
+                <div class="privacy-controls">
+                    <h3 style="margin: 0 0 1.5rem 0; color: var(--text-primary);">Privacy Controls Implementation</h3>
+                    <div class="privacy-matrix">
+                        <div class="privacy-item">
+                            <div class="privacy-title">Data Minimization</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">Purpose Limitation</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">Storage Limitation</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">Accuracy</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">Security</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">Accountability</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">Transparency</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">User Rights</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">Consent Management</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">Data Portability</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">Right to Erasure</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">Data Protection Impact Assessment</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">Privacy by Design</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">Data Breach Notification</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-title">Privacy Officer</div>
+                            <div class="privacy-status implemented">Implemented</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Residency Modal -->
+    <div class="modal-overlay" id="dataResidencyModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 class="modal-title">Data Residency Compliance Check</h2>
+                <button class="modal-close" onclick="closeModal('dataResidencyModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="dataResidencyForm">
+                    <div class="form-group">
+                        <label for="residencyRegion">Target Region</label>
+                        <select id="residencyRegion" class="form-control" required>
+                            <option value="">Select Region...</option>
+                            <option value="us">United States</option>
+                            <option value="eu">European Union</option>
+                            <option value="ca">Canada</option>
+                            <option value="au">Australia</option>
+                            <option value="jp">Japan</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="sg">Singapore</option>
+                            <option value="br">Brazil</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dataType">Data Type</label>
+                        <select id="dataType" class="form-control" required>
+                            <option value="">Select Data Type...</option>
+                            <option value="personal">Personal Data</option>
+                            <option value="financial">Financial Data</option>
+                            <option value="health">Health Data</option>
+                            <option value="business">Business Data</option>
+                            <option value="technical">Technical Data</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="residencyPurpose">Purpose</label>
+                        <select id="residencyPurpose" class="form-control" required>
+                            <option value="">Select Purpose...</option>
+                            <option value="storage">Data Storage</option>
+                            <option value="processing">Data Processing</option>
+                            <option value="transfer">Data Transfer</option>
+                            <option value="backup">Data Backup</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('dataResidencyModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="runResidencyCheck()">Run Check</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Modal System
+        let currentModal = null;
+
+        function openModal(modalId) {
+            if (currentModal) {
+                closeModal();
+            }
+            
+            const modal = document.getElementById(modalId);
+            if (!modal) {
+                console.error('Modal not found:', modalId);
+                return;
+            }
+            
+            modal.classList.add('show');
+            currentModal = modalId;
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal(modalId = null) {
+            const modal = modalId ? document.getElementById(modalId) : document.querySelector('.modal-overlay.show');
+            
+            if (modal) {
+                modal.classList.remove('show');
+            }
+            
+            currentModal = null;
+            document.body.classList.remove('modal-open');
+        }
+
+        // ESC key to close
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && currentModal) {
+                closeModal();
+            }
+        });
+
+        // Click outside to close
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal();
+            }
+        });
+
+        // Data Sovereignty Functions
+        function viewDataResidency() {
+            showNotification('Data residency details opened', 'info');
+        }
+
+        function updateResidencyRules() {
+            showNotification('Data residency rules update initiated', 'info');
+        }
+
+        function viewTransferControls() {
+            showNotification('Cross-border transfer controls opened', 'info');
+        }
+
+        function approveNewTransfer() {
+            showNotification('New transfer approval process started', 'info');
+        }
+
+        function viewDataClassification() {
+            showNotification('Data classification system opened', 'info');
+        }
+
+        function updateClassification() {
+            showNotification('Data classification rules update started', 'info');
+        }
+
+        function viewPrivacyControls() {
+            showNotification('Privacy controls management opened', 'info');
+        }
+
+        function updatePrivacySettings() {
+            showNotification('Privacy settings update initiated', 'info');
+        }
+
+        function runResidencyCheck() {
+            const form = document.getElementById('dataResidencyForm');
+            const formData = new FormData(form);
+            
+            const region = formData.get('residencyRegion');
+            const dataType = formData.get('dataType');
+            const purpose = formData.get('residencyPurpose');
+            
+            if (!region || !dataType || !purpose) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            showNotification('Data residency compliance check completed successfully', 'success');
+            closeModal('dataResidencyModal');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

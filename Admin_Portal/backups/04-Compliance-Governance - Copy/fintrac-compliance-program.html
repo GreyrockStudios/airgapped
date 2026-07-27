@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINTRAC Compliance Program | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin-portal-styles.css">
+    
+    <style>
+        .compliance-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .compliance-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .compliance-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .compliance-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .module-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .module-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .module-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        
+        .module-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .module-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .module-description {
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+        
+        .module-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+        
+        .module-features li {
+            padding: 0.25rem 0;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .module-features li:before {
+            content: "✓";
+            color: var(--success-color);
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        
+        .module-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-module {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-primary);
+        }
+        
+        .btn-secondary {
+            background: var(--background-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--background-primary);
+        }
+        
+        .compliance-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .compliance-overview {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .overview-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .overview-content {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .overview-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .overview-content ul {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+        
+        .overview-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .risk-indicator {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .risk-low {
+            background: var(--success-color);
+        }
+        
+        .risk-medium {
+            background: var(--warning-color);
+        }
+        
+        .risk-high {
+            background: var(--danger-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - FINTRAC Compliance Program</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">FINTRAC COMPLIANCE</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="compliance-dashboard.html" class="nav-link">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance.html" class="nav-link">
+                                <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>FINTRAC Overview</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="fas fa-cogs nav-icon"></i>
+                                <span>Compliance Program</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="fintrac-compliance.html" class="breadcrumb-link">FINTRAC Compliance</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Compliance Program</span>
+                    </div>
+                </nav>
+
+                <!-- Compliance Header -->
+                <div class="compliance-header">
+                    <h1 class="compliance-title">FINTRAC Compliance Program</h1>
+                    <p class="compliance-subtitle">Comprehensive compliance program for mortgage administrators, brokers, and lenders to meet FINTRAC requirements and prevent money laundering and terrorist financing activities.</p>
+                    <span class="compliance-badge">Active Program - Updated January 2024</span>
+                </div>
+
+                <!-- Compliance Statistics -->
+                <div class="compliance-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Compliance Modules</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Compliance Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">247</div>
+                        <div class="stat-label">Active Policies</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">89</div>
+                        <div class="stat-label">Risk Assessments</div>
+                    </div>
+                </div>
+
+                <!-- Compliance Overview -->
+                <div class="compliance-overview">
+                    <h2 class="overview-title">Program Overview</h2>
+                    <div class="overview-content">
+                        <p>The FINTRAC Compliance Program is designed to help mortgage administrators, brokers, and lenders meet their obligations under the Proceeds of Crime (Money Laundering) and Terrorist Financing Act (PCMLTFA) and its associated regulations.</p>
+                        
+                        <p><strong>Key Program Components:</strong></p>
+                        <ul>
+                            <li>Comprehensive risk assessment and management framework</li>
+                            <li>Client identity verification and due diligence procedures</li>
+                            <li>Ongoing monitoring and transaction reporting systems</li>
+                            <li>Record keeping and documentation requirements</li>
+                            <li>Training and awareness programs for all staff</li>
+                            <li>Regular compliance testing and audit procedures</li>
+                        </ul>
+                        
+                        <p>This program ensures compliance with FINTRAC requirements while maintaining operational efficiency and customer service standards.</p>
+                    </div>
+                </div>
+
+                <!-- Compliance Modules -->
+                <h2>Compliance Modules</h2>
+                <div class="module-grid">
+                    <!-- Compliance Program Management -->
+                    <div class="module-card">
+                        <div class="risk-indicator risk-low"></div>
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Compliance Program Management</div>
+                                <div class="module-subtitle">Core Program Framework</div>
+                            </div>
+                        </div>
+                        <p class="module-description">Establish and maintain a comprehensive compliance program with policies, procedures, and controls to prevent money laundering and terrorist financing.</p>
+                        <ul class="module-features">
+                            <li>Compliance program establishment and implementation</li>
+                            <li>Policy and procedure development</li>
+                            <li>Risk assessment and management</li>
+                            <li>Compliance officer designation and training</li>
+                        </ul>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="openModule('compliance-program')">Manage Program</button>
+                            <button class="btn-module btn-secondary" onclick="viewModuleDetails('compliance-program')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Client Identity Verification -->
+                    <div class="module-card">
+                        <div class="risk-indicator risk-medium"></div>
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Client Identity Verification</div>
+                                <div class="module-subtitle">Identity & Due Diligence</div>
+                            </div>
+                        </div>
+                        <p class="module-description">Verify client identity and conduct due diligence to ensure compliance with FINTRAC requirements for mortgage administrators, brokers, and lenders.</p>
+                        <ul class="module-features">
+                            <li>Client identity verification procedures</li>
+                            <li>Enhanced due diligence for high-risk clients</li>
+                            <li>PEP and sanctions screening</li>
+                            <li>Beneficial ownership verification</li>
+                        </ul>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="openModule('client-verification')">Verify Clients</button>
+                            <button class="btn-module btn-secondary" onclick="viewModuleDetails('client-verification')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Business Relationship Management -->
+                    <div class="module-card">
+                        <div class="risk-indicator risk-low"></div>
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Business Relationship Management</div>
+                                <div class="module-subtitle">Ongoing Monitoring</div>
+                            </div>
+                        </div>
+                        <p class="module-description">Manage business relationships with ongoing monitoring and periodic reviews to ensure continued compliance and risk management.</p>
+                        <ul class="module-features">
+                            <li>Business relationship establishment</li>
+                            <li>Ongoing monitoring procedures</li>
+                            <li>Periodic relationship reviews</li>
+                            <li>Risk-based relationship management</li>
+                        </ul>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="openModule('business-relationships')">Manage Relationships</button>
+                            <button class="btn-module btn-secondary" onclick="viewModuleDetails('business-relationships')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Beneficial Ownership Verification -->
+                    <div class="module-card">
+                        <div class="risk-indicator risk-medium"></div>
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Beneficial Ownership Verification</div>
+                                <div class="module-subtitle">Ownership & Control</div>
+                            </div>
+                        </div>
+                        <p class="module-description">Verify beneficial ownership of corporate clients and ensure compliance with ownership disclosure requirements.</p>
+                        <ul class="module-features">
+                            <li>Beneficial ownership identification</li>
+                            <li>Ownership verification procedures</li>
+                            <li>Control person determination</li>
+                            <li>Ownership change monitoring</li>
+                        </ul>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="openModule('beneficial-ownership')">Verify Ownership</button>
+                            <button class="btn-module btn-secondary" onclick="viewModuleDetails('beneficial-ownership')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- PEP Screening -->
+                    <div class="module-card">
+                        <div class="risk-indicator risk-high"></div>
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">PEP Screening</div>
+                                <div class="module-subtitle">Politically Exposed Persons</div>
+                            </div>
+                        </div>
+                        <p class="module-description">Screen for Politically Exposed Persons (PEPs) and heads of international organizations to meet enhanced due diligence requirements.</p>
+                        <ul class="module-features">
+                            <li>PEP identification and screening</li>
+                            <li>Enhanced due diligence procedures</li>
+                            <li>Ongoing PEP monitoring</li>
+                            <li>Risk assessment and management</li>
+                        </ul>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="openModule('pep-screening')">Screen PEPs</button>
+                            <button class="btn-module btn-secondary" onclick="viewModuleDetails('pep-screening')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Suspicious Transaction Reports -->
+                    <div class="module-card">
+                        <div class="risk-indicator risk-high"></div>
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Suspicious Transaction Reports</div>
+                                <div class="module-subtitle">STR Submission</div>
+                            </div>
+                        </div>
+                        <p class="module-description">Identify, investigate, and report suspicious transactions to FINTRAC in accordance with regulatory requirements.</p>
+                        <ul class="module-features">
+                            <li>Suspicious activity identification</li>
+                            <li>Investigation and documentation</li>
+                            <li>STR submission to FINTRAC</li>
+                            <li>Follow-up and monitoring</li>
+                        </ul>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="openModule('suspicious-transactions')">Manage STRs</button>
+                            <button class="btn-module btn-secondary" onclick="viewModuleDetails('suspicious-transactions')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Large Cash Transaction Reports -->
+                    <div class="module-card">
+                        <div class="risk-indicator risk-medium"></div>
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Large Cash Transaction Reports</div>
+                                <div class="module-subtitle">LCTR Management</div>
+                            </div>
+                        </div>
+                        <p class="module-description">Report large cash transactions exceeding $10,000 to FINTRAC within 15 days of the transaction.</p>
+                        <ul class="module-features">
+                            <li>Large cash transaction identification</li>
+                            <li>LCTR preparation and submission</li>
+                            <li>24-hour rule compliance</li>
+                            <li>Transaction monitoring and reporting</li>
+                        </ul>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="openModule('large-cash-reports')">Manage LCTRs</button>
+                            <button class="btn-module btn-secondary" onclick="viewModuleDetails('large-cash-reports')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Virtual Currency Reports -->
+                    <div class="module-card">
+                        <div class="risk-indicator risk-high"></div>
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Virtual Currency Reports</div>
+                                <div class="module-subtitle">Crypto Compliance</div>
+                            </div>
+                        </div>
+                        <p class="module-description">Report large virtual currency transactions and manage compliance with cryptocurrency regulations.</p>
+                        <ul class="module-features">
+                            <li>Virtual currency transaction monitoring</li>
+                            <li>Large virtual currency transaction reports</li>
+                            <li>Crypto compliance procedures</li>
+                            <li>Virtual currency risk assessment</li>
+                        </ul>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="openModule('virtual-currency-reports')">Manage Crypto</button>
+                            <button class="btn-module btn-secondary" onclick="viewModuleDetails('virtual-currency-reports')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Record Keeping -->
+                    <div class="module-card">
+                        <div class="risk-indicator risk-low"></div>
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-archive"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Record Keeping</div>
+                                <div class="module-subtitle">Documentation & Retention</div>
+                            </div>
+                        </div>
+                        <p class="module-description">Maintain comprehensive records of all transactions and compliance activities as required by FINTRAC regulations.</p>
+                        <ul class="module-features">
+                            <li>Transaction record maintenance</li>
+                            <li>Compliance documentation</li>
+                            <li>Record retention policies</li>
+                            <li>Document retrieval and access</li>
+                        </ul>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="openModule('record-keeping')">Manage Records</button>
+                            <button class="btn-module btn-secondary" onclick="viewModuleDetails('record-keeping')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Ministerial Directives -->
+                    <div class="module-card">
+                        <div class="risk-indicator risk-medium"></div>
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Ministerial Directives</div>
+                                <div class="module-subtitle">Enhanced Measures</div>
+                            </div>
+                        </div>
+                        <p class="module-description">Implement enhanced measures as required by ministerial directives for high-risk sectors and activities.</p>
+                        <ul class="module-features">
+                            <li>Directive compliance monitoring</li>
+                            <li>Enhanced measure implementation</li>
+                            <li>Risk-based approach application</li>
+                            <li>Directive reporting and documentation</li>
+                        </ul>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="openModule('ministerial-directives')">Manage Directives</button>
+                            <button class="btn-module btn-secondary" onclick="viewModuleDetails('ministerial-directives')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Assessment Preparation -->
+                    <div class="module-card">
+                        <div class="risk-indicator risk-medium"></div>
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Assessment Preparation</div>
+                                <div class="module-subtitle">FINTRAC Audits</div>
+                            </div>
+                        </div>
+                        <p class="module-description">Prepare for FINTRAC assessments and audits with comprehensive compliance monitoring and documentation.</p>
+                        <ul class="module-features">
+                            <li>Assessment readiness monitoring</li>
+                            <li>Compliance gap analysis</li>
+                            <li>Audit preparation procedures</li>
+                            <li>Remediation planning and tracking</li>
+                        </ul>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="openModule('assessment-preparation')">Prepare Assessment</button>
+                            <button class="btn-module btn-secondary" onclick="viewModuleDetails('assessment-preparation')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Penalties Management -->
+                    <div class="module-card">
+                        <div class="risk-indicator risk-high"></div>
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Penalties Management</div>
+                                <div class="module-subtitle">AMP Tracking</div>
+                            </div>
+                        </div>
+                        <p class="module-description">Track and manage administrative monetary penalties (AMPs) and compliance violations.</p>
+                        <ul class="module-features">
+                            <li>Penalty tracking and monitoring</li>
+                            <li>Violation documentation</li>
+                            <li>Remediation planning</li>
+                            <li>Compliance improvement tracking</li>
+                        </ul>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="openModule('penalties-management')">Manage Penalties</button>
+                            <button class="btn-module btn-secondary" onclick="viewModuleDetails('penalties-management')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Module Functions
+        function openModule(moduleId) {
+            showNotification(`Opening ${moduleId} module...`, 'info');
+            // In a real implementation, this would navigate to the specific module
+        }
+
+        function viewModuleDetails(moduleId) {
+            showNotification(`Viewing details for ${moduleId} module...`, 'info');
+            // In a real implementation, this would open a detailed view
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

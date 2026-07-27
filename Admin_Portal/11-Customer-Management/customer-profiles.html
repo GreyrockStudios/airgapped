@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Profiles | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../admin-portal-styles.css">
+    
+    <style>
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .profile-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .profile-tabs {
+            display: flex;
+            background: var(--background-secondary);
+            border-radius: 8px;
+            padding: 0.25rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .profile-header-card {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .profile-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .profile-company {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-active {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .status-pending {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .status-suspended {
+            background: var(--error-color);
+            color: white;
+        }
+        
+        .profile-details {
+            margin: 1rem 0;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .btn-profile {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-primary);
+        }
+        
+        .btn-secondary {
+            background: var(--background-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--background-primary);
+        }
+        
+        .search-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-secondary);
+            color: var(--text-primary);
+        }
+        
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-secondary);
+            color: var(--text-primary);
+        }
+        
+        .profile-list {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .profile-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+        
+        .profile-item:hover {
+            background: var(--background-primary);
+        }
+        
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+        
+        .profile-item-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+        
+        .profile-item-info {
+            flex: 1;
+        }
+        
+        .profile-item-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .profile-item-company {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .profile-item-status {
+            margin-right: 1rem;
+        }
+        
+        .profile-item-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-icon-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-icon-secondary {
+            background: var(--background-tertiary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-icon:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Customer Profiles</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <span>Air-Gapped AI</span>
+                </div>
+                <div class="admin-badge">ADMIN PORTAL</div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-title">Main Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../01-Main-Navigation/admin-portal.html" class="nav-link"><i class="fas fa-tachometer-alt nav-icon"></i><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="../01-Main-Navigation/alerts.html" class="nav-link"><i class="fas fa-bell nav-icon"></i><span>Alerts & Notifications</span></a></li>
+                        <li class="nav-item"><a href="../01-Main-Navigation/system-health.html" class="nav-link"><i class="fas fa-heartbeat nav-icon"></i><span>System Health</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Customer Management</span></div>
+                    <ul class="nav-menu nav-submenu">
+                        <li class="nav-item"><a href="customer-dashboard.html" class="nav-link"><i class="fas fa-users nav-icon"></i><span>Customer Dashboard</span></a></li>
+                        <li class="nav-item"><a href="customer-profiles.html" class="nav-link active"><i class="fas fa-user nav-icon"></i><span>Customer Profiles</span></a></li>
+                        <li class="nav-item"><a href="customer-onboarding.html" class="nav-link"><i class="fas fa-user-plus nav-icon"></i><span>Customer Onboarding</span></a></li>
+                        <li class="nav-item"><a href="customer-analytics.html" class="nav-link"><i class="fas fa-chart-line nav-icon"></i><span>Customer Analytics</span></a></li>
+                        <li class="nav-item"><a href="customer-billing.html" class="nav-link"><i class="fas fa-credit-card nav-icon"></i><span>Customer Billing</span></a></li>
+                        <li class="nav-item"><a href="customer-support.html" class="nav-link"><i class="fas fa-headset nav-icon"></i><span>Customer Support</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../../index.html" class="nav-link"><i class="fas fa-external-link-alt nav-icon"></i><span>Exit Admin</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <nav class="nav-section">
+                <div class="nav-title">Quick Actions</div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="../../index.html" class="nav-link">
+                            <i class="fas fa-external-link-alt nav-icon"></i>
+                            <span>Exit Admin</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../01-Main-Navigation/admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="customer-dashboard.html" class="breadcrumb-link">Customer Management</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Customer Profiles</span>
+                    </div>
+                </nav>
+
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <h1 class="profile-title">Customer Profiles</h1>
+                    <p class="profile-subtitle">Comprehensive customer profile management with detailed information, usage analytics, and support history.</p>
+                    <span class="profile-badge">Active System - Updated January 2024</span>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="search-filters">
+                    <input type="text" class="search-input" placeholder="Search customers by name, company, or email...">
+                    <select class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="pending">Pending</option>
+                        <option value="suspended">Suspended</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">All Segments</option>
+                        <option value="enterprise">Enterprise</option>
+                        <option value="mid-market">Mid-Market</option>
+                        <option value="smb">SMB</option>
+                    </select>
+                    <button class="btn-profile btn-primary">
+                        <i class="fas fa-plus"></i> Add Customer
+                    </button>
+                </div>
+
+                <!-- Profile Tabs -->
+                <div class="profile-tabs">
+                    <button class="tab-button active" onclick="showTab('overview')">Overview</button>
+                    <button class="tab-button" onclick="showTab('enterprise')">Enterprise</button>
+                    <button class="tab-button" onclick="showTab('mid-market')">Mid-Market</button>
+                    <button class="tab-button" onclick="showTab('smb')">SMB</button>
+                </div>
+
+                <!-- Overview Tab -->
+                <div id="overview" class="tab-content active">
+                    <div class="profile-grid">
+                        <div class="profile-card">
+                            <div class="profile-header-card">
+                                <div class="profile-avatar">AC</div>
+                                <div class="profile-info">
+                                    <div class="profile-name">Acme Corporation</div>
+                                    <div class="profile-company">Enterprise Client</div>
+                                    <span class="profile-status status-active">Active</span>
+                                </div>
+                            </div>
+                            <div class="profile-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">Monthly Revenue:</span>
+                                    <span class="detail-value">$45,000</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Total Users:</span>
+                                    <span class="detail-value">156</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Contract Start:</span>
+                                    <span class="detail-value">Jan 2023</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Last Activity:</span>
+                                    <span class="detail-value">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="profile-actions">
+                                <a href="#" class="btn-profile btn-primary">View Details</a>
+                                <a href="#" class="btn-profile btn-secondary">Edit Profile</a>
+                            </div>
+                        </div>
+
+                        <div class="profile-card">
+                            <div class="profile-header-card">
+                                <div class="profile-avatar">TC</div>
+                                <div class="profile-info">
+                                    <div class="profile-name">TechCorp Solutions</div>
+                                    <div class="profile-company">Mid-Market Client</div>
+                                    <span class="profile-status status-active">Active</span>
+                                </div>
+                            </div>
+                            <div class="profile-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">Monthly Revenue:</span>
+                                    <span class="detail-value">$28,000</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Total Users:</span>
+                                    <span class="detail-value">89</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Contract Start:</span>
+                                    <span class="detail-value">Mar 2023</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Last Activity:</span>
+                                    <span class="detail-value">1 day ago</span>
+                                </div>
+                            </div>
+                            <div class="profile-actions">
+                                <a href="#" class="btn-profile btn-primary">View Details</a>
+                                <a href="#" class="btn-profile btn-secondary">Edit Profile</a>
+                            </div>
+                        </div>
+
+                        <div class="profile-card">
+                            <div class="profile-header-card">
+                                <div class="profile-avatar">SI</div>
+                                <div class="profile-info">
+                                    <div class="profile-name">Startup Inc</div>
+                                    <div class="profile-company">SMB Client</div>
+                                    <span class="profile-status status-pending">Pending</span>
+                                </div>
+                            </div>
+                            <div class="profile-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">Monthly Revenue:</span>
+                                    <span class="detail-value">$5,000</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Total Users:</span>
+                                    <span class="detail-value">12</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Contract Start:</span>
+                                    <span class="detail-value">Dec 2023</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Last Activity:</span>
+                                    <span class="detail-value">3 days ago</span>
+                                </div>
+                            </div>
+                            <div class="profile-actions">
+                                <a href="#" class="btn-profile btn-primary">Complete Onboarding</a>
+                                <a href="#" class="btn-profile btn-secondary">Edit Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enterprise Tab -->
+                <div id="enterprise" class="tab-content">
+                    <div class="profile-list">
+                        <div class="profile-item">
+                            <div class="profile-item-avatar">AC</div>
+                            <div class="profile-item-info">
+                                <div class="profile-item-name">Acme Corporation</div>
+                                <div class="profile-item-company">Enterprise • 156 users • $45K MRR • Active since Jan 2023</div>
+                            </div>
+                            <div class="profile-item-status">
+                                <span class="profile-status status-active">Active</span>
+                            </div>
+                            <div class="profile-item-actions">
+                                <button class="btn-icon btn-icon-primary" title="View Profile">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon btn-icon-secondary" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon btn-icon-secondary" title="Support">
+                                    <i class="fas fa-headset"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="profile-item">
+                            <div class="profile-item-avatar">GF</div>
+                            <div class="profile-item-info">
+                                <div class="profile-item-name">Global Finance Ltd</div>
+                                <div class="profile-item-company">Enterprise • 234 users • $67K MRR • Active since Feb 2023</div>
+                            </div>
+                            <div class="profile-item-status">
+                                <span class="profile-status status-active">Active</span>
+                            </div>
+                            <div class="profile-item-actions">
+                                <button class="btn-icon btn-icon-primary" title="View Profile">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon btn-icon-secondary" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon btn-icon-secondary" title="Support">
+                                    <i class="fas fa-headset"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mid-Market Tab -->
+                <div id="mid-market" class="tab-content">
+                    <div class="profile-list">
+                        <div class="profile-item">
+                            <div class="profile-item-avatar">TC</div>
+                            <div class="profile-item-info">
+                                <div class="profile-item-name">TechCorp Solutions</div>
+                                <div class="profile-item-company">Mid-Market • 89 users • $28K MRR • Active since Mar 2023</div>
+                            </div>
+                            <div class="profile-item-status">
+                                <span class="profile-status status-active">Active</span>
+                            </div>
+                            <div class="profile-item-actions">
+                                <button class="btn-icon btn-icon-primary" title="View Profile">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon btn-icon-secondary" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon btn-icon-secondary" title="Support">
+                                    <i class="fas fa-headset"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="profile-item">
+                            <div class="profile-item-avatar">MS</div>
+                            <div class="profile-item-info">
+                                <div class="profile-item-name">Manufacturing Systems</div>
+                                <div class="profile-item-company">Mid-Market • 67 users • $19K MRR • Active since Apr 2023</div>
+                            </div>
+                            <div class="profile-item-status">
+                                <span class="profile-status status-active">Active</span>
+                            </div>
+                            <div class="profile-item-actions">
+                                <button class="btn-icon btn-icon-primary" title="View Profile">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon btn-icon-secondary" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon btn-icon-secondary" title="Support">
+                                    <i class="fas fa-headset"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SMB Tab -->
+                <div id="smb" class="tab-content">
+                    <div class="profile-list">
+                        <div class="profile-item">
+                            <div class="profile-item-avatar">SI</div>
+                            <div class="profile-item-info">
+                                <div class="profile-item-name">Startup Inc</div>
+                                <div class="profile-item-company">SMB • 12 users • $5K MRR • Pending since Dec 2023</div>
+                            </div>
+                            <div class="profile-item-status">
+                                <span class="profile-status status-pending">Pending</span>
+                            </div>
+                            <div class="profile-item-actions">
+                                <button class="btn-icon btn-icon-primary" title="Onboard">
+                                    <i class="fas fa-user-plus"></i>
+                                </button>
+                                <button class="btn-icon btn-icon-secondary" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon btn-icon-secondary" title="Support">
+                                    <i class="fas fa-headset"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="profile-item">
+                            <div class="profile-item-avatar">DL</div>
+                            <div class="profile-item-info">
+                                <div class="profile-item-name">Digital Labs</div>
+                                <div class="profile-item-company">SMB • 23 users • $8K MRR • Active since Nov 2023</div>
+                            </div>
+                            <div class="profile-item-status">
+                                <span class="profile-status status-active">Active</span>
+                            </div>
+                            <div class="profile-item-actions">
+                                <button class="btn-icon btn-icon-primary" title="View Profile">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon btn-icon-secondary" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon btn-icon-secondary" title="Support">
+                                    <i class="fas fa-headset"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar-nav');
+            sidebar.classList.toggle('collapsed');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                themeIcon.className = 'fas fa-moon';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+            }
+        }
+
+        function toggleProfileMenu() {
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Close dropdown when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.matches('.profile-btn')) {
+                const dropdown = document.getElementById('profileDropdown');
+                if (dropdown.classList.contains('show')) {
+                    dropdown.classList.remove('show');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

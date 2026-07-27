@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSRA Reporting Obligations - Submission System</title>
+    <link rel="stylesheet" href="admin-portal-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>FSRA Reporting Obligations</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav class="admin-sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <ul class="sidebar-menu">
+                    <li><a href="admin-portal.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="compliance-dashboard.html"><i class="fas fa-shield-alt"></i> Compliance</a></li>
+                    <li><a href="fsra-compliance.html"><i class="fas fa-building"></i> FSRA Compliance</a></li>
+                    <li><a href="fsra-training-program.html"><i class="fas fa-graduation-cap"></i> Training Program</a></li>
+                    <li><a href="fsra-record-keeping.html"><i class="fas fa-folder-open"></i> Record Keeping</a></li>
+                    <li><a href="fsra-reporting-obligations.html" class="active"><i class="fas fa-chart-line"></i> Reporting</a></li>
+                    <li><a href="fsra-audit-trail.html"><i class="fas fa-clipboard-check"></i> Audit Trail</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="admin-portal.html">Dashboard</a>
+                <span>/</span>
+                <a href="compliance-dashboard.html">Compliance</a>
+                <span>/</span>
+                <a href="fsra-compliance.html">FSRA</a>
+                <span>/</span>
+                <span>Reporting Obligations</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>FSRA Reporting Obligations</h2>
+                    <p>Regulatory Reporting and Submission Management</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('newReportModal')">
+                        <i class="fas fa-plus"></i> New Report
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateComplianceReport()">
+                        <i class="fas fa-file-pdf"></i> Compliance Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Reporting Overview -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>1,247</h3>
+                        <p>Reports Submitted</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>99.2%</h3>
+                        <p>On-Time Rate</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>5</h3>
+                        <p>Due This Week</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>2</h3>
+                        <p>Overdue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Types -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Report Types</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('reportTypesModal')">
+                            <i class="fas fa-cog"></i> Manage Types
+                        </button>
+                    </div>
+                </div>
+                <div class="report-types">
+                    <div class="report-type-card">
+                        <div class="type-header">
+                            <div class="type-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="type-info">
+                                <h4>Suspicious Transaction Reports (STR)</h4>
+                                <p>Reports of suspicious transactions to FINTRAC</p>
+                            </div>
+                            <div class="type-stats">
+                                <span class="count">89</span>
+                                <span class="label">Submitted</span>
+                            </div>
+                        </div>
+                        <div class="type-details">
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">As Required</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Deadline:</span>
+                                <span class="value">30 days</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Submitted:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                        </div>
+                        <div class="type-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewReportType('str')">View Reports</button>
+                            <button class="btn btn-sm btn-secondary" onclick="createReport('str')">Create Report</button>
+                        </div>
+                    </div>
+
+                    <div class="report-type-card">
+                        <div class="type-header">
+                            <div class="type-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="type-info">
+                                <h4>Large Cash Transaction Reports (LCTR)</h4>
+                                <p>Reports of large cash transactions to FINTRAC</p>
+                            </div>
+                            <div class="type-stats">
+                                <span class="count">234</span>
+                                <span class="label">Submitted</span>
+                            </div>
+                        </div>
+                        <div class="type-details">
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">As Required</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Deadline:</span>
+                                <span class="value">15 days</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Submitted:</span>
+                                <span class="value">2024-03-22</span>
+                            </div>
+                        </div>
+                        <div class="type-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewReportType('lctr')">View Reports</button>
+                            <button class="btn btn-sm btn-secondary" onclick="createReport('lctr')">Create Report</button>
+                        </div>
+                    </div>
+
+                    <div class="report-type-card">
+                        <div class="type-header">
+                            <div class="type-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="type-info">
+                                <h4>Large Virtual Currency Reports (VCTR)</h4>
+                                <p>Reports of large virtual currency transactions</p>
+                            </div>
+                            <div class="type-stats">
+                                <span class="count">45</span>
+                                <span class="label">Submitted</span>
+                            </div>
+                        </div>
+                        <div class="type-details">
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">As Required</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Deadline:</span>
+                                <span class="value">15 days</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Submitted:</span>
+                                <span class="value">2024-03-18</span>
+                            </div>
+                        </div>
+                        <div class="type-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewReportType('vctr')">View Reports</button>
+                            <button class="btn btn-sm btn-secondary" onclick="createReport('vctr')">Create Report</button>
+                        </div>
+                    </div>
+
+                    <div class="report-type-card">
+                        <div class="type-header">
+                            <div class="type-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="type-info">
+                                <h4>FSRA Annual Compliance Report</h4>
+                                <p>Annual compliance report to FSRA</p>
+                            </div>
+                            <div class="type-stats">
+                                <span class="count">3</span>
+                                <span class="label">Submitted</span>
+                            </div>
+                        </div>
+                        <div class="type-details">
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">Annual</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Deadline:</span>
+                                <span class="value">March 31</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Submitted:</span>
+                                <span class="value">2024-03-31</span>
+                            </div>
+                        </div>
+                        <div class="type-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewReportType('fsra-annual')">View Reports</button>
+                            <button class="btn btn-sm btn-secondary" onclick="createReport('fsra-annual')">Create Report</button>
+                        </div>
+                    </div>
+
+                    <div class="report-type-card">
+                        <div class="type-header">
+                            <div class="type-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="type-info">
+                                <h4>Risk Assessment Report</h4>
+                                <p>Quarterly risk assessment report to FSRA</p>
+                            </div>
+                            <div class="type-stats">
+                                <span class="count">12</span>
+                                <span class="label">Submitted</span>
+                            </div>
+                        </div>
+                        <div class="type-details">
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">Quarterly</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Deadline:</span>
+                                <span class="value">30 days after quarter</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Submitted:</span>
+                                <span class="value">2024-01-30</span>
+                            </div>
+                        </div>
+                        <div class="type-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewReportType('risk-assessment')">View Reports</button>
+                            <button class="btn btn-sm btn-secondary" onclick="createReport('risk-assessment')">Create Report</button>
+                        </div>
+                    </div>
+
+                    <div class="report-type-card">
+                        <div class="type-header">
+                            <div class="type-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="type-info">
+                                <h4>Training Compliance Report</h4>
+                                <p>Annual training compliance report to FSRA</p>
+                            </div>
+                            <div class="type-stats">
+                                <span class="count">3</span>
+                                <span class="label">Submitted</span>
+                            </div>
+                        </div>
+                        <div class="type-details">
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">Annual</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Deadline:</span>
+                                <span class="value">December 31</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Submitted:</span>
+                                <span class="value">2023-12-31</span>
+                            </div>
+                        </div>
+                        <div class="type-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewReportType('training-compliance')">View Reports</button>
+                            <button class="btn btn-sm btn-secondary" onclick="createReport('training-compliance')">Create Report</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Deadlines -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Upcoming Deadlines</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('deadlineManagementModal')">
+                            <i class="fas fa-calendar-plus"></i> Manage Deadlines
+                        </button>
+                    </div>
+                </div>
+                <div class="deadlines-list">
+                    <div class="deadline-item urgent">
+                        <div class="deadline-header">
+                            <div class="deadline-info">
+                                <h4>Q1 2024 Risk Assessment Report</h4>
+                                <p>Quarterly risk assessment report to FSRA</p>
+                            </div>
+                            <div class="deadline-date">
+                                <span class="date">April 30, 2024</span>
+                                <span class="days-remaining">5 days</span>
+                            </div>
+                        </div>
+                        <div class="deadline-details">
+                            <div class="detail-item">
+                                <span class="label">Status:</span>
+                                <span class="value status-pending">In Progress</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Progress:</span>
+                                <span class="value">75%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">Sarah Johnson</span>
+                            </div>
+                        </div>
+                        <div class="deadline-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewDeadlineDetails('q1-risk-2024')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="extendDeadline('q1-risk-2024')">Request Extension</button>
+                        </div>
+                    </div>
+
+                    <div class="deadline-item warning">
+                        <div class="deadline-header">
+                            <div class="deadline-info">
+                                <h4>Suspicious Transaction Report - Case #STR-2024-089</h4>
+                                <p>STR for suspicious mortgage transaction</p>
+                            </div>
+                            <div class="deadline-date">
+                                <span class="date">April 15, 2024</span>
+                                <span class="days-remaining">20 days</span>
+                            </div>
+                        </div>
+                        <div class="deadline-details">
+                            <div class="detail-item">
+                                <span class="label">Status:</span>
+                                <span class="value status-pending">Draft</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Progress:</span>
+                                <span class="value">45%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">Michael Chen</span>
+                            </div>
+                        </div>
+                        <div class="deadline-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewDeadlineDetails('str-2024-089')">View Details</button>
+                            <button class="btn btn-sm btn-success" onclick="continueReport('str-2024-089')">Continue</button>
+                        </div>
+                    </div>
+
+                    <div class="deadline-item normal">
+                        <div class="deadline-header">
+                            <div class="deadline-info">
+                                <h4>Large Cash Transaction Report - Case #LCTR-2024-235</h4>
+                                <p>LCTR for $15,000 cash transaction</p>
+                            </div>
+                            <div class="deadline-date">
+                                <span class="date">April 25, 2024</span>
+                                <span class="days-remaining">30 days</span>
+                            </div>
+                        </div>
+                        <div class="deadline-details">
+                            <div class="detail-item">
+                                <span class="label">Status:</span>
+                                <span class="value status-pending">Draft</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Progress:</span>
+                                <span class="value">60%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">Lisa Rodriguez</span>
+                            </div>
+                        </div>
+                        <div class="deadline-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewDeadlineDetails('lctr-2024-235')">View Details</button>
+                            <button class="btn btn-sm btn-success" onclick="continueReport('lctr-2024-235')">Continue</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Submissions -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Recent Submissions</h3>
+                    <div class="section-actions">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search submissions..." id="submissionSearch">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <button class="btn btn-outline" onclick="exportSubmissions()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div class="submissions-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Type</th>
+                                <th>Submitted Date</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Submitted By</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>STR-2024-088</td>
+                                <td>
+                                    <span class="report-type str">Suspicious Transaction</span>
+                                </td>
+                                <td>2024-03-25</td>
+                                <td>2024-04-24</td>
+                                <td><span class="status-badge submitted">Submitted</span></td>
+                                <td>Sarah Johnson</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewSubmission('STR-2024-088')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="downloadSubmission('STR-2024-088')">Download</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>LCTR-2024-234</td>
+                                <td>
+                                    <span class="report-type lctr">Large Cash Transaction</span>
+                                </td>
+                                <td>2024-03-22</td>
+                                <td>2024-04-06</td>
+                                <td><span class="status-badge submitted">Submitted</span></td>
+                                <td>Michael Chen</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewSubmission('LCTR-2024-234')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="downloadSubmission('LCTR-2024-234')">Download</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>VCTR-2024-045</td>
+                                <td>
+                                    <span class="report-type vctr">Large Virtual Currency</span>
+                                </td>
+                                <td>2024-03-18</td>
+                                <td>2024-04-02</td>
+                                <td><span class="status-badge submitted">Submitted</span></td>
+                                <td>Lisa Rodriguez</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewSubmission('VCTR-2024-045')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="downloadSubmission('VCTR-2024-045')">Download</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>FSRA-2024-003</td>
+                                <td>
+                                    <span class="report-type fsra">FSRA Annual Report</span>
+                                </td>
+                                <td>2024-03-31</td>
+                                <td>2024-03-31</td>
+                                <td><span class="status-badge submitted">Submitted</span></td>
+                                <td>John Smith</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewSubmission('FSRA-2024-003')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="downloadSubmission('FSRA-2024-003')">Download</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>RISK-2023-Q4</td>
+                                <td>
+                                    <span class="report-type risk">Risk Assessment</span>
+                                </td>
+                                <td>2024-01-30</td>
+                                <td>2024-01-30</td>
+                                <td><span class="status-badge submitted">Submitted</span></td>
+                                <td>Sarah Johnson</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewSubmission('RISK-2023-Q4')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="downloadSubmission('RISK-2023-Q4')">Download</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="newReportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Report</h3>
+                <button class="close" onclick="closeModal('newReportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newReportForm">
+                    <div class="form-group">
+                        <label for="reportType">Report Type</label>
+                        <select id="reportType" required>
+                            <option value="">Select Report Type</option>
+                            <option value="str">Suspicious Transaction Report (STR)</option>
+                            <option value="lctr">Large Cash Transaction Report (LCTR)</option>
+                            <option value="vctr">Large Virtual Currency Report (VCTR)</option>
+                            <option value="fsra-annual">FSRA Annual Compliance Report</option>
+                            <option value="risk-assessment">Risk Assessment Report</option>
+                            <option value="training-compliance">Training Compliance Report</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportTitle">Report Title</label>
+                        <input type="text" id="reportTitle" placeholder="Enter report title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportDescription">Description</label>
+                        <textarea id="reportDescription" placeholder="Enter report description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="dueDate">Due Date</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignedTo">Assigned To</label>
+                        <select id="assignedTo" required>
+                            <option value="">Select Assignee</option>
+                            <option value="sarah-johnson">Sarah Johnson</option>
+                            <option value="michael-chen">Michael Chen</option>
+                            <option value="lisa-rodriguez">Lisa Rodriguez</option>
+                            <option value="john-smith">John Smith</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority" required>
+                            <option value="normal">Normal</option>
+                            <option value="high">High</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newReportModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createReport()">Create Report</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="reportTypesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Report Types</h3>
+                <button class="close" onclick="closeModal('reportTypesModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="report-types-management">
+                    <div class="report-type-list">
+                        <div class="report-type-item">
+                            <div class="type-header">
+                                <h4>Suspicious Transaction Reports (STR)</h4>
+                                <div class="type-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editReportType('str')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewReportTypeStats('str')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="type-meta">
+                                <span>Submitted: 89</span>
+                                <span>Deadline: 30 days</span>
+                                <span>Frequency: As Required</span>
+                            </div>
+                        </div>
+                        <div class="report-type-item">
+                            <div class="type-header">
+                                <h4>Large Cash Transaction Reports (LCTR)</h4>
+                                <div class="type-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editReportType('lctr')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewReportTypeStats('lctr')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="type-meta">
+                                <span>Submitted: 234</span>
+                                <span>Deadline: 15 days</span>
+                                <span>Frequency: As Required</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('reportTypesModal')">Close</button>
+                <button class="btn btn-primary" onclick="createNewReportType()">Create New Type</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-portal-scripts.js"></script>
+    <script>
+        // Reporting Obligations specific functions
+        function viewReportType(reportType) {
+            const reportData = {
+                'str': {
+                    name: "Suspicious Transaction Reports (STR)",
+                    count: 89,
+                    description: "Reports of suspicious transactions to FINTRAC"
+                },
+                'lctr': {
+                    name: "Large Cash Transaction Reports (LCTR)",
+                    count: 234,
+                    description: "Reports of large cash transactions to FINTRAC"
+                },
+                'vctr': {
+                    name: "Large Virtual Currency Reports (VCTR)",
+                    count: 45,
+                    description: "Reports of large virtual currency transactions"
+                }
+            };
+
+            const report = reportData[reportType];
+            if (report) {
+                alert(`Report Type: ${report.name}\n\nDescription: ${report.description}\n\nTotal Submitted: ${report.count}\n\nThis would open a detailed view of all reports of this type.`);
+            }
+        }
+
+        function createReport(reportType) {
+            alert(`Creating new ${reportType} report - This would open the report creation wizard.`);
+        }
+
+        function viewDeadlineDetails(deadlineId) {
+            alert(`Viewing deadline details for ${deadlineId} - This would show detailed information about the deadline, progress, and requirements.`);
+        }
+
+        function extendDeadline(deadlineId) {
+            alert(`Requesting extension for ${deadlineId} - This would open the extension request form.`);
+        }
+
+        function continueReport(reportId) {
+            alert(`Continuing work on ${reportId} - This would open the report editor interface.`);
+        }
+
+        function viewSubmission(submissionId) {
+            alert(`Viewing submission ${submissionId} - This would open the detailed submission view with all content and metadata.`);
+        }
+
+        function downloadSubmission(submissionId) {
+            alert(`Downloading submission ${submissionId} - This would generate and download a PDF copy of the submission.`);
+        }
+
+        function createReport() {
+            const form = document.getElementById('newReportForm');
+            const formData = new FormData(form);
+            
+            alert('Report created successfully!');
+            closeModal('newReportModal');
+            form.reset();
+        }
+
+        function generateComplianceReport() {
+            alert('Generating compliance report... This would create a comprehensive PDF report of all reporting obligations, deadlines, and compliance status.');
+        }
+
+        function exportSubmissions() {
+            alert('Exporting submissions... This would generate a CSV file with all submission data for external analysis.');
+        }
+
+        function editReportType(reportType) {
+            alert(`Editing report type ${reportType} - This would open the report type configuration interface.`);
+        }
+
+        function viewReportTypeStats(reportType) {
+            alert(`Viewing statistics for report type ${reportType} - This would show detailed analytics including submission counts, compliance rates, and deadline performance.`);
+        }
+
+        function createNewReportType() {
+            alert('Creating new report type... This would open the report type creation wizard.');
+        }
+
+        // Search functionality
+        document.getElementById('submissionSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('.submissions-table tbody tr');
+            
+            rows.forEach(row => {
+                const reportId = row.querySelector('td:first-child').textContent.toLowerCase();
+                if (reportId.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+

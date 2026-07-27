@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration Management Procedures | CIS Control 4 | Air-Gapped AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <style>
+        .policy-container { max-width: 800px; margin: 0 auto; padding: 2rem; background: var(--background-primary); color: var(--text-primary); }
+        .policy-header { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid var(--primary-color); }
+        .policy-title { font-size: 2.5rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem; }
+        .policy-subtitle { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 1rem; }
+        .policy-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .meta-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); }
+        .meta-item i { color: var(--primary-color); }
+        .policy-section { margin-bottom: 2.5rem; }
+        .section-title { font-size: 1.5rem; font-weight: 600; color: var(--primary-color); margin-bottom: 1rem; border-left: 4px solid var(--primary-color); padding-left: 1rem; }
+        .section-content { line-height: 1.6; color: var(--text-primary); }
+        .section-content p { margin-bottom: 1rem; }
+        .section-content ul, .section-content ol { margin-bottom: 1rem; padding-left: 2rem; }
+        .section-content li { margin-bottom: 0.5rem; }
+        .highlight-box { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+        .highlight-box h4 { color: var(--primary-color); margin-bottom: 1rem; }
+        .cis-control-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+        .cis-tag { background: var(--primary-color); color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .procedure-step { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+        .step-number { display: inline-block; background: var(--primary-color); color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; font-weight: 600; margin-right: 1rem; }
+        .step-title { font-weight: 600; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .workflow-diagram { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; text-align: center; }
+        .workflow-step { display: inline-block; background: var(--primary-color); color: white; padding: 0.75rem 1.5rem; border-radius: 6px; margin: 0.5rem; font-weight: 500; }
+        .workflow-arrow { color: var(--primary-color); font-size: 1.5rem; margin: 0 0.5rem; }
+        .tool-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+        .tool-item { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; }
+        .tool-name { font-weight: 600; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .tool-description { font-size: 0.875rem; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <div class="policy-container">
+        <!-- Policy Header -->
+        <div class="policy-header">
+            <h1 class="policy-title">Configuration Management Procedures</h1>
+            <p class="policy-subtitle">Step-by-step procedures for secure configuration management of enterprise assets and software</p>
+            <div class="policy-meta">
+                <div class="meta-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Version 1.2</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Last Updated: March 20, 2024</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-user"></i>
+                    <span>Author: Security Team</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CIS Control 4</span>
+                </div>
+            </div>
+            <div class="cis-control-tags">
+                <span class="cis-tag">4.1</span>
+                <span class="cis-tag">4.2</span>
+                <span class="cis-tag">4.6</span>
+                <span class="cis-tag">4.8</span>
+            </div>
+        </div>
+
+        <!-- Purpose -->
+        <div class="policy-section">
+            <h2 class="section-title">Purpose</h2>
+            <div class="section-content">
+                <p>These procedures provide detailed step-by-step instructions for implementing secure configuration management across all enterprise assets and software. The procedures ensure consistent application of security configurations, proper change management, and ongoing compliance monitoring.</p>
+                <p>These procedures support CIS Control 4 requirements including secure configuration processes, network infrastructure configuration, configuration management database, and change control processes.</p>
+            </div>
+        </div>
+
+        <!-- Scope -->
+        <div class="policy-section">
+            <h2 class="section-title">Scope</h2>
+            <div class="section-content">
+                <p>These procedures apply to all enterprise assets and software within the organization, including:</p>
+                <ul>
+                    <li>Operating systems and server platforms</li>
+                    <li>Network infrastructure devices</li>
+                    <li>Database management systems</li>
+                    <li>Web applications and services</li>
+                    <li>Security appliances and tools</li>
+                    <li>Cloud services and virtual machines</li>
+                    <li>Mobile devices and applications</li>
+                    <li>Third-party software and applications</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Configuration Management Workflow -->
+        <div class="policy-section">
+            <h2 class="section-title">Configuration Management Workflow</h2>
+            <div class="section-content">
+                <div class="workflow-diagram">
+                    <div class="workflow-step">Asset Discovery</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">Baseline Creation</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">Configuration Deployment</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">Compliance Monitoring</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">Change Management</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Asset Discovery and Inventory -->
+        <div class="policy-section">
+            <h2 class="section-title">Asset Discovery and Inventory</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Network Discovery and Scanning
+                    </div>
+                    <p>Identify all assets on the network using automated discovery tools:</p>
+                    <ul>
+                        <li>Conduct network scans to identify active devices</li>
+                        <li>Use asset discovery tools (Nmap, Nessus, etc.)</li>
+                        <li>Identify operating systems and services</li>
+                        <li>Document network topology and device relationships</li>
+                        <li>Update asset inventory database</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Asset Classification and Categorization
+                    </div>
+                    <p>Classify discovered assets according to business criticality and security requirements:</p>
+                    <ul>
+                        <li>Assign asset criticality levels (Critical, High, Medium, Low)</li>
+                        <li>Identify asset owners and stakeholders</li>
+                        <li>Determine security requirements and compliance needs</li>
+                        <li>Document asset dependencies and relationships</li>
+                        <li>Update CMDB with classification information</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Configuration Baseline Assessment
+                    </div>
+                    <p>Assess current configuration state against security baselines:</p>
+                    <ul>
+                        <li>Run configuration compliance scans</li>
+                        <li>Identify configuration deviations and vulnerabilities</li>
+                        <li>Document current configuration state</li>
+                        <li>Prioritize remediation based on risk assessment</li>
+                        <li>Create remediation action plans</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Baseline Configuration Development -->
+        <div class="policy-section">
+            <h2 class="section-title">Baseline Configuration Development</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Security Hardening Standards Research
+                    </div>
+                    <p>Research and identify applicable security hardening standards:</p>
+                    <ul>
+                        <li>Review CIS Benchmarks for target systems</li>
+                        <li>Consult NIST SP 800-70 National Checklist Program</li>
+                        <li>Review vendor-specific security guides</li>
+                        <li>Consider regulatory compliance requirements</li>
+                        <li>Document security requirements and controls</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Baseline Configuration Creation
+                    </div>
+                    <p>Create standardized baseline configurations for each system type:</p>
+                    <ul>
+                        <li>Develop configuration templates and scripts</li>
+                        <li>Implement security hardening controls</li>
+                        <li>Configure logging and monitoring</li>
+                        <li>Set up access controls and authentication</li>
+                        <li>Document configuration settings and rationale</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Baseline Testing and Validation
+                    </div>
+                    <p>Test and validate baseline configurations in controlled environment:</p>
+                    <ul>
+                        <li>Deploy baseline configurations in test environment</li>
+                        <li>Conduct functionality and security testing</li>
+                        <li>Validate compliance with security requirements</li>
+                        <li>Document test results and issues</li>
+                        <li>Refine configurations based on test results</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Baseline Approval and Documentation
+                    </div>
+                    <p>Obtain approval and document approved baseline configurations:</p>
+                    <ul>
+                        <li>Present baseline configurations to stakeholders</li>
+                        <li>Obtain formal approval from security and IT teams</li>
+                        <li>Document baseline configurations in CMDB</li>
+                        <li>Create deployment procedures and scripts</li>
+                        <li>Establish baseline version control</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Configuration Deployment -->
+        <div class="policy-section">
+            <h2 class="section-title">Configuration Deployment</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Pre-Deployment Planning
+                    </div>
+                    <p>Plan and prepare for configuration deployment:</p>
+                    <ul>
+                        <li>Schedule deployment windows and maintenance periods</li>
+                        <li>Notify stakeholders and users of planned changes</li>
+                        <li>Prepare rollback procedures and recovery plans</li>
+                        <li>Verify backup systems and data protection</li>
+                        <li>Prepare deployment scripts and automation tools</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Staged Deployment
+                    </div>
+                    <p>Deploy configurations in staged approach to minimize risk:</p>
+                    <ul>
+                        <li>Deploy to test environment first</li>
+                        <li>Deploy to pilot group of non-critical systems</li>
+                        <li>Monitor deployment results and system performance</li>
+                        <li>Deploy to production systems in phases</li>
+                        <li>Document deployment progress and issues</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Post-Deployment Verification
+                    </div>
+                    <p>Verify successful deployment and system functionality:</p>
+                    <ul>
+                        <li>Conduct configuration compliance scans</li>
+                        <li>Verify system functionality and performance</li>
+                        <li>Test security controls and access restrictions</li>
+                        <li>Validate logging and monitoring systems</li>
+                        <li>Document deployment results and lessons learned</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Change Management Process -->
+        <div class="policy-section">
+            <h2 class="section-title">Change Management Process</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Change Request Submission
+                    </div>
+                    <p>Submit formal change request with required documentation:</p>
+                    <ul>
+                        <li>Complete change request form with business justification</li>
+                        <li>Provide technical details and implementation plan</li>
+                        <li>Identify affected systems and stakeholders</li>
+                        <li>Assess security and operational impact</li>
+                        <li>Submit request through change management system</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Change Review and Approval
+                    </div>
+                    <p>Review and approve change requests through formal process:</p>
+                    <ul>
+                        <li>Conduct technical review of proposed changes</li>
+                        <li>Assess security implications and risks</li>
+                        <li>Review business impact and dependencies</li>
+                        <li>Obtain approval from appropriate stakeholders</li>
+                        <li>Document approval decisions and conditions</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Change Implementation
+                    </div>
+                    <p>Implement approved changes according to approved plan:</p>
+                    <ul>
+                        <li>Schedule implementation during approved maintenance windows</li>
+                        <li>Implement changes according to approved procedures</li>
+                        <li>Monitor implementation progress and system status</li>
+                        <li>Document implementation activities and results</li>
+                        <li>Verify successful implementation and functionality</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Change Closure and Documentation
+                    </div>
+                    <p>Close change request and update documentation:</p>
+                    <ul>
+                        <li>Verify change objectives have been met</li>
+                        <li>Update configuration documentation and CMDB</li>
+                        <li>Conduct post-implementation review</li>
+                        <li>Document lessons learned and improvements</li>
+                        <li>Close change request in change management system</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Configuration Monitoring and Compliance -->
+        <div class="policy-section">
+            <h2 class="section-title">Configuration Monitoring and Compliance</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Automated Compliance Scanning
+                    </div>
+                    <p>Implement automated configuration compliance monitoring:</p>
+                    <ul>
+                        <li>Deploy configuration compliance scanning tools</li>
+                        <li>Schedule regular compliance scans</li>
+                        <li>Configure alerts for configuration deviations</li>
+                        <li>Generate compliance reports and dashboards</li>
+                        <li>Track compliance trends and improvements</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Configuration Drift Detection
+                    </div>
+                    <p>Detect and remediate configuration drift:</p>
+                    <ul>
+                        <li>Compare current configurations against baselines</li>
+                        <li>Identify unauthorized configuration changes</li>
+                        <li>Investigate root causes of configuration drift</li>
+                        <li>Implement corrective actions and remediation</li>
+                        <li>Update baselines if changes are approved</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Regular Compliance Reviews
+                    </div>
+                    <p>Conduct regular compliance reviews and assessments:</p>
+                    <ul>
+                        <li>Review compliance reports and metrics</li>
+                        <li>Conduct manual configuration audits</li>
+                        <li>Assess effectiveness of security controls</li>
+                        <li>Identify areas for improvement</li>
+                        <li>Update procedures and baselines as needed</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools and Technologies -->
+        <div class="policy-section">
+            <h2 class="section-title">Tools and Technologies</h2>
+            <div class="section-content">
+                <div class="tool-list">
+                    <div class="tool-item">
+                        <div class="tool-name">Configuration Management Tools</div>
+                        <div class="tool-description">Ansible, Puppet, Chef, SaltStack for automated configuration management</div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-name">Compliance Scanning</div>
+                        <div class="tool-description">Nessus, OpenSCAP, Qualys, Rapid7 for configuration compliance scanning</div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-name">Asset Discovery</div>
+                        <div class="tool-description">Nmap, Lansweeper, ManageEngine AssetExplorer for network discovery</div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-name">Change Management</div>
+                        <div class="tool-description">ServiceNow, Jira Service Management, Remedy for change tracking</div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-name">CMDB Systems</div>
+                        <div class="tool-description">ServiceNow CMDB, Microsoft System Center, IBM Maximo for asset tracking</div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-name">Monitoring Tools</div>
+                        <div class="tool-description">Splunk, ELK Stack, Nagios for configuration monitoring</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roles and Responsibilities -->
+        <div class="policy-section">
+            <h2 class="section-title">Roles and Responsibilities</h2>
+            <div class="section-content">
+                <h3>Configuration Management Team</h3>
+                <ul>
+                    <li>Develop and maintain configuration baselines</li>
+                    <li>Implement configuration management processes</li>
+                    <li>Monitor configuration compliance</li>
+                    <li>Coordinate configuration changes</li>
+                    <li>Maintain configuration documentation</li>
+                </ul>
+
+                <h3>System Administrators</h3>
+                <ul>
+                    <li>Implement secure configurations on assigned systems</li>
+                    <li>Follow established configuration baselines</li>
+                    <li>Report configuration deviations and issues</li>
+                    <li>Participate in configuration change processes</li>
+                    <li>Maintain system security posture</li>
+                </ul>
+
+                <h3>Security Team</h3>
+                <ul>
+                    <li>Review and approve configuration baselines</li>
+                    <li>Conduct configuration security assessments</li>
+                    <li>Monitor configuration compliance</li>
+                    <li>Investigate configuration-related security incidents</li>
+                    <li>Provide security guidance and training</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Review and Updates -->
+        <div class="policy-section">
+            <h2 class="section-title">Review and Updates</h2>
+            <div class="section-content">
+                <p>These procedures will be reviewed and updated:</p>
+                <ul>
+                    <li>Annually as part of the secure configuration policy review</li>
+                    <li>When new technologies or systems are introduced</li>
+                    <li>Following significant security incidents</li>
+                    <li>When regulatory requirements change</li>
+                    <li>Based on lessons learned from configuration activities</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- References -->
+        <div class="policy-section">
+            <h2 class="section-title">References</h2>
+            <div class="section-content">
+                <ul>
+                    <li>Secure Configuration Policy v1.3</li>
+                    <li>CIS Controls v8 - Control 4: Secure Configuration of Enterprise Assets and Software</li>
+                    <li>NIST SP 800-70: National Checklist Program for IT Products</li>
+                    <li>NIST SP 800-53: Security and Privacy Controls for Federal Information Systems</li>
+                    <li>ISO/IEC 27001: Information Security Management Systems</li>
+                    <li>Organizational Change Management Policy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+

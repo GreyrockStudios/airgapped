@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSRA Training Program - Money Laundering Prevention</title>
+    <link rel="stylesheet" href="admin-portal-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>FSRA Training Program</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav class="admin-sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <ul class="sidebar-menu">
+                    <li><a href="admin-portal.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="compliance-dashboard.html"><i class="fas fa-shield-alt"></i> Compliance</a></li>
+                    <li><a href="fsra-compliance.html"><i class="fas fa-building"></i> FSRA Compliance</a></li>
+                    <li><a href="fsra-training-program.html" class="active"><i class="fas fa-graduation-cap"></i> Training Program</a></li>
+                    <li><a href="fsra-record-keeping.html"><i class="fas fa-folder-open"></i> Record Keeping</a></li>
+                    <li><a href="fsra-reporting-obligations.html"><i class="fas fa-chart-line"></i> Reporting</a></li>
+                    <li><a href="fsra-audit-trail.html"><i class="fas fa-clipboard-check"></i> Audit Trail</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="admin-portal.html">Dashboard</a>
+                <span>/</span>
+                <a href="compliance-dashboard.html">Compliance</a>
+                <span>/</span>
+                <a href="fsra-compliance.html">FSRA</a>
+                <span>/</span>
+                <span>Training Program</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>FSRA Training Program</h2>
+                    <p>Money Laundering and Terrorist Financing Prevention Training</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('newTrainingModal')">
+                        <i class="fas fa-plus"></i> New Training Session
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateTrainingReport()">
+                        <i class="fas fa-file-pdf"></i> Generate Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Training Overview -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>1,247</h3>
+                        <p>Employees Trained</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>98.5%</h3>
+                        <p>Completion Rate</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>24</h3>
+                        <p>Hours Required</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>12</h3>
+                        <p>Months Validity</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Modules -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Training Modules</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('moduleManagementModal')">
+                            <i class="fas fa-cog"></i> Manage Modules
+                        </button>
+                    </div>
+                </div>
+                <div class="training-modules">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="module-info">
+                                <h4>Module 1: Introduction to Money Laundering</h4>
+                                <p>Understanding the basics of money laundering and terrorist financing</p>
+                            </div>
+                            <div class="module-status">
+                                <span class="status-badge completed">Completed</span>
+                            </div>
+                        </div>
+                        <div class="module-details">
+                            <div class="detail-item">
+                                <span class="label">Duration:</span>
+                                <span class="value">2 hours</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Participants:</span>
+                                <span class="value">1,247</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-15</span>
+                            </div>
+                        </div>
+                        <div class="module-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewModuleDetails(1)">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editModule(1)">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="module-info">
+                                <h4>Module 2: Risk Assessment and Identification</h4>
+                                <p>Identifying and assessing money laundering risks in mortgage operations</p>
+                            </div>
+                            <div class="module-status">
+                                <span class="status-badge completed">Completed</span>
+                            </div>
+                        </div>
+                        <div class="module-details">
+                            <div class="detail-item">
+                                <span class="label">Duration:</span>
+                                <span class="value">3 hours</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Participants:</span>
+                                <span class="value">1,247</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-15</span>
+                            </div>
+                        </div>
+                        <div class="module-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewModuleDetails(2)">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editModule(2)">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="module-info">
+                                <h4>Module 3: Client Due Diligence</h4>
+                                <p>Proper client identification and verification procedures</p>
+                            </div>
+                            <div class="module-status">
+                                <span class="status-badge completed">Completed</span>
+                            </div>
+                        </div>
+                        <div class="module-details">
+                            <div class="detail-item">
+                                <span class="label">Duration:</span>
+                                <span class="value">4 hours</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Participants:</span>
+                                <span class="value">1,247</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-15</span>
+                            </div>
+                        </div>
+                        <div class="module-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewModuleDetails(3)">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editModule(3)">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="module-info">
+                                <h4>Module 4: Suspicious Activity Reporting</h4>
+                                <p>Recognizing and reporting suspicious transactions and activities</p>
+                            </div>
+                            <div class="module-status">
+                                <span class="status-badge in-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <div class="module-details">
+                            <div class="detail-item">
+                                <span class="label">Duration:</span>
+                                <span class="value">3 hours</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Participants:</span>
+                                <span class="value">1,156</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                        </div>
+                        <div class="module-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewModuleDetails(4)">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editModule(4)">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="module-info">
+                                <h4>Module 5: Record Keeping and Documentation</h4>
+                                <p>Maintaining proper records and documentation for compliance</p>
+                            </div>
+                            <div class="module-status">
+                                <span class="status-badge pending">Pending</span>
+                            </div>
+                        </div>
+                        <div class="module-details">
+                            <div class="detail-item">
+                                <span class="label">Duration:</span>
+                                <span class="value">2 hours</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Participants:</span>
+                                <span class="value">0</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-25</span>
+                            </div>
+                        </div>
+                        <div class="module-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewModuleDetails(5)">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editModule(5)">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Sessions -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Upcoming Training Sessions</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('scheduleModal')">
+                            <i class="fas fa-calendar-plus"></i> Schedule Session
+                        </button>
+                    </div>
+                </div>
+                <div class="training-sessions">
+                    <div class="session-card">
+                        <div class="session-header">
+                            <div class="session-info">
+                                <h4>Money Laundering Prevention - Module 1</h4>
+                                <p>Introduction to Money Laundering and Terrorist Financing</p>
+                            </div>
+                            <div class="session-date">
+                                <span class="date">March 28, 2024</span>
+                                <span class="time">10:00 AM - 12:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="session-details">
+                            <div class="detail-item">
+                                <span class="label">Instructor:</span>
+                                <span class="value">Sarah Johnson</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Location:</span>
+                                <span class="value">Training Room A</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Capacity:</span>
+                                <span class="value">25/30</span>
+                            </div>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewSessionDetails(1)">View Details</button>
+                            <button class="btn btn-sm btn-success" onclick="registerSession(1)">Register</button>
+                        </div>
+                    </div>
+
+                    <div class="session-card">
+                        <div class="session-header">
+                            <div class="session-info">
+                                <h4>Risk Assessment Training - Module 2</h4>
+                                <p>Identifying and Assessing Money Laundering Risks</p>
+                            </div>
+                            <div class="session-date">
+                                <span class="date">March 30, 2024</span>
+                                <span class="time">2:00 PM - 5:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="session-details">
+                            <div class="detail-item">
+                                <span class="label">Instructor:</span>
+                                <span class="value">Michael Chen</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Location:</span>
+                                <span class="value">Training Room B</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Capacity:</span>
+                                <span class="value">18/25</span>
+                            </div>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewSessionDetails(2)">View Details</button>
+                            <button class="btn btn-sm btn-success" onclick="registerSession(2)">Register</button>
+                        </div>
+                    </div>
+
+                    <div class="session-card">
+                        <div class="session-header">
+                            <div class="session-info">
+                                <h4>Client Due Diligence - Module 3</h4>
+                                <p>Proper Client Identification and Verification</p>
+                            </div>
+                            <div class="session-date">
+                                <span class="date">April 2, 2024</span>
+                                <span class="time">9:00 AM - 1:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="session-details">
+                            <div class="detail-item">
+                                <span class="label">Instructor:</span>
+                                <span class="value">Lisa Rodriguez</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Location:</span>
+                                <span class="value">Training Room A</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Capacity:</span>
+                                <span class="value">30/30</span>
+                            </div>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewSessionDetails(3)">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="waitlistSession(3)">Waitlist</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employee Progress -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Employee Training Progress</h3>
+                    <div class="section-actions">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search employees..." id="employeeSearch">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <button class="btn btn-outline" onclick="exportProgress()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div class="progress-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Modules Completed</th>
+                                <th>Progress</th>
+                                <th>Last Training</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <div class="avatar">JD</div>
+                                        <div class="details">
+                                            <span class="name">John Doe</span>
+                                            <span class="title">Mortgage Broker</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Sales</td>
+                                <td>4/5</td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 80%"></div>
+                                    </div>
+                                    <span class="progress-text">80%</span>
+                                </td>
+                                <td>2024-03-15</td>
+                                <td><span class="status-badge in-progress">In Progress</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewEmployeeProgress('john-doe')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <div class="avatar">JS</div>
+                                        <div class="details">
+                                            <span class="name">Jane Smith</span>
+                                            <span class="title">Compliance Officer</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Compliance</td>
+                                <td>5/5</td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 100%"></div>
+                                    </div>
+                                    <span class="progress-text">100%</span>
+                                </td>
+                                <td>2024-03-20</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewEmployeeProgress('jane-smith')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <div class="avatar">MB</div>
+                                        <div class="details">
+                                            <span class="name">Mike Brown</span>
+                                            <span class="title">Loan Processor</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Operations</td>
+                                <td>2/5</td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 40%"></div>
+                                    </div>
+                                    <span class="progress-text">40%</span>
+                                </td>
+                                <td>2024-03-10</td>
+                                <td><span class="status-badge pending">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewEmployeeProgress('mike-brown')">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="newTrainingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Schedule New Training Session</h3>
+                <button class="close" onclick="closeModal('newTrainingModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newTrainingForm">
+                    <div class="form-group">
+                        <label for="trainingModule">Training Module</label>
+                        <select id="trainingModule" required>
+                            <option value="">Select Module</option>
+                            <option value="1">Module 1: Introduction to Money Laundering</option>
+                            <option value="2">Module 2: Risk Assessment and Identification</option>
+                            <option value="3">Module 3: Client Due Diligence</option>
+                            <option value="4">Module 4: Suspicious Activity Reporting</option>
+                            <option value="5">Module 5: Record Keeping and Documentation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingDate">Training Date</label>
+                        <input type="date" id="trainingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingTime">Training Time</label>
+                        <input type="time" id="trainingTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingDuration">Duration (hours)</label>
+                        <input type="number" id="trainingDuration" min="1" max="8" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingInstructor">Instructor</label>
+                        <select id="trainingInstructor" required>
+                            <option value="">Select Instructor</option>
+                            <option value="sarah-johnson">Sarah Johnson</option>
+                            <option value="michael-chen">Michael Chen</option>
+                            <option value="lisa-rodriguez">Lisa Rodriguez</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingLocation">Location</label>
+                        <select id="trainingLocation" required>
+                            <option value="">Select Location</option>
+                            <option value="training-room-a">Training Room A</option>
+                            <option value="training-room-b">Training Room B</option>
+                            <option value="conference-room-1">Conference Room 1</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingCapacity">Capacity</label>
+                        <input type="number" id="trainingCapacity" min="1" max="50" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newTrainingModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="scheduleTraining()">Schedule Training</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="moduleManagementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Training Modules</h3>
+                <button class="close" onclick="closeModal('moduleManagementModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="module-management">
+                    <div class="module-list">
+                        <div class="module-item">
+                            <div class="module-header">
+                                <h4>Module 1: Introduction to Money Laundering</h4>
+                                <div class="module-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editModuleContent(1)">Edit Content</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewModuleStats(1)">View Stats</button>
+                                </div>
+                            </div>
+                            <div class="module-meta">
+                                <span>Duration: 2 hours</span>
+                                <span>Participants: 1,247</span>
+                                <span>Last Updated: 2024-03-15</span>
+                            </div>
+                        </div>
+                        <div class="module-item">
+                            <div class="module-header">
+                                <h4>Module 2: Risk Assessment and Identification</h4>
+                                <div class="module-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editModuleContent(2)">Edit Content</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewModuleStats(2)">View Stats</button>
+                                </div>
+                            </div>
+                            <div class="module-meta">
+                                <span>Duration: 3 hours</span>
+                                <span>Participants: 1,247</span>
+                                <span>Last Updated: 2024-03-15</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('moduleManagementModal')">Close</button>
+                <button class="btn btn-primary" onclick="createNewModule()">Create New Module</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-portal-scripts.js"></script>
+    <script>
+        // Training Program specific functions
+        function viewModuleDetails(moduleId) {
+            const moduleData = {
+                1: {
+                    title: "Introduction to Money Laundering",
+                    description: "Understanding the basics of money laundering and terrorist financing",
+                    content: "This module covers the fundamental concepts of money laundering, including the three stages of money laundering, common methods used, and the legal framework in Canada.",
+                    objectives: [
+                        "Understand what money laundering is",
+                        "Identify the three stages of money laundering",
+                        "Recognize common money laundering methods",
+                        "Understand Canadian legal framework"
+                    ],
+                    duration: "2 hours",
+                    participants: 1247
+                },
+                2: {
+                    title: "Risk Assessment and Identification",
+                    description: "Identifying and assessing money laundering risks in mortgage operations",
+                    content: "This module focuses on risk assessment methodologies, identifying high-risk clients and transactions, and implementing appropriate controls.",
+                    objectives: [
+                        "Conduct risk assessments",
+                        "Identify high-risk clients",
+                        "Assess transaction risks",
+                        "Implement risk controls"
+                    ],
+                    duration: "3 hours",
+                    participants: 1247
+                }
+            };
+
+            const module = moduleData[moduleId];
+            if (module) {
+                alert(`Module ${moduleId}: ${module.title}\n\nDescription: ${module.description}\n\nContent: ${module.content}\n\nObjectives:\n${module.objectives.map(obj => `• ${obj}`).join('\n')}\n\nDuration: ${module.duration}\nParticipants: ${module.participants}`);
+            }
+        }
+
+        function editModule(moduleId) {
+            alert(`Editing Module ${moduleId} - This would open the module editor interface`);
+        }
+
+        function viewSessionDetails(sessionId) {
+            const sessionData = {
+                1: {
+                    title: "Money Laundering Prevention - Module 1",
+                    date: "March 28, 2024",
+                    time: "10:00 AM - 12:00 PM",
+                    instructor: "Sarah Johnson",
+                    location: "Training Room A",
+                    capacity: "25/30",
+                    description: "Introduction to Money Laundering and Terrorist Financing"
+                },
+                2: {
+                    title: "Risk Assessment Training - Module 2",
+                    date: "March 30, 2024",
+                    time: "2:00 PM - 5:00 PM",
+                    instructor: "Michael Chen",
+                    location: "Training Room B",
+                    capacity: "18/25",
+                    description: "Identifying and Assessing Money Laundering Risks"
+                }
+            };
+
+            const session = sessionData[sessionId];
+            if (session) {
+                alert(`Session: ${session.title}\n\nDate: ${session.date}\nTime: ${session.time}\nInstructor: ${session.instructor}\nLocation: ${session.location}\nCapacity: ${session.capacity}\n\nDescription: ${session.description}`);
+            }
+        }
+
+        function registerSession(sessionId) {
+            alert(`Registering for Session ${sessionId} - Registration successful!`);
+        }
+
+        function waitlistSession(sessionId) {
+            alert(`Added to waitlist for Session ${sessionId} - You will be notified if a spot becomes available.`);
+        }
+
+        function viewEmployeeProgress(employeeId) {
+            const progressData = {
+                'john-doe': {
+                    name: "John Doe",
+                    modules: [
+                        { name: "Module 1: Introduction to Money Laundering", status: "Completed", score: 95, date: "2024-03-10" },
+                        { name: "Module 2: Risk Assessment", status: "Completed", score: 88, date: "2024-03-12" },
+                        { name: "Module 3: Client Due Diligence", status: "Completed", score: 92, date: "2024-03-14" },
+                        { name: "Module 4: Suspicious Activity", status: "In Progress", score: null, date: null },
+                        { name: "Module 5: Record Keeping", status: "Pending", score: null, date: null }
+                    ]
+                },
+                'jane-smith': {
+                    name: "Jane Smith",
+                    modules: [
+                        { name: "Module 1: Introduction to Money Laundering", status: "Completed", score: 98, date: "2024-03-08" },
+                        { name: "Module 2: Risk Assessment", status: "Completed", score: 96, date: "2024-03-10" },
+                        { name: "Module 3: Client Due Diligence", status: "Completed", score: 94, date: "2024-03-12" },
+                        { name: "Module 4: Suspicious Activity", status: "Completed", score: 97, date: "2024-03-15" },
+                        { name: "Module 5: Record Keeping", status: "Completed", score: 95, date: "2024-03-18" }
+                    ]
+                }
+            };
+
+            const employee = progressData[employeeId];
+            if (employee) {
+                let progressText = `${employee.name} - Training Progress:\n\n`;
+                employee.modules.forEach(module => {
+                    progressText += `${module.name}\n`;
+                    progressText += `Status: ${module.status}\n`;
+                    if (module.score) {
+                        progressText += `Score: ${module.score}%\n`;
+                    }
+                    if (module.date) {
+                        progressText += `Completed: ${module.date}\n`;
+                    }
+                    progressText += '\n';
+                });
+                alert(progressText);
+            }
+        }
+
+        function scheduleTraining() {
+            const form = document.getElementById('newTrainingForm');
+            const formData = new FormData(form);
+            
+            alert('Training session scheduled successfully!');
+            closeModal('newTrainingModal');
+            form.reset();
+        }
+
+        function generateTrainingReport() {
+            alert('Generating training report... This would create a comprehensive PDF report of all training activities, completion rates, and compliance status.');
+        }
+
+        function exportProgress() {
+            alert('Exporting employee progress data... This would generate a CSV file with all employee training progress information.');
+        }
+
+        function editModuleContent(moduleId) {
+            alert(`Editing content for Module ${moduleId} - This would open the content editor interface.`);
+        }
+
+        function viewModuleStats(moduleId) {
+            alert(`Viewing statistics for Module ${moduleId} - This would show detailed analytics including completion rates, average scores, and participant feedback.`);
+        }
+
+        function createNewModule() {
+            alert('Creating new training module... This would open the module creation wizard.');
+        }
+
+        // Search functionality
+        document.getElementById('employeeSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('.progress-table tbody tr');
+            
+            rows.forEach(row => {
+                const employeeName = row.querySelector('.name').textContent.toLowerCase();
+                if (employeeName.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+

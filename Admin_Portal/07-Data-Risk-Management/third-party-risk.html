@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Third Party Risk - Vendor Management</title>
+    <link rel="stylesheet" href="admin-portal-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Third Party Risk</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <div class="logo-text">
+                            <div class="logo-title">Air-Gapped AI</div>
+                            <div class="logo-subtitle">ADMIN PORTAL</div>
+                        </div>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../01-Main-Navigation/admin-portal.html" class="nav-link"><i class="fas fa-tachometer-alt nav-icon"></i><span>Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/alerts.html" class="nav-link"><i class="fas fa-bell nav-icon"></i><span>Alerts & Notifications</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/system-health.html" class="nav-link"><i class="fas fa-heartbeat nav-icon"></i><span>System Health</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Data & Risk Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../07-Data-Risk-Management/data-sovereignty.html" class="nav-link"><i class="fas fa-database nav-icon"></i><span>Data Sovereignty</span></a></li>
+                            <li class="nav-item"><a href="../07-Data-Risk-Management/third-party-risk.html" class="nav-link active"><i class="fas fa-exclamation-triangle nav-icon"></i><span>Third Party Risk</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../../index.html" class="nav-link"><i class="fas fa-external-link-alt nav-icon"></i><span>Exit Admin</span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="admin-portal.html">Dashboard</a>
+                <span>/</span>
+                <a href="compliance-dashboard.html">Compliance</a>
+                <span>/</span>
+                <span>Third Party Risk</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Third Party Risk Management</h2>
+                    <p>Vendor Assessment and Risk Management Compliance</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('newVendorModal')">
+                        <i class="fas fa-plus"></i> New Vendor
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateRiskReport()">
+                        <i class="fas fa-file-pdf"></i> Risk Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Risk Overview -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>156</h3>
+                        <p>Active Vendors</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>23</h3>
+                        <p>High Risk Vendors</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>94.2%</h3>
+                        <p>Compliance Rate</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>18</h3>
+                        <p>Due for Review</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vendor Categories -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Vendor Categories</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('vendorCategoryManagementModal')">
+                            <i class="fas fa-cog"></i> Manage Categories
+                        </button>
+                    </div>
+                </div>
+                <div class="vendor-categories">
+                    <div class="vendor-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Technology Vendors</h4>
+                                <p>Software, hardware, and IT service providers</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">45</span>
+                                <span class="label">Vendors</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">High Risk:</span>
+                                <span class="value">8</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">92.5%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Review:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewVendorCategory('technology-vendors')">View Vendors</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageVendorCategory('technology-vendors')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="vendor-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Financial Services</h4>
+                                <p>Banks, payment processors, and financial institutions</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">28</span>
+                                <span class="label">Vendors</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">High Risk:</span>
+                                <span class="value">5</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">96.8%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Review:</span>
+                                <span class="value">2024-03-22</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewVendorCategory('financial-services')">View Vendors</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageVendorCategory('financial-services')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="vendor-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Security Services</h4>
+                                <p>Security consultants, auditors, and compliance services</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">19</span>
+                                <span class="label">Vendors</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">High Risk:</span>
+                                <span class="value">2</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">98.9%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Review:</span>
+                                <span class="value">2024-03-18</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewVendorCategory('security-services')">View Vendors</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageVendorCategory('security-services')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="vendor-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Logistics & Operations</h4>
+                                <p>Shipping, facilities, and operational service providers</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">34</span>
+                                <span class="label">Vendors</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">High Risk:</span>
+                                <span class="value">6</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">94.1%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Review:</span>
+                                <span class="value">2024-03-25</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewVendorCategory('logistics-operations')">View Vendors</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageVendorCategory('logistics-operations')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="vendor-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Legal & Professional</h4>
+                                <p>Legal services, consulting, and professional advisors</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">22</span>
+                                <span class="label">Vendors</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">High Risk:</span>
+                                <span class="value">1</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">97.3%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Review:</span>
+                                <span class="value">2024-03-15</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewVendorCategory('legal-professional')">View Vendors</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageVendorCategory('legal-professional')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="vendor-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Marketing & Sales</h4>
+                                <p>Marketing agencies, advertising, and sales support</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">8</span>
+                                <span class="label">Vendors</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">High Risk:</span>
+                                <span class="value">1</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">95.8%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Review:</span>
+                                <span class="value">2024-03-12</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewVendorCategory('marketing-sales')">View Vendors</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageVendorCategory('marketing-sales')">Manage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Assessment Matrix -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Risk Assessment Matrix</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('riskMatrixModal')">
+                            <i class="fas fa-table"></i> View Matrix
+                        </button>
+                    </div>
+                </div>
+                <div class="risk-matrix">
+                    <div class="matrix-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Vendor</th>
+                                    <th>Category</th>
+                                    <th>Risk Level</th>
+                                    <th>Last Assessment</th>
+                                    <th>Next Review</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="vendor-info">
+                                            <span class="vendor-name">TechCorp Solutions</span>
+                                            <span class="vendor-id">VEND-001</span>
+                                        </div>
+                                    </td>
+                                    <td>Technology</td>
+                                    <td><span class="risk-badge high">High</span></td>
+                                    <td>2024-03-20</td>
+                                    <td>2024-06-20</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewVendorRisk('VEND-001')">View Risk</button>
+                                        <button class="btn btn-sm btn-warning" onclick="assessVendor('VEND-001')">Assess</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="vendor-info">
+                                            <span class="vendor-name">SecureBank Ltd</span>
+                                            <span class="vendor-id">VEND-002</span>
+                                        </div>
+                                    </td>
+                                    <td>Financial Services</td>
+                                    <td><span class="risk-badge medium">Medium</span></td>
+                                    <td>2024-03-22</td>
+                                    <td>2024-06-22</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewVendorRisk('VEND-002')">View Risk</button>
+                                        <button class="btn btn-sm btn-warning" onclick="assessVendor('VEND-002')">Assess</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="vendor-info">
+                                            <span class="vendor-name">CyberGuard Inc</span>
+                                            <span class="vendor-id">VEND-003</span>
+                                        </div>
+                                    </td>
+                                    <td>Security Services</td>
+                                    <td><span class="risk-badge low">Low</span></td>
+                                    <td>2024-03-18</td>
+                                    <td>2024-06-18</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewVendorRisk('VEND-003')">View Risk</button>
+                                        <button class="btn btn-sm btn-warning" onclick="assessVendor('VEND-003')">Assess</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="vendor-info">
+                                            <span class="vendor-name">LogiFlow Systems</span>
+                                            <span class="vendor-id">VEND-004</span>
+                                        </div>
+                                    </td>
+                                    <td>Logistics</td>
+                                    <td><span class="risk-badge medium">Medium</span></td>
+                                    <td>2024-03-25</td>
+                                    <td>2024-06-25</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewVendorRisk('VEND-004')">View Risk</button>
+                                        <button class="btn btn-sm btn-warning" onclick="assessVendor('VEND-004')">Assess</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="vendor-info">
+                                            <span class="vendor-name">Legal Partners LLP</span>
+                                            <span class="vendor-id">VEND-005</span>
+                                        </div>
+                                    </td>
+                                    <td>Legal Services</td>
+                                    <td><span class="risk-badge low">Low</span></td>
+                                    <td>2024-03-15</td>
+                                    <td>2024-06-15</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewVendorRisk('VEND-005')">View Risk</button>
+                                        <button class="btn btn-sm btn-warning" onclick="assessVendor('VEND-005')">Assess</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Mitigation Actions -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Risk Mitigation Actions</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('mitigationActionsModal')">
+                            <i class="fas fa-tasks"></i> Manage Actions
+                        </button>
+                    </div>
+                </div>
+                <div class="mitigation-actions">
+                    <div class="action-card high-priority">
+                        <div class="action-header">
+                            <div class="action-info">
+                                <h4>Enhanced Security Controls - TechCorp Solutions</h4>
+                                <p>Implement additional security controls for high-risk technology vendor</p>
+                            </div>
+                            <div class="action-priority">
+                                <span class="priority-badge high">High</span>
+                            </div>
+                        </div>
+                        <div class="action-details">
+                            <div class="detail-item">
+                                <span class="label">Vendor:</span>
+                                <span class="value">TechCorp Solutions</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Due Date:</span>
+                                <span class="value">2024-04-15</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">Security Team</span>
+                            </div>
+                        </div>
+                        <div class="action-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewMitigationAction('action-001')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="updateMitigationAction('action-001')">Update</button>
+                        </div>
+                    </div>
+
+                    <div class="action-card medium-priority">
+                        <div class="action-header">
+                            <div class="action-info">
+                                <h4>Contract Review - SecureBank Ltd</h4>
+                                <p>Review and update contract terms for financial services vendor</p>
+                            </div>
+                            <div class="action-priority">
+                                <span class="priority-badge medium">Medium</span>
+                            </div>
+                        </div>
+                        <div class="action-details">
+                            <div class="detail-item">
+                                <span class="label">Vendor:</span>
+                                <span class="value">SecureBank Ltd</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Due Date:</span>
+                                <span class="value">2024-04-30</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">Legal Team</span>
+                            </div>
+                        </div>
+                        <div class="action-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewMitigationAction('action-002')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="updateMitigationAction('action-002')">Update</button>
+                        </div>
+                    </div>
+
+                    <div class="action-card low-priority">
+                        <div class="action-header">
+                            <div class="action-info">
+                                <h4>Documentation Update - LogiFlow Systems</h4>
+                                <p>Update vendor documentation and compliance certificates</p>
+                            </div>
+                            <div class="action-priority">
+                                <span class="priority-badge low">Low</span>
+                            </div>
+                        </div>
+                        <div class="action-details">
+                            <div class="detail-item">
+                                <span class="label">Vendor:</span>
+                                <span class="value">LogiFlow Systems</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Due Date:</span>
+                                <span class="value">2024-05-15</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">Compliance Team</span>
+                            </div>
+                        </div>
+                        <div class="action-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewMitigationAction('action-003')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="updateMitigationAction('action-003')">Update</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="newVendorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Vendor</h3>
+                <button class="close" onclick="closeModal('newVendorModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newVendorForm">
+                    <div class="form-group">
+                        <label for="vendorName">Vendor Name</label>
+                        <input type="text" id="vendorName" placeholder="Enter vendor name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vendorCategory">Category</label>
+                        <select id="vendorCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="technology-vendors">Technology Vendors</option>
+                            <option value="financial-services">Financial Services</option>
+                            <option value="security-services">Security Services</option>
+                            <option value="logistics-operations">Logistics & Operations</option>
+                            <option value="legal-professional">Legal & Professional</option>
+                            <option value="marketing-sales">Marketing & Sales</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="vendorDescription">Description</label>
+                        <textarea id="vendorDescription" placeholder="Enter vendor description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="vendorContact">Primary Contact</label>
+                        <input type="text" id="vendorContact" placeholder="Enter primary contact name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vendorEmail">Email</label>
+                        <input type="email" id="vendorEmail" placeholder="Enter vendor email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vendorPhone">Phone</label>
+                        <input type="tel" id="vendorPhone" placeholder="Enter vendor phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vendorRiskLevel">Initial Risk Level</label>
+                        <select id="vendorRiskLevel" required>
+                            <option value="">Select Risk Level</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newVendorModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createVendor()">Add Vendor</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="vendorCategoryManagementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Vendor Categories</h3>
+                <button class="close" onclick="closeModal('vendorCategoryManagementModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="vendor-category-management">
+                    <div class="category-list">
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Technology Vendors</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editVendorCategory('technology-vendors')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewVendorCategoryStats('technology-vendors')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Vendors: 45</span>
+                                <span>High Risk: 8</span>
+                                <span>Compliance: 92.5%</span>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Financial Services</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editVendorCategory('financial-services')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewVendorCategoryStats('financial-services')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Vendors: 28</span>
+                                <span>High Risk: 5</span>
+                                <span>Compliance: 96.8%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('vendorCategoryManagementModal')">Close</button>
+                <button class="btn btn-primary" onclick="createNewVendorCategory()">Create New Category</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-portal-scripts.js"></script>
+    <script>
+        // Third Party Risk specific functions
+        function viewVendorCategory(categoryId) {
+            const categoryData = {
+                'technology-vendors': {
+                    name: "Technology Vendors",
+                    count: 45,
+                    highRisk: 8,
+                    description: "Software, hardware, and IT service providers"
+                },
+                'financial-services': {
+                    name: "Financial Services",
+                    count: 28,
+                    highRisk: 5,
+                    description: "Banks, payment processors, and financial institutions"
+                },
+                'security-services': {
+                    name: "Security Services",
+                    count: 19,
+                    highRisk: 2,
+                    description: "Security consultants, auditors, and compliance services"
+                }
+            };
+
+            const category = categoryData[categoryId];
+            if (category) {
+                alert(`Category: ${category.name}\n\nDescription: ${category.description}\n\nTotal Vendors: ${category.count}\nHigh Risk Vendors: ${category.highRisk}\n\nThis would open a detailed view of all vendors in this category.`);
+            }
+        }
+
+        function manageVendorCategory(categoryId) {
+            alert(`Managing vendor category ${categoryId} - This would open the category management interface.`);
+        }
+
+        function viewVendorRisk(vendorId) {
+            alert(`Viewing risk assessment for ${vendorId} - This would show detailed risk information including assessment scores, mitigation strategies, and compliance status.`);
+        }
+
+        function assessVendor(vendorId) {
+            alert(`Assessing vendor ${vendorId} - This would open the risk assessment interface.`);
+        }
+
+        function viewMitigationAction(actionId) {
+            alert(`Viewing mitigation action ${actionId} - This would show detailed information about the risk mitigation action, progress, and next steps.`);
+        }
+
+        function updateMitigationAction(actionId) {
+            alert(`Updating mitigation action ${actionId} - This would open the action update interface.`);
+        }
+
+        function createVendor() {
+            const form = document.getElementById('newVendorForm');
+            const formData = new FormData(form);
+            
+            alert('Vendor added successfully!');
+            closeModal('newVendorModal');
+            form.reset();
+        }
+
+        function generateRiskReport() {
+            alert('Generating risk report... This would create a comprehensive PDF report of all vendor risk assessments, mitigation actions, and compliance status.');
+        }
+
+        function editVendorCategory(categoryId) {
+            alert(`Editing vendor category ${categoryId} - This would open the category configuration interface.`);
+        }
+
+        function viewVendorCategoryStats(categoryId) {
+            alert(`Viewing statistics for vendor category ${categoryId} - This would show detailed analytics including vendor counts, risk distributions, and compliance trends.`);
+        }
+
+        function createNewVendorCategory() {
+            alert('Creating new vendor category... This would open the category creation wizard.');
+        }
+    </script>
+</body>
+</html>
+
+
+

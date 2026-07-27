@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identity & Access Management - Admin Portal</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <!-- Admin Portal Specific Styles -->
+    <link rel="stylesheet" href="../../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    
+    <!-- IAM Specific Styles -->
+    <style>
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        /* Modal Container */
+        .modal {
+            background: var(--background-secondary, #fff);
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .modal-sm { max-width: 400px; }
+        .modal-md { max-width: 600px; }
+        .modal-lg { max-width: 800px; }
+        .modal-xl { max-width: 1000px; }
+
+        /* Modal Header */
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-light, #e5e7eb);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--background-primary, #f9fafb);
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary, #111827);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-secondary, #6b7280);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            transition: all 0.2s ease;
+        }
+        
+        .modal-close:hover {
+            background: var(--background-tertiary, #f3f4f6);
+            color: var(--text-primary, #111827);
+        }
+
+        /* Modal Body */
+        .modal-body {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            color: var(--text-primary, #111827);
+        }
+
+        /* Modal Footer */
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border-light, #e5e7eb);
+            background: var(--background-primary, #f9fafb);
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* Prevent body scroll when modal is open */
+        body.modal-open {
+            overflow: hidden;
+        }
+        
+        /* Map legacy .modal structure to overlay behavior (fix layout mid-page) */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.show { display: flex; }
+
+        .modal .modal-content {
+            background: var(--background-secondary, #fff);
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            max-width: 800px;
+            width: 90vw;
+            overflow: hidden;
+        }
+        
+        /* Page Header - Match admin portal style */
+        .page-header {
+            background: var(--background-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .page-header h1 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+        }
+        
+        .page-header p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: var(--font-size-base);
+        }
+        
+        /* Stats Overview - Match admin portal cards */
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-item {
+            background: var(--background-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+        
+        .stat-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .stat-number {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Enhanced tabs - Match admin portal style */
+        .iam-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-light);
+            margin-bottom: 1.5rem;
+            background: var(--background-primary);
+            border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .iam-tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+            position: relative;
+            font-size: var(--font-size-sm);
+        }
+        
+        .iam-tab:hover {
+            color: var(--text-primary);
+            background: var(--background-secondary);
+        }
+        
+        .iam-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+            background: var(--background-secondary);
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+            background: var(--background-primary);
+            border: 1px solid var(--border-light);
+            border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Search filters - Match admin portal style */
+        .search-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: var(--background-secondary);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-light);
+        }
+        
+        .search-filters .form-group {
+            margin-bottom: 0;
+        }
+        
+        .search-filters .form-group:last-child {
+            display: flex;
+            align-items: end;
+        }
+        
+        /* Enhanced user grid - Professional cards */
+        .user-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .user-card {
+            background: var(--background-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .user-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .user-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            justify-content: space-between;
+        }
+        
+        .user-avatar {
+            width: 3rem;
+            height: 3rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: var(--font-size-lg);
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .user-info h4 {
+            margin: 0 0 0.25rem 0;
+            color: var(--text-primary);
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+        }
+        
+        .user-role {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+            margin: 0;
+            font-weight: 500;
+        }
+        
+        .user-status {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            border-radius: var(--border-radius-sm);
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-active {
+            background: var(--success-bg);
+            color: var(--success-color);
+            border: 1px solid var(--success-border);
+        }
+        
+        .status-inactive {
+            background: var(--error-bg);
+            color: var(--error-color);
+            border: 1px solid var(--error-border);
+        }
+        
+        .status-pending {
+            background: var(--warning-bg);
+            color: var(--warning-color);
+            border: 1px solid var(--warning-border);
+        }
+        
+        .user-details {
+            margin-bottom: 0.75rem;
+        }
+
+        /* Compact meta bar to match team card permissions row */
+        .user-meta-bar {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--background-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-sm);
+            margin: 0.5rem 0 1rem 0;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .user-details p {
+            margin: 0.25rem 0;
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+            line-height: 1.5;
+        }
+        
+        .user-details strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .role-badge {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            background: var(--primary-bg);
+            color: var(--primary-color);
+            border-radius: var(--border-radius-sm);
+            font-size: var(--font-size-xs);
+            margin: 0.25rem 0.25rem 0.25rem 0;
+            font-weight: 600;
+            border: 1px solid var(--primary-border);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        
+        .user-actions .btn {
+            flex: 1;
+            min-width: 80px;
+            font-size: var(--font-size-sm);
+            padding: 0.5rem 0.75rem;
+            min-height: auto;
+            font-weight: 500;
+        }
+        
+        /* Enhanced tab content styling */
+        .tab-content .card {
+            border: none;
+            box-shadow: none;
+            background: transparent;
+        }
+        
+        .tab-content .card-header {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-lg);
+            margin-bottom: 1rem;
+            padding: 1.5rem;
+        }
+        
+        .tab-content .card-body {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-lg);
+            border-top: none;
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            padding: 1.5rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .iam-tabs {
+                flex-direction: column;
+            }
+            
+            .iam-tab {
+                border-bottom: none;
+                border-right: 3px solid transparent;
+                border-radius: 0;
+            }
+            
+            .iam-tab.active {
+                border-bottom: none;
+                border-right-color: var(--primary-color);
+            }
+            
+            .user-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-overview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .search-filters {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Admin Portal</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="credits">
+                <span>Credits: 1,247</span>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar" onclick="toggleUserMenu()">AD</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">System Administrator</div>
+                        <div class="user-status">
+                            <div class="status-dot online"></div>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-section">
+                        <div class="dropdown-section-title">Account</div>
+                        <a href="#" class="dropdown-item" onclick="showProfileModal()">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                            <span>Profile</span>
+                        </a>
+                        <a href="#" class="dropdown-item" onclick="showPreferencesModal()">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.82,11.69,4.82,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                            </svg>
+                            <span>Preferences</span>
+                        </a>
+                        <a href="#" class="dropdown-item" onclick="showSecurityModal()">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"/>
+                            </svg>
+                            <span>Security & 2FA</span>
+                        </a>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-section">
+                        <div class="dropdown-section-title">Navigation</div>
+                        <a href="../01-Main-Navigation/admin-portal.html" class="dropdown-item">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="../01-Main-Navigation/alerts.html" class="dropdown-item">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                            </svg>
+                            <span>Alerts & Notifications</span>
+                        </a>
+                        <a href="../01-Main-Navigation/system-health.html" class="dropdown-item">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                            <span>System Health</span>
+                        </a>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Exit Admin</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <div class="logo-text">
+                            <div class="logo-title">Air-Gapped AI</div>
+                            <div class="logo-subtitle">ADMIN PORTAL</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <!-- Main Navigation Section -->
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                                <a href="../01-Main-Navigation/admin-portal.html" class="nav-link">
+                                    <i class="fas fa-tachometer-alt nav-icon"></i>
+                                    <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                                <a href="../01-Main-Navigation/alerts.html" class="nav-link">
+                                    <i class="fas fa-bell nav-icon"></i>
+                                    <span>Alerts & Notifications</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                                <a href="../01-Main-Navigation/system-health.html" class="nav-link">
+                                    <i class="fas fa-heartbeat nav-icon"></i>
+                                    <span>System Health</span>
+                            </a>
+                        </li>
+                        </ul>
+                    </div>
+
+                    <!-- User & Access Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>User & Access Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                        <li class="nav-item">
+                                <a href="iam.html" class="nav-link active">
+                                    <i class="fas fa-users nav-icon"></i>
+                                    <span>Identity & Access Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="rbac-management.html" class="nav-link">
+                                    <i class="fas fa-shield-alt nav-icon"></i>
+                                    <span>RBAC Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="team-management.html" class="nav-link">
+                                    <i class="fas fa-user-friends nav-icon"></i>
+                                    <span>Team Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="super-admin-dashboard.html" class="nav-link">
+                                    <i class="fas fa-crown nav-icon"></i>
+                                    <span>Super Admin Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+                    </div>
+
+                    <!-- AI System Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>AI System Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-models.html" class="nav-link">
+                                    <i class="fas fa-brain nav-icon"></i>
+                                    <span>AI Models</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-analytics.html" class="nav-link">
+                                    <i class="fas fa-chart-line nav-icon"></i>
+                                    <span>AI Analytics</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-policies.html" class="nav-link">
+                                    <i class="fas fa-cog nav-icon"></i>
+                                    <span>AI Policies</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Compliance & Governance Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Compliance & Governance</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/compliance-dashboard.html" class="nav-link">
+                                    <i class="fas fa-clipboard-check nav-icon"></i>
+                                    <span>Compliance Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/fintrac-compliance.html" class="nav-link">
+                                    <i class="fas fa-file-invoice nav-icon"></i>
+                                    <span>FINTRAC Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/fsra-compliance.html" class="nav-link">
+                                    <i class="fas fa-balance-scale nav-icon"></i>
+                                    <span>FSRA Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/iso27001-compliance.html" class="nav-link">
+                                    <i class="fas fa-certificate nav-icon"></i>
+                                    <span>ISO 27001 Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/cis-controls.html" class="nav-link">
+                                    <i class="fas fa-lock nav-icon"></i>
+                                    <span>CIS Controls</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Policy & Document Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Policy & Document Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/policy-management.html" class="nav-link">
+                                    <i class="fas fa-file-alt nav-icon"></i>
+                                    <span>Policy Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/hr-policies.html" class="nav-link">
+                                    <i class="fas fa-user-tie nav-icon"></i>
+                                    <span>HR Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/it-policies.html" class="nav-link">
+                                    <i class="fas fa-laptop nav-icon"></i>
+                                    <span>IT Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/employment-policies.html" class="nav-link">
+                                    <i class="fas fa-briefcase nav-icon"></i>
+                                    <span>Employment Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/lending-policies.html" class="nav-link">
+                                    <i class="fas fa-hand-holding-usd nav-icon"></i>
+                                    <span>Lending Policies</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Reporting & Analytics Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Reporting & Analytics</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/board-reporting.html" class="nav-link">
+                                    <i class="fas fa-chart-bar nav-icon"></i>
+                                    <span>Board Reporting</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/custom-reports.html" class="nav-link">
+                                    <i class="fas fa-chart-pie nav-icon"></i>
+                                    <span>Custom Reports</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/package-reporting.html" class="nav-link">
+                                    <i class="fas fa-box nav-icon"></i>
+                                    <span>Package Reporting</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Data & Risk Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Data & Risk Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../07-Data-Risk-Management/data-sovereignty.html" class="nav-link">
+                                    <i class="fas fa-database nav-icon"></i>
+                                    <span>Data Sovereignty</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../07-Data-Risk-Management/third-party-risk.html" class="nav-link">
+                                    <i class="fas fa-exclamation-triangle nav-icon"></i>
+                                    <span>Third Party Risk</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Billing & Usage Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Billing & Usage</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../08-Billing-Usage/billing-usage.html" class="nav-link">
+                                    <i class="fas fa-credit-card nav-icon"></i>
+                                    <span>Billing & Usage</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Maintenance & Operations Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Maintenance & Operations</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../09-Maintenance-Operations/system-maintenance.html" class="nav-link">
+                                    <i class="fas fa-tools nav-icon"></i>
+                                    <span>System Maintenance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../09-Maintenance-Operations/backup-recovery.html" class="nav-link">
+                                    <i class="fas fa-hdd nav-icon"></i>
+                                    <span>Backup & Recovery</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Notifications & Alerts Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Notifications & Alerts</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../10-Notifications-Alerts/alert-settings.html" class="nav-link">
+                                    <i class="fas fa-cog nav-icon"></i>
+                                    <span>Alert Settings</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Customer Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Customer Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-dashboard.html" class="nav-link">
+                                    <i class="fas fa-users nav-icon"></i>
+                                    <span>Customer Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-profiles.html" class="nav-link">
+                                    <i class="fas fa-user nav-icon"></i>
+                                    <span>Customer Profiles</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-onboarding.html" class="nav-link">
+                                    <i class="fas fa-user-plus nav-icon"></i>
+                                    <span>Customer Onboarding</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-analytics.html" class="nav-link">
+                                    <i class="fas fa-chart-line nav-icon"></i>
+                                    <span>Customer Analytics</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-billing.html" class="nav-link">
+                                    <i class="fas fa-credit-card nav-icon"></i>
+                                    <span>Customer Billing</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-support.html" class="nav-link">
+                                    <i class="fas fa-headset nav-icon"></i>
+                                    <span>Customer Support</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Integrations Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Integrations</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../12-Integrations/integration-dashboard.html" class="nav-link">
+                                    <i class="fas fa-plug nav-icon"></i>
+                                    <span>Integration Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- API Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>API Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../13-API-Integrations/api-dashboard.html" class="nav-link">
+                                    <i class="fas fa-code nav-icon"></i>
+                                    <span>API Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Module Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Module Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../14-Module-Management/module-dashboard.html" class="nav-link">
+                                    <i class="fas fa-puzzle-piece nav-icon"></i>
+                                    <span>Module Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Support & Ticketing Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Support & Ticketing</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../15-Support-Ticketing/ticket-dashboard.html" class="nav-link">
+                                    <i class="fas fa-ticket-alt nav-icon"></i>
+                                    <span>Ticket Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Actions Section -->
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item">
+                                <a href="../../index.html" class="nav-link">
+                                    <i class="fas fa-external-link-alt nav-icon"></i>
+                                    <span>Exit Admin</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Identity & Access Management</h1>
+                    <p>Administer users, groups, roles, and sessions with role-based access control</p>
+                </div>
+
+                <!-- Statistics Overview -->
+                <div class="stats-overview">
+                    <div class="stat-item">
+                        <div class="stat-number">47</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">User Groups</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">14</div>
+                        <div class="stat-label">Roles</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">Active Sessions</div>
+                    </div>
+                </div>
+
+                <!-- IAM Tabs -->
+                <div class="iam-tabs">
+                    <button class="iam-tab active" onclick="showTab('users')">Users</button>
+                    <button class="iam-tab" onclick="showTab('groups')">Groups</button>
+                    <button class="iam-tab" onclick="showTab('roles')">Roles & Policies</button>
+                    <button class="iam-tab" onclick="showTab('sessions')">Sessions</button>
+                </div>
+
+                <!-- Users Tab -->
+                <div id="users" class="tab-content active">
+                    <div class="search-filters">
+                        <div class="form-group">
+                            <label class="form-label">Search Users</label>
+                            <input type="text" class="form-input" placeholder="Search by name, email, or role">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select class="form-select">
+                                <option value="">All Statuses</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="pending">Pending</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Role</label>
+                            <select class="form-select">
+                                <option value="">All Roles</option>
+                                <option value="ceo">CEO</option>
+                                <option value="ciso">CISO</option>
+                                <option value="cfo">CFO</option>
+                                <option value="teller">Teller</option>
+                                <option value="mso">MSO</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <button class="btn btn-primary" onclick="searchUsers()">Search</button>
+                        </div>
+                    </div>
+
+                    <div class="user-grid" id="userGrid">
+                        <!-- User cards will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Groups Tab -->
+                <div id="groups" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">User Groups</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Group management functionality will be implemented here.</p>
+                            <button class="btn btn-primary" onclick="openModal('createGroupModal')"><i class="fas fa-users"></i> Create New Group</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Roles Tab -->
+                <div id="roles" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Roles & Policies</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Role and policy management functionality will be implemented here.</p>
+                            <button class="btn btn-primary" onclick="openModal('createRoleModal')"><i class="fas fa-user-shield"></i> Create New Role</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sessions Tab -->
+                <div id="sessions" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Active Sessions</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Session management functionality will be implemented here.</p>
+                            <button class="btn btn-outline" onclick="openModal('sessionsModal')"><i class="fas fa-clock"></i> View Active Sessions</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="editUserModal" class="modal-overlay">
+        <div class="modal modal-md">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit User</h3>
+                <button class="modal-close" onclick="closeModal('editUserModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editUserForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="editUserName" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="editUserEmail" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Role</label>
+                        <select id="editUserRole" class="form-select" required>
+                            <option value="ceo">CEO</option>
+                            <option value="ciso">CISO</option>
+                            <option value="cfo">CFO</option>
+                            <option value="teller">Teller</option>
+                            <option value="mso">MSO</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select id="editUserStatus" class="form-select" required>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('editUserModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveUserChanges()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="viewUserModal" class="modal-overlay">
+        <div class="modal modal-md">
+            <div class="modal-header">
+                <h3 class="modal-title">User Details</h3>
+                <button class="modal-close" onclick="closeModal('viewUserModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="viewUserContent">
+                <!-- User details will be populated here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('viewUserModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="createGroupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Group</h3>
+                <button class="close" onclick="closeModal('createGroupModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createGroupForm">
+                    <div class="form-group">
+                        <label class="form-label">Group Name</label>
+                        <input type="text" id="groupName" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea id="groupDescription" class="form-input" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Group Type</label>
+                        <select id="groupType" class="form-select" required>
+                            <option value="department">Department</option>
+                            <option value="project">Project</option>
+                            <option value="role">Role-based</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('createGroupModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createGroup()">Create Group</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="createRoleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Role</h3>
+                <button class="close" onclick="closeModal('createRoleModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createRoleForm">
+                    <div class="form-group">
+                        <label class="form-label">Role Name</label>
+                        <input type="text" id="roleName" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea id="roleDescription" class="form-input" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Permissions</label>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; max-height: 200px; overflow-y: auto; border: 1px solid var(--border-light); padding: 1rem; border-radius: var(--border-radius-sm);">
+                            <label><input type="checkbox" value="read_users"> Read Users</label>
+                            <label><input type="checkbox" value="write_users"> Write Users</label>
+                            <label><input type="checkbox" value="delete_users"> Delete Users</label>
+                            <label><input type="checkbox" value="manage_roles"> Manage Roles</label>
+                            <label><input type="checkbox" value="view_analytics"> View Analytics</label>
+                            <label><input type="checkbox" value="manage_system"> Manage System</label>
+                            <label><input type="checkbox" value="view_logs"> View Logs</label>
+                            <label><input type="checkbox" value="manage_billing"> Manage Billing</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('createRoleModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createRole()">Create Role</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sessionsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Active Sessions</h3>
+                <button class="close" onclick="closeModal('sessionsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="sessionsList">
+                    <!-- Sessions will be populated here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-warning" onclick="terminateAllSessions()">Terminate All Sessions</button>
+                <button class="btn btn-secondary" onclick="closeModal('sessionsModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Sample user data
+        const users = [
+            {
+                id: 1,
+                name: 'John Smith',
+                email: 'john.smith@creditunion.com',
+                role: 'CEO',
+                status: 'active',
+                lastLogin: '2024-01-15 09:30',
+                avatar: 'JS'
+            },
+            {
+                id: 2,
+                name: 'Sarah Johnson',
+                email: 'sarah.johnson@creditunion.com',
+                role: 'CISO',
+                status: 'active',
+                lastLogin: '2024-01-15 08:45',
+                avatar: 'SJ'
+            },
+            {
+                id: 3,
+                name: 'Mike Davis',
+                email: 'mike.davis@creditunion.com',
+                role: 'CFO',
+                status: 'active',
+                lastLogin: '2024-01-15 07:15',
+                avatar: 'MD'
+            },
+            {
+                id: 4,
+                name: 'Lisa Wilson',
+                email: 'lisa.wilson@creditunion.com',
+                role: 'Teller',
+                status: 'active',
+                lastLogin: '2024-01-15 09:00',
+                avatar: 'LW'
+            },
+            {
+                id: 5,
+                name: 'Tom Brown',
+                email: 'tom.brown@creditunion.com',
+                role: 'MSO',
+                status: 'inactive',
+                lastLogin: '2024-01-10 16:30',
+                avatar: 'TB'
+            },
+            {
+                id: 6,
+                name: 'Emma Garcia',
+                email: 'emma.garcia@creditunion.com',
+                role: 'Teller',
+                status: 'pending',
+                lastLogin: 'Never',
+                avatar: 'EG'
+            }
+        ];
+
+        // Initialize IAM Page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderUsers();
+        });
+
+        // Show Tab
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.iam-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to selected tab
+            event.target.classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Render Users
+        function renderUsers() {
+            const userGrid = document.getElementById('userGrid');
+            userGrid.innerHTML = '';
+            
+            users.forEach(user => {
+                const userCard = createUserCard(user);
+                userGrid.appendChild(userCard);
+            });
+        }
+
+        // Create User Card
+        function createUserCard(user) {
+            const userDiv = document.createElement('div');
+            userDiv.className = 'user-card';
+            
+            const statusClass = `status-${user.status}`;
+            const statusText = user.status.charAt(0).toUpperCase() + user.status.slice(1);
+            
+            userDiv.innerHTML = `
+                <div class="user-header">
+                    <div style="display:flex; align-items:center; gap:1rem;">
+                        <div class="user-avatar">${user.avatar}</div>
+                        <div class="user-info">
+                            <h4>${user.name}</h4>
+                            <p class="user-role">${user.role}</p>
+                        </div>
+                    </div>
+                    <div class="user-status ${statusClass}">${statusText}</div>
+                </div>
+                <div class="user-details"></div>
+                <div class="user-meta-bar">
+                    <div class="meta-item"><i class="fas fa-envelope"></i> ${user.email}</div>
+                    <div class="meta-item"><i class="fas fa-clock"></i> Last Login: ${user.lastLogin}</div>
+                </div>
+                <div class="role-badge">${user.role}</div>
+                <div class="user-actions">
+                    <button class="btn btn-outline btn-small" onclick="editUser(${user.id})"><i class="fas fa-edit"></i> Edit</button>
+                    <button class="btn btn-outline btn-small" onclick="viewUser(${user.id})"><i class="fas fa-eye"></i> View</button>
+                    ${user.status === 'active' ? 
+                        `<button class=\"btn btn-outline btn-small\" onclick=\"deactivateUser(${user.id})\"><i class=\"fas fa-ban\"></i> Deactivate</button>` :
+                        `<button class=\"btn btn-outline btn-small\" onclick=\"activateUser(${user.id})\"><i class=\"fas fa-check\"></i> Activate</button>`
+                    }
+                    <button class="btn btn-danger btn-small" onclick="deleteUser(${user.id})"><i class="fas fa-trash"></i> Delete</button>
+                </div>
+            `;
+            
+            return userDiv;
+        }
+
+        // Global variables
+        let currentEditingUserId = null;
+        let filteredUsers = [...users];
+
+        // Modal Functions
+        let currentModal = null;
+
+        function openModal(modalId) {
+            // Close any open modal first
+            if (currentModal) {
+                closeModal();
+            }
+            
+            const modal = document.getElementById(modalId);
+            
+            if (!modal) {
+                console.error('Modal not found:', modalId);
+                return;
+            }
+            
+            // Show modal
+            modal.classList.add('show');
+            currentModal = modalId;
+            
+            // Prevent body scroll
+                document.body.classList.add('modal-open');
+                
+                // Populate sessions if it's the sessions modal
+                if (modalId === 'sessionsModal') {
+                    populateSessions();
+            }
+        }
+
+        function closeModal(modalId = null) {
+            const modal = modalId ? document.getElementById(modalId) : document.querySelector('.modal-overlay.show');
+            
+            if (modal) {
+                modal.classList.remove('show');
+            }
+            
+            currentModal = null;
+                document.body.classList.remove('modal-open');
+            }
+
+        // ESC key to close
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && currentModal) {
+                closeModal();
+        }
+        });
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal();
+            }
+        });
+
+        // User Actions
+        function editUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                currentEditingUserId = userId;
+                document.getElementById('editUserName').value = user.name;
+                document.getElementById('editUserEmail').value = user.email;
+                document.getElementById('editUserRole').value = user.role.toLowerCase();
+                document.getElementById('editUserStatus').value = user.status;
+                openModal('editUserModal');
+            }
+        }
+
+        function viewUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                const content = document.getElementById('viewUserContent');
+                content.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <div style="width: 4rem; height: 4rem; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.5rem;">${user.avatar}</div>
+                        <div>
+                            <h3 style="margin: 0 0 0.5rem 0; color: var(--text-primary);">${user.name}</h3>
+                            <p style="margin: 0 0 0.5rem 0; color: var(--text-secondary);">${user.role}</p>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span class="status-dot ${user.status === 'active' ? 'online' : 'offline'}"></span>
+                                <span style="color: var(--${user.status === 'active' ? 'success' : 'error'}-color); font-size: 0.875rem; font-weight: 500;">${user.status.charAt(0).toUpperCase() + user.status.slice(1)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="padding: 1rem; background: var(--background-secondary); border-radius: var(--border-radius-sm); border: 1px solid var(--border-light);">
+                            <h4 style="margin: 0 0 0.5rem 0; color: var(--text-primary); font-size: 0.875rem;">Email</h4>
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.875rem;">${user.email}</p>
+                        </div>
+                        <div style="padding: 1rem; background: var(--background-secondary); border-radius: var(--border-radius-sm); border: 1px solid var(--border-light);">
+                            <h4 style="margin: 0 0 0.5rem 0; color: var(--text-primary); font-size: 0.875rem;">Last Login</h4>
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.875rem;">${user.lastLogin}</p>
+                        </div>
+                    </div>
+                    <div style="padding: 1rem; background: var(--background-secondary); border-radius: var(--border-radius-sm); border: 1px solid var(--border-light);">
+                        <h4 style="margin: 0 0 0.5rem 0; color: var(--text-primary); font-size: 0.875rem;">User ID</h4>
+                        <p style="margin: 0; color: var(--text-secondary); font-size: 0.875rem; font-family: monospace;">${user.id}</p>
+                    </div>
+                `;
+                openModal('viewUserModal');
+            }
+        }
+
+        function activateUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.status = 'active';
+                user.lastLogin = new Date().toLocaleString();
+                renderUsers();
+                showNotification(`User ${user.name} has been activated`, 'success');
+            }
+        }
+
+        function deactivateUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.status = 'inactive';
+                renderUsers();
+                showNotification(`User ${user.name} has been deactivated`, 'warning');
+            }
+        }
+
+        function deleteUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user && confirm(`Are you sure you want to delete user ${user.name}? This action cannot be undone.`)) {
+                const index = users.findIndex(u => u.id === userId);
+                if (index > -1) {
+                    users.splice(index, 1);
+                    renderUsers();
+                    showNotification(`User ${user.name} has been deleted`, 'success');
+                }
+            }
+        }
+
+        function saveUserChanges() {
+            if (currentEditingUserId) {
+                const user = users.find(u => u.id === currentEditingUserId);
+                if (user) {
+                    user.name = document.getElementById('editUserName').value;
+                    user.email = document.getElementById('editUserEmail').value;
+                    user.role = document.getElementById('editUserRole').value.toUpperCase();
+                    user.status = document.getElementById('editUserStatus').value;
+                    
+                    // Update avatar initials
+                    const nameParts = user.name.split(' ');
+                    user.avatar = nameParts.map(part => part.charAt(0)).join('').toUpperCase();
+                    
+                    renderUsers();
+                    showNotification(`User ${user.name} has been updated`, 'success');
+                    closeModal('editUserModal');
+                    currentEditingUserId = null;
+                }
+            }
+        }
+
+        function searchUsers() {
+            const searchTerm = document.querySelector('input[placeholder="Search by name, email, or role"]').value.toLowerCase();
+            const statusFilter = document.querySelector('select').value;
+            const roleFilter = document.querySelectorAll('select')[1].value;
+            
+            filteredUsers = users.filter(user => {
+                const matchesSearch = user.name.toLowerCase().includes(searchTerm) || 
+                                    user.email.toLowerCase().includes(searchTerm) || 
+                                    user.role.toLowerCase().includes(searchTerm);
+                const matchesStatus = !statusFilter || user.status === statusFilter;
+                const matchesRole = !roleFilter || user.role.toLowerCase() === roleFilter;
+                
+                return matchesSearch && matchesStatus && matchesRole;
+            });
+            
+            renderFilteredUsers();
+            showNotification(`Found ${filteredUsers.length} users matching your criteria`, 'info');
+        }
+
+        function renderFilteredUsers() {
+            const userGrid = document.getElementById('userGrid');
+            userGrid.innerHTML = '';
+            
+            filteredUsers.forEach(user => {
+                const userCard = createUserCard(user);
+                userGrid.appendChild(userCard);
+            });
+        }
+
+        function createGroup() {
+            const name = document.getElementById('groupName').value;
+            const description = document.getElementById('groupDescription').value;
+            const type = document.getElementById('groupType').value;
+            
+            if (name) {
+                showNotification(`Group "${name}" has been created successfully`, 'success');
+                closeModal('createGroupModal');
+                
+                // Reset form
+                document.getElementById('createGroupForm').reset();
+            }
+        }
+
+        function createRole() {
+            const name = document.getElementById('roleName').value;
+            const description = document.getElementById('roleDescription').value;
+            const permissions = Array.from(document.querySelectorAll('#createRoleForm input[type="checkbox"]:checked'))
+                                   .map(cb => cb.value);
+            
+            if (name) {
+                showNotification(`Role "${name}" has been created with ${permissions.length} permissions`, 'success');
+                closeModal('createRoleModal');
+                
+                // Reset form
+                document.getElementById('createRoleForm').reset();
+            }
+        }
+
+        function populateSessions() {
+            const sessionsList = document.getElementById('sessionsList');
+            const sampleSessions = [
+                { id: 1, user: 'John Smith', ip: '192.168.1.100', location: 'New York, NY', loginTime: '2024-01-15 09:30:00', device: 'Chrome on Windows' },
+                { id: 2, user: 'Sarah Johnson', ip: '192.168.1.101', location: 'Los Angeles, CA', loginTime: '2024-01-15 08:45:00', device: 'Safari on macOS' },
+                { id: 3, user: 'Mike Davis', ip: '192.168.1.102', location: 'Chicago, IL', loginTime: '2024-01-15 07:15:00', device: 'Firefox on Linux' },
+                { id: 4, user: 'Lisa Wilson', ip: '192.168.1.103', location: 'Miami, FL', loginTime: '2024-01-15 09:00:00', device: 'Chrome on Android' }
+            ];
+            
+            sessionsList.innerHTML = sampleSessions.map(session => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid var(--border-light); border-radius: var(--border-radius-sm); margin-bottom: 0.5rem; background: var(--background-secondary);">
+                    <div>
+                        <h4 style="margin: 0 0 0.25rem 0; color: var(--text-primary); font-size: 0.875rem;">${session.user}</h4>
+                        <p style="margin: 0 0 0.25rem 0; color: var(--text-secondary); font-size: 0.75rem;">${session.ip} • ${session.location}</p>
+                        <p style="margin: 0; color: var(--text-secondary); font-size: 0.75rem;">${session.device} • ${session.loginTime}</p>
+                    </div>
+                    <button class="btn btn-error btn-sm" onclick="terminateSession(${session.id})">Terminate</button>
+                </div>
+            `).join('');
+        }
+
+        function terminateSession(sessionId) {
+            if (confirm('Are you sure you want to terminate this session?')) {
+                showNotification(`Session ${sessionId} has been terminated`, 'warning');
+                populateSessions(); // Refresh the list
+            }
+        }
+
+        function terminateAllSessions() {
+            if (confirm('Are you sure you want to terminate ALL active sessions? This will log out all users.')) {
+                showNotification('All active sessions have been terminated', 'warning');
+                closeModal('sessionsModal');
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                border-radius: var(--border-radius-sm);
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                max-width: 400px;
+                box-shadow: var(--shadow-lg);
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            `;
+            
+            // Set background color based on type
+            const colors = {
+                success: '#10b981',
+                error: '#ef4444',
+                warning: '#f59e0b',
+                info: '#3b82f6'
+            };
+            notification.style.backgroundColor = colors[type] || colors.info;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Profile Modal Functions
+        function showProfileModal() {
+            showNotification('Profile modal opened', 'info');
+        }
+
+        function showPreferencesModal() {
+            showNotification('Preferences modal opened', 'info');
+        }
+
+        function showSecurityModal() {
+            showNotification('Security modal opened', 'info');
+        }
+    </script>
+    
+    <!-- Expandable Sidebar JavaScript -->
+    <script src="../expandable-sidebar.js"></script>
+</body>
+</html>

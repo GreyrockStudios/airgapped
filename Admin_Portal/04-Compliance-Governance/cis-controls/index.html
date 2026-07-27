@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIS Controls v8 - Detailed Management | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    
+    <style>
+        .controls-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .control-overview-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .control-overview-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .control-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .control-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+        
+        .control-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-primary);
+        }
+        
+        .control-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 0.5rem 0 1rem 0;
+            line-height: 1.4;
+        }
+        
+        .implementation-group {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .ig1 { background: var(--success-color); color: white; }
+        .ig2 { background: var(--warning-color); color: white; }
+        .ig3 { background: var(--info-color); color: white; }
+        
+        .safeguards-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .safeguards-count {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .compliance-score {
+            font-weight: 600;
+            color: var(--success-color);
+        }
+        
+        .control-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-control {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-secondary { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .page-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .implementation-groups {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .ig-overview-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .ig-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .ig-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        
+        .ig-progress {
+            width: 100%;
+            height: 8px;
+            background: var(--background-tertiary);
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .ig-progress-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .ig1-bar { background: var(--success-color); width: 100%; }
+        .ig2-bar { background: var(--warning-color); width: 85%; }
+        .ig3-bar { background: var(--info-color); width: 75%; }
+        
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-quick {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - CIS Controls v8</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">CIS CONTROLS</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="../compliance-dashboard.html" class="nav-link">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../cis-controls.html" class="nav-link">
+                                <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>CIS Controls v8</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="fas fa-list nav-icon"></i>
+                                <span>Detailed Controls</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="../admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../cis-controls.html" class="breadcrumb-link">CIS Controls v8</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Detailed Controls</span>
+                    </div>
+                </nav>
+
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">CIS Controls v8 - Detailed Management</h1>
+                    <p class="page-description">Comprehensive management interface for all 18 CIS Controls v8.1 with detailed compliance tracking, policy management, and assessment tools for each control.</p>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="btn-quick btn-primary" onclick="runAllAssessments()">
+                        <i class="fas fa-clipboard-check"></i>
+                        Run All Assessments
+                    </button>
+                    <button class="btn-quick btn-secondary" onclick="generateComplianceReport()">
+                        <i class="fas fa-file-export"></i>
+                        Generate Compliance Report
+                    </button>
+                    <button class="btn-quick btn-secondary" onclick="viewGapAnalysis()">
+                        <i class="fas fa-chart-line"></i>
+                        View Gap Analysis
+                    </button>
+                </div>
+
+                <!-- Implementation Groups Overview -->
+                <div class="implementation-groups">
+                    <div class="ig-overview-card">
+                        <h3 class="ig-title">IG1 - Basic Cyber Hygiene</h3>
+                        <p class="ig-description">Essential cybersecurity controls that provide basic protection against common threats</p>
+                        <div class="ig-progress">
+                            <div class="ig-progress-bar ig1-bar"></div>
+                        </div>
+                        <div class="compliance-score">100% Complete</div>
+                        <div class="safeguards-count">56 Safeguards</div>
+                    </div>
+                    <div class="ig-overview-card">
+                        <h3 class="ig-title">IG2 - Enhanced Controls</h3>
+                        <p class="ig-description">Additional controls for organizations with more mature cybersecurity programs</p>
+                        <div class="ig-progress">
+                            <div class="ig-progress-bar ig2-bar"></div>
+                        </div>
+                        <div class="compliance-score">85% Complete</div>
+                        <div class="safeguards-count">Additional Safeguards</div>
+                    </div>
+                    <div class="ig-overview-card">
+                        <h3 class="ig-title">IG3 - Comprehensive</h3>
+                        <p class="ig-description">Advanced controls for organizations with sophisticated cybersecurity needs</p>
+                        <div class="ig-progress">
+                            <div class="ig-progress-bar ig3-bar"></div>
+                        </div>
+                        <div class="compliance-score">75% Complete</div>
+                        <div class="safeguards-count">All Controls</div>
+                    </div>
+                </div>
+
+                <!-- Controls Overview -->
+                <div class="controls-overview">
+                    <!-- Control 1 -->
+                    <div class="control-overview-card" onclick="navigateToControl(1)">
+                        <div class="control-header">
+                            <div class="control-number">01</div>
+                            <div>
+                                <h3 class="control-title">Inventory and Control of Enterprise Assets</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Actively manage all enterprise assets to ensure only authorized devices are given access.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">5 Safeguards</span>
+                            <span class="compliance-score">100%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(1)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(1)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 2 -->
+                    <div class="control-overview-card" onclick="navigateToControl(2)">
+                        <div class="control-header">
+                            <div class="control-number">02</div>
+                            <div>
+                                <h3 class="control-title">Inventory and Control of Software Assets</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Actively manage all software on the network so that only authorized software is installed.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">7 Safeguards</span>
+                            <span class="compliance-score">71%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(2)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(2)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 3 -->
+                    <div class="control-overview-card" onclick="navigateToControl(3)">
+                        <div class="control-header">
+                            <div class="control-number">03</div>
+                            <div>
+                                <h3 class="control-title">Data Protection</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Develop processes and technical controls to identify, classify, securely handle, retain, and dispose of data.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">14 Safeguards</span>
+                            <span class="compliance-score">86%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(3)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(3)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 4 -->
+                    <div class="control-overview-card" onclick="navigateToControl(4)">
+                        <div class="control-header">
+                            <div class="control-number">04</div>
+                            <div>
+                                <h3 class="control-title">Secure Configuration of Enterprise Assets and Software</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Establish and maintain the secure configuration of enterprise assets and software.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">12 Safeguards</span>
+                            <span class="compliance-score">92%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(4)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(4)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 5 -->
+                    <div class="control-overview-card" onclick="navigateToControl(5)">
+                        <div class="control-header">
+                            <div class="control-number">05</div>
+                            <div>
+                                <h3 class="control-title">Account Management</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Use processes and tools to assign and manage authorization to credentials for user accounts.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">6 Safeguards</span>
+                            <span class="compliance-score">100%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(5)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(5)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 6 -->
+                    <div class="control-overview-card" onclick="navigateToControl(6)">
+                        <div class="control-header">
+                            <div class="control-number">06</div>
+                            <div>
+                                <h3 class="control-title">Access Control Management</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Use processes and tools to create, assign, manage, and revoke access credentials and privileges.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">8 Safeguards</span>
+                            <span class="compliance-score">88%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(6)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(6)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 7 -->
+                    <div class="control-overview-card" onclick="navigateToControl(7)">
+                        <div class="control-header">
+                            <div class="control-number">07</div>
+                            <div>
+                                <h3 class="control-title">Continuous Vulnerability Management</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Develop a plan to continuously assess and track vulnerabilities on all enterprise assets.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">7 Safeguards</span>
+                            <span class="compliance-score">86%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(7)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(7)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 8 -->
+                    <div class="control-overview-card" onclick="navigateToControl(8)">
+                        <div class="control-header">
+                            <div class="control-number">08</div>
+                            <div>
+                                <h3 class="control-title">Audit Log Management</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Collect, alert, review, and retain audit logs of events that could help detect, understand, or recover from an attack.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">12 Safeguards</span>
+                            <span class="compliance-score">92%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(8)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(8)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 9 -->
+                    <div class="control-overview-card" onclick="navigateToControl(9)">
+                        <div class="control-header">
+                            <div class="control-number">09</div>
+                            <div>
+                                <h3 class="control-title">Email and Web Browser Protections</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Improve protections and detections of threats from email and web vectors.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">7 Safeguards</span>
+                            <span class="compliance-score">100%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(9)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(9)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 10 -->
+                    <div class="control-overview-card" onclick="navigateToControl(10)">
+                        <div class="control-header">
+                            <div class="control-number">10</div>
+                            <div>
+                                <h3 class="control-title">Malware Defenses</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Prevent or control the installation, spread, and execution of malicious applications, code, or scripts.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">7 Safeguards</span>
+                            <span class="compliance-score">100%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(10)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(10)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 11 -->
+                    <div class="control-overview-card" onclick="navigateToControl(11)">
+                        <div class="control-header">
+                            <div class="control-number">11</div>
+                            <div>
+                                <h3 class="control-title">Data Recovery</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Establish and maintain data recovery practices sufficient to restore in-scope enterprise assets.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">5 Safeguards</span>
+                            <span class="compliance-score">100%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(11)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(11)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 12 -->
+                    <div class="control-overview-card" onclick="navigateToControl(12)">
+                        <div class="control-header">
+                            <div class="control-number">12</div>
+                            <div>
+                                <h3 class="control-title">Network Infrastructure Management</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Establish, implement, and actively manage network devices to prevent attackers from exploiting vulnerable network services.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">8 Safeguards</span>
+                            <span class="compliance-score">75%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(12)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(12)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 13 -->
+                    <div class="control-overview-card" onclick="navigateToControl(13)">
+                        <div class="control-header">
+                            <div class="control-number">13</div>
+                            <div>
+                                <h3 class="control-title">Network Monitoring and Defense</h3>
+                                <span class="implementation-group ig2">IG2</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Operate processes and tooling to establish and maintain comprehensive network monitoring and defense.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">11 Safeguards</span>
+                            <span class="compliance-score">82%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(13)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(13)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 14 -->
+                    <div class="control-overview-card" onclick="navigateToControl(14)">
+                        <div class="control-header">
+                            <div class="control-number">14</div>
+                            <div>
+                                <h3 class="control-title">Security Awareness and Skills Training</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Establish and maintain a security awareness program to influence behavior among the workforce.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">9 Safeguards</span>
+                            <span class="compliance-score">89%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(14)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(14)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 15 -->
+                    <div class="control-overview-card" onclick="navigateToControl(15)">
+                        <div class="control-header">
+                            <div class="control-number">15</div>
+                            <div>
+                                <h3 class="control-title">Service Provider Management</h3>
+                                <span class="implementation-group ig2">IG2</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Develop a process to evaluate service providers who hold sensitive data or are responsible for critical IT platforms.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">7 Safeguards</span>
+                            <span class="compliance-score">57%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(15)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(15)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 16 -->
+                    <div class="control-overview-card" onclick="navigateToControl(16)">
+                        <div class="control-header">
+                            <div class="control-number">16</div>
+                            <div>
+                                <h3 class="control-title">Application Software Security</h3>
+                                <span class="implementation-group ig2">IG2</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Manage the security life cycle of in-house developed, hosted, or acquired software.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">14 Safeguards</span>
+                            <span class="compliance-score">71%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(16)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(16)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 17 -->
+                    <div class="control-overview-card" onclick="navigateToControl(17)">
+                        <div class="control-header">
+                            <div class="control-number">17</div>
+                            <div>
+                                <h3 class="control-title">Incident Response Management</h3>
+                                <span class="implementation-group ig1">IG1</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Establish a program to develop and maintain an incident response capability.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">9 Safeguards</span>
+                            <span class="compliance-score">78%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(17)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(17)">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 18 -->
+                    <div class="control-overview-card" onclick="navigateToControl(18)">
+                        <div class="control-header">
+                            <div class="control-number">18</div>
+                            <div>
+                                <h3 class="control-title">Penetration Testing</h3>
+                                <span class="implementation-group ig3">IG3</span>
+                            </div>
+                        </div>
+                        <p class="control-description">Test the effectiveness and resiliency of enterprise assets through identifying and exploiting weaknesses in controls.</p>
+                        <div class="safeguards-summary">
+                            <span class="safeguards-count">5 Safeguards</span>
+                            <span class="compliance-score">60%</span>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn-control btn-primary" onclick="event.stopPropagation(); navigateToControl(18)">View Details</button>
+                            <button class="btn-control btn-secondary" onclick="event.stopPropagation(); runControlAssessment(18)">Assess</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Navigation Functions
+        function navigateToControl(controlNumber) {
+            const controlPages = {
+                1: 'control-01-asset-inventory.html',
+                2: 'control-02-software-inventory.html',
+                3: 'control-03-data-protection.html',
+                4: 'control-04-secure-configuration.html',
+                5: 'control-05-account-management.html',
+                6: 'control-06-access-control.html',
+                7: 'control-07-vulnerability-management.html',
+                8: 'control-08-audit-logs.html',
+                9: 'control-09-email-web-protection.html',
+                10: 'control-10-malware-defenses.html',
+                11: 'control-11-data-recovery.html',
+                12: 'control-12-network-infrastructure.html',
+                13: 'control-13-network-monitoring.html',
+                14: 'control-14-security-awareness.html',
+                15: 'control-15-service-provider.html',
+                16: 'control-16-application-security.html',
+                17: 'control-17-incident-response.html',
+                18: 'control-18-penetration-testing.html'
+            };
+            
+            const pagePath = controlPages[controlNumber];
+            if (pagePath) {
+                window.location.href = pagePath;
+            } else {
+                showNotification(`Control ${controlNumber} details page not yet implemented`, 'warning');
+            }
+        }
+
+        function runControlAssessment(controlNumber) {
+            showNotification(`Running assessment for CIS Control ${controlNumber}`, 'info');
+        }
+
+        // Quick Actions
+        function runAllAssessments() {
+            showNotification('Running comprehensive assessment for all CIS Controls', 'info');
+        }
+
+        function generateComplianceReport() {
+            showNotification('Generating comprehensive compliance report', 'info');
+        }
+
+        function viewGapAnalysis() {
+            showNotification('Opening gap analysis dashboard', 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

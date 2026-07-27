@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Classification Procedures | CIS Control 3 | Air-Gapped AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <style>
+        .policy-container { max-width: 800px; margin: 0 auto; padding: 2rem; background: var(--background-primary); color: var(--text-primary); }
+        .policy-header { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid var(--primary-color); }
+        .policy-title { font-size: 2.5rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem; }
+        .policy-subtitle { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 1rem; }
+        .policy-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .meta-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); }
+        .meta-item i { color: var(--primary-color); }
+        .policy-section { margin-bottom: 2.5rem; }
+        .section-title { font-size: 1.5rem; font-weight: 600; color: var(--primary-color); margin-bottom: 1rem; border-left: 4px solid var(--primary-color); padding-left: 1rem; }
+        .section-content { line-height: 1.6; color: var(--text-primary); }
+        .section-content p { margin-bottom: 1rem; }
+        .section-content ul, .section-content ol { margin-bottom: 1rem; padding-left: 2rem; }
+        .section-content li { margin-bottom: 0.5rem; }
+        .highlight-box { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+        .highlight-box h4 { color: var(--primary-color); margin-bottom: 1rem; }
+        .cis-control-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+        .cis-tag { background: var(--primary-color); color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .procedure-step { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+        .step-number { display: inline-block; background: var(--primary-color); color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; font-weight: 600; margin-right: 1rem; }
+        .step-title { font-weight: 600; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .classification-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .classification-table th, .classification-table td { border: 1px solid var(--border-color); padding: 0.75rem; text-align: left; }
+        .classification-table th { background: var(--background-secondary); font-weight: 600; color: var(--primary-color); }
+        .classification-level { padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .level-public { background: var(--success-color); color: white; }
+        .level-internal { background: var(--info-color); color: white; }
+        .level-confidential { background: var(--warning-color); color: white; }
+        .level-restricted { background: var(--danger-color); color: white; }
+    </style>
+</head>
+<body>
+    <div class="policy-container">
+        <!-- Policy Header -->
+        <div class="policy-header">
+            <h1 class="policy-title">Data Classification Procedures</h1>
+            <p class="policy-subtitle">Step-by-step procedures for classifying and protecting enterprise data assets</p>
+            <div class="policy-meta">
+                <div class="meta-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Version 1.1</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Last Updated: March 15, 2024</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-user"></i>
+                    <span>Author: Security Team</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CIS Control 3</span>
+                </div>
+            </div>
+            <div class="cis-control-tags">
+                <span class="cis-tag">3.1</span>
+                <span class="cis-tag">3.2</span>
+            </div>
+        </div>
+
+        <!-- Purpose -->
+        <div class="policy-section">
+            <h2 class="section-title">Purpose</h2>
+            <div class="section-content">
+                <p>These procedures provide detailed step-by-step instructions for classifying enterprise data assets according to their sensitivity and business impact. The procedures ensure consistent application of data classification standards and appropriate protection measures for each classification level.</p>
+                <p>These procedures support CIS Control 3.1 (Establish and Maintain a Data Management Process) and 3.2 (Establish and Maintain a Data Recovery Process) requirements.</p>
+            </div>
+        </div>
+
+        <!-- Scope -->
+        <div class="policy-section">
+            <h2 class="section-title">Scope</h2>
+            <div class="section-content">
+                <p>These procedures apply to all data assets within the organization, including:</p>
+                <ul>
+                    <li>Structured data (databases, spreadsheets, etc.)</li>
+                    <li>Unstructured data (documents, emails, images, etc.)</li>
+                    <li>Data in transit across networks</li>
+                    <li>Data stored on physical media</li>
+                    <li>Data processed by third-party systems</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Data Classification Levels -->
+        <div class="policy-section">
+            <h2 class="section-title">Data Classification Levels</h2>
+            <div class="section-content">
+                <table class="classification-table">
+                    <thead>
+                        <tr>
+                            <th>Classification Level</th>
+                            <th>Description</th>
+                            <th>Examples</th>
+                            <th>Protection Requirements</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="classification-level level-public">Public</span></td>
+                            <td>Information that can be freely shared with the public</td>
+                            <td>Marketing materials, public announcements, general company information</td>
+                            <td>Basic access controls, no encryption required</td>
+                        </tr>
+                        <tr>
+                            <td><span class="classification-level level-internal">Internal</span></td>
+                            <td>Information intended for internal use only</td>
+                            <td>Internal procedures, organizational charts, non-sensitive business documents</td>
+                            <td>Access controls, basic encryption recommended</td>
+                        </tr>
+                        <tr>
+                            <td><span class="classification-level level-confidential">Confidential</span></td>
+                            <td>Information that could cause harm if disclosed</td>
+                            <td>Financial records, customer data, proprietary business information</td>
+                            <td>Strong access controls, encryption required, audit logging</td>
+                        </tr>
+                        <tr>
+                            <td><span class="classification-level level-restricted">Restricted</span></td>
+                            <td>Information requiring highest level of protection</td>
+                            <td>PII, health records, trade secrets, regulatory data</td>
+                            <td>Strict access controls, strong encryption, multi-factor authentication</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Classification Procedures -->
+        <div class="policy-section">
+            <h2 class="section-title">Data Classification Procedures</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Data Discovery and Inventory
+                    </div>
+                    <p>Identify and catalog all data assets within the organization:</p>
+                    <ul>
+                        <li>Conduct automated scans of network storage systems</li>
+                        <li>Inventory databases and data repositories</li>
+                        <li>Identify data stored on endpoints and mobile devices</li>
+                        <li>Document data sources and data flows</li>
+                        <li>Create a comprehensive data inventory</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Initial Classification Assessment
+                    </div>
+                    <p>Perform initial classification of discovered data assets:</p>
+                    <ul>
+                        <li>Review data content and context</li>
+                        <li>Identify data owners and stakeholders</li>
+                        <li>Assess potential business impact of disclosure</li>
+                        <li>Consider regulatory and compliance requirements</li>
+                        <li>Apply initial classification labels</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Data Owner Review and Approval
+                    </div>
+                    <p>Obtain formal approval from data owners:</p>
+                    <ul>
+                        <li>Present classification recommendations to data owners</li>
+                        <li>Document rationale for classification decisions</li>
+                        <li>Obtain written approval for classification levels</li>
+                        <li>Address any disputes or concerns</li>
+                        <li>Update classification records with approvals</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Classification Labeling and Tagging
+                    </div>
+                    <p>Apply appropriate classification labels and tags:</p>
+                    <ul>
+                        <li>Apply visual classification labels to documents</li>
+                        <li>Implement metadata tagging for digital assets</li>
+                        <li>Configure automated classification tools</li>
+                        <li>Ensure labels are visible and persistent</li>
+                        <li>Document labeling procedures and standards</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">5</span>
+                        Protection Implementation
+                    </div>
+                    <p>Implement appropriate protection measures based on classification:</p>
+                    <ul>
+                        <li>Configure access controls and permissions</li>
+                        <li>Implement encryption for sensitive data</li>
+                        <li>Set up monitoring and audit logging</li>
+                        <li>Apply data loss prevention (DLP) policies</li>
+                        <li>Configure backup and recovery procedures</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">6</span>
+                        Ongoing Monitoring and Review
+                    </div>
+                    <p>Establish ongoing monitoring and review processes:</p>
+                    <ul>
+                        <li>Monitor data access and usage patterns</li>
+                        <li>Conduct regular classification reviews</li>
+                        <li>Update classifications as data sensitivity changes</li>
+                        <li>Validate protection measures effectiveness</li>
+                        <li>Document and report on classification compliance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Classification Criteria -->
+        <div class="policy-section">
+            <h2 class="section-title">Classification Criteria</h2>
+            <div class="section-content">
+                <h3>Business Impact Assessment</h3>
+                <p>Consider the following factors when classifying data:</p>
+                <ul>
+                    <li><strong>Financial Impact:</strong> Potential financial loss from data disclosure</li>
+                    <li><strong>Reputational Impact:</strong> Damage to organizational reputation</li>
+                    <li><strong>Operational Impact:</strong> Disruption to business operations</li>
+                    <li><strong>Legal Impact:</strong> Regulatory penalties and legal consequences</li>
+                    <li><strong>Competitive Impact:</strong> Loss of competitive advantage</li>
+                </ul>
+
+                <h3>Regulatory and Compliance Requirements</h3>
+                <p>Consider applicable regulations and compliance requirements:</p>
+                <ul>
+                    <li>GDPR (General Data Protection Regulation)</li>
+                    <li>CCPA (California Consumer Privacy Act)</li>
+                    <li>HIPAA (Health Insurance Portability and Accountability Act)</li>
+                    <li>SOX (Sarbanes-Oxley Act)</li>
+                    <li>Industry-specific regulations</li>
+                </ul>
+
+                <h3>Data Sensitivity Indicators</h3>
+                <p>Look for the following indicators of data sensitivity:</p>
+                <ul>
+                    <li>Personal identifiable information (PII)</li>
+                    <li>Financial account numbers and payment information</li>
+                    <li>Health and medical information</li>
+                    <li>Intellectual property and trade secrets</li>
+                    <li>Authentication credentials and access codes</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tools and Technologies -->
+        <div class="policy-section">
+            <h2 class="section-title">Tools and Technologies</h2>
+            <div class="section-content">
+                <h3>Automated Classification Tools</h3>
+                <ul>
+                    <li>Microsoft Information Protection (MIP)</li>
+                    <li>Symantec Data Loss Prevention (DLP)</li>
+                    <li>Forcepoint DLP</li>
+                    <li>McAfee Total Protection for Data Loss Prevention</li>
+                    <li>Custom classification scripts and tools</li>
+                </ul>
+
+                <h3>Manual Classification Methods</h3>
+                <ul>
+                    <li>Data owner interviews and surveys</li>
+                    <li>Content analysis and review</li>
+                    <li>Business impact assessments</li>
+                    <li>Regulatory compliance reviews</li>
+                    <li>Expert judgment and consultation</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Roles and Responsibilities -->
+        <div class="policy-section">
+            <h2 class="section-title">Roles and Responsibilities</h2>
+            <div class="section-content">
+                <h3>Data Classification Team</h3>
+                <ul>
+                    <li>Lead data discovery and inventory activities</li>
+                    <li>Perform initial classification assessments</li>
+                    <li>Coordinate with data owners for approvals</li>
+                    <li>Implement classification labels and tags</li>
+                    <li>Monitor and maintain classification accuracy</li>
+                </ul>
+
+                <h3>Data Owners</h3>
+                <ul>
+                    <li>Review and approve classification recommendations</li>
+                    <li>Provide business context and impact assessments</li>
+                    <li>Ensure classification accuracy and completeness</li>
+                    <li>Participate in regular classification reviews</li>
+                    <li>Escalate classification disputes and concerns</li>
+                </ul>
+
+                <h3>IT Security Team</h3>
+                <ul>
+                    <li>Implement technical classification tools</li>
+                    <li>Configure protection measures based on classification</li>
+                    <li>Monitor data access and usage patterns</li>
+                    <li>Maintain classification metadata and tags</li>
+                    <li>Provide technical support for classification processes</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Review and Updates -->
+        <div class="policy-section">
+            <h2 class="section-title">Review and Updates</h2>
+            <div class="section-content">
+                <p>These procedures will be reviewed and updated:</p>
+                <ul>
+                    <li>Annually as part of the data protection policy review</li>
+                    <li>When new data types or systems are introduced</li>
+                    <li>Following significant security incidents</li>
+                    <li>When regulatory requirements change</li>
+                    <li>Based on lessons learned from classification activities</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- References -->
+        <div class="policy-section">
+            <h2 class="section-title">References</h2>
+            <div class="section-content">
+                <ul>
+                    <li>Data Protection Policy v1.2</li>
+                    <li>CIS Controls v8 - Control 3: Data Protection</li>
+                    <li>NIST SP 800-60: Guide for Mapping Types of Information and Information Systems</li>
+                    <li>ISO/IEC 27001: Information Security Management Systems</li>
+                    <li>Organizational Data Classification Policy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+

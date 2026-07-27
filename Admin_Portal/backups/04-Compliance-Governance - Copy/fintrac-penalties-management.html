@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINTRAC Penalties Management | Air-Gapped AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin-portal-styles.css">
+    <style>
+        .penalty-header { background: linear-gradient(135deg, var(--primary-color), var(--accent-primary)); color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; }
+        .penalty-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .penalty-subtitle { font-size: 1.25rem; color: rgba(255,255,255,0.95); margin-bottom: 1rem; line-height: 1.5; }
+        .penalty-badge { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.875rem; font-weight: 600; }
+        .penalty-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .stat-label { color: var(--text-secondary); font-size: 0.875rem; }
+        .penalty-tabs { display: flex; background: var(--background-secondary); border-radius: 8px; padding: 0.25rem; margin-bottom: 2rem; border: 1px solid var(--border-color); }
+        .tab-button { flex: 1; padding: 0.75rem 1rem; background: transparent; border: none; color: var(--text-secondary); font-weight: 500; border-radius: 6px; cursor: pointer; transition: all 0.2s ease; }
+        .tab-button.active { background: var(--primary-color); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .penalty-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .penalty-card { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .penalty-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .penalty-header-card { display: flex; align-items: center; margin-bottom: 1rem; }
+        .penalty-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-right: 1rem; }
+        .penalty-title-card { font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem; }
+        .penalty-subtitle-card { color: var(--text-secondary); font-size: 0.875rem; }
+        .penalty-description { color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem; }
+        .penalty-features { list-style: none; padding: 0; margin-bottom: 1.5rem; }
+        .penalty-features li { padding: 0.25rem 0; color: var(--text-secondary); font-size: 0.875rem; display: flex; align-items: center; }
+        .penalty-features li:before { content: "✓"; color: var(--success-color); font-weight: 600; margin-right: 0.5rem; }
+        .penalty-actions { display: flex; gap: 0.5rem; }
+        .btn-penalty { flex: 1; padding: 0.75rem 1rem; border-radius: 6px; font-weight: 500; text-decoration: none; text-align: center; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: var(--accent-primary); }
+        .btn-secondary { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { background: var(--background-primary); }
+        .penalty-list { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+        .penalty-item { display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border-color); transition: all 0.2s ease; }
+        .penalty-item:hover { background: var(--background-primary); }
+        .penalty-item:last-child { border-bottom: none; }
+        .penalty-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; margin-right: 1rem; }
+        .penalty-info { flex: 1; }
+        .penalty-name { font-weight: 600; margin-bottom: 0.25rem; }
+        .penalty-details { font-size: 0.875rem; color: var(--text-secondary); }
+        .penalty-status { padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 1rem; }
+        .status-imposed { background: var(--danger-color); color: white; }
+        .status-pending { background: var(--warning-color); color: white; }
+        .status-appealed { background: var(--info-color); color: white; }
+        .status-resolved { background: var(--success-color); color: white; }
+        .penalty-actions-list { display: flex; gap: 0.5rem; }
+        .btn-penalty-action { padding: 0.5rem 1rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-view { background: var(--info-color); color: white; }
+        .btn-appeal { background: var(--warning-color); color: white; }
+        .btn-pay { background: var(--success-color); color: white; }
+        .risk-indicator { position: absolute; top: 1rem; right: 1rem; width: 12px; height: 12px; border-radius: 50%; }
+        .risk-low { background: var(--success-color); }
+        .risk-medium { background: var(--warning-color); }
+        .risk-high { background: var(--danger-color); }
+        .penalty-form { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 2rem; margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary); }
+        .form-input { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; }
+        .form-input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.1); }
+        .form-select { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; }
+        .form-textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; min-height: 100px; resize: vertical; }
+        .form-actions { display: flex; gap: 1rem; justify-content: flex-end; }
+        .btn-form { padding: 0.75rem 2rem; border-radius: 6px; font-weight: 500; text-decoration: none; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-submit { background: var(--primary-color); color: white; }
+        .btn-cancel { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .penalty-alert { background: var(--danger-color); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; }
+        .penalty-alert i { margin-right: 0.5rem; font-size: 1.25rem; }
+        .compliance-info { background: var(--info-color); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; }
+        .compliance-info i { margin-right: 0.5rem; font-size: 1.25rem; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - Penalties Management</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">PENALTIES MANAGEMENT</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="compliance-dashboard.html" class="nav-link">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance.html" class="nav-link">
+                                <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>FINTRAC Overview</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance-program.html" class="nav-link">
+                                <i class="fas fa-cogs nav-icon"></i>
+                                <span>Compliance Program</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-assessment-compliance.html" class="nav-link">
+                                <i class="fas fa-clipboard-list nav-icon"></i>
+                                <span>Assessment Compliance</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="fas fa-exclamation-triangle nav-icon"></i>
+                                <span>Penalties Management</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="fintrac-compliance-program.html" class="breadcrumb-link">FINTRAC Program</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Penalties Management</span>
+                    </div>
+                </nav>
+
+                <!-- Penalty Header -->
+                <div class="penalty-header">
+                    <h1 class="penalty-title">FINTRAC Penalties Management</h1>
+                    <p class="penalty-subtitle">Comprehensive administrative monetary penalties tracking and management system for FINTRAC compliance and regulatory enforcement.</p>
+                    <span class="penalty-badge">Active System - Updated January 2024</span>
+                </div>
+
+                <!-- Compliance Information -->
+                <div class="compliance-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Penalties Management Requirements:</strong> All entities must track and manage administrative monetary penalties imposed by FINTRAC, including penalty assessment, payment processing, appeal management, and compliance improvement.
+                    </div>
+                </div>
+
+                <!-- Penalty Statistics -->
+                <div class="penalty-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">$0</div>
+                        <div class="stat-label">Total Penalties</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Imposed Penalties</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Pending Appeals</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Resolved Cases</div>
+                    </div>
+                </div>
+
+                <!-- Penalty Tabs -->
+                <div class="penalty-tabs">
+                    <button class="tab-button active" onclick="showTab('penalty-tracking')">Penalty Tracking</button>
+                    <button class="tab-button" onclick="showTab('appeal-management')">Appeal Management</button>
+                    <button class="tab-button" onclick="showTab('payment-processing')">Payment Processing</button>
+                    <button class="tab-button" onclick="showTab('reports')">Reports</button>
+                </div>
+
+                <!-- Penalty Tracking Tab -->
+                <div id="penalty-tracking" class="tab-content active">
+                    <h2>Penalty Tracking</h2>
+                    <div class="penalty-grid">
+                        <!-- Penalty Assessment -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-gavel"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Penalty Assessment</div>
+                                    <div class="penalty-subtitle-card">Assessment Management</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Comprehensive tracking and management of FINTRAC administrative monetary penalties, including assessment details, violation types, and penalty amounts.</p>
+                            <ul class="penalty-features">
+                                <li>Penalty assessment tracking</li>
+                                <li>Violation type classification</li>
+                                <li>Penalty amount calculation</li>
+                                <li>Assessment timeline management</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="openPenaltyTracking('assessment')">Access Assessment</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewPenaltyDetails('assessment')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Violation Management -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Violation Management</div>
+                                    <div class="penalty-subtitle-card">Violation Tracking</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Systematic tracking and management of FINTRAC violations that may result in administrative monetary penalties, including violation types and severity.</p>
+                            <ul class="penalty-features">
+                                <li>Violation type tracking</li>
+                                <li>Severity assessment</li>
+                                <li>Violation timeline</li>
+                                <li>Corrective action tracking</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="openPenaltyTracking('violation')">Access Violations</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewPenaltyDetails('violation')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Compliance Monitoring -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Compliance Monitoring</div>
+                                    <div class="penalty-subtitle-card">Risk Prevention</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Continuous monitoring of compliance activities to prevent violations and reduce the risk of administrative monetary penalties.</p>
+                            <ul class="penalty-features">
+                                <li>Compliance risk monitoring</li>
+                                <li>Violation prevention</li>
+                                <li>Risk assessment</li>
+                                <li>Early warning systems</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="openPenaltyTracking('monitoring')">Access Monitoring</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewPenaltyDetails('monitoring')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Corrective Actions -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Corrective Actions</div>
+                                    <div class="penalty-subtitle-card">Remediation Management</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Management of corrective actions and remediation measures to address violations and prevent future administrative monetary penalties.</p>
+                            <ul class="penalty-features">
+                                <li>Corrective action planning</li>
+                                <li>Remediation tracking</li>
+                                <li>Implementation monitoring</li>
+                                <li>Effectiveness assessment</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="openPenaltyTracking('corrective')">Access Actions</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewPenaltyDetails('corrective')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appeal Management Tab -->
+                <div id="appeal-management" class="tab-content">
+                    <h2>Appeal Management</h2>
+                    <div class="penalty-grid">
+                        <!-- Appeal Process -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Appeal Process</div>
+                                    <div class="penalty-subtitle-card">Appeal Management</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Comprehensive management of the appeal process for FINTRAC administrative monetary penalties, including appeal submission, documentation, and timeline management.</p>
+                            <ul class="penalty-features">
+                                <li>Appeal submission management</li>
+                                <li>Documentation preparation</li>
+                                <li>Timeline tracking</li>
+                                <li>Appeal status monitoring</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="openAppealManagement('process')">Access Process</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewAppealDetails('process')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Legal Representation -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Legal Representation</div>
+                                    <div class="penalty-subtitle-card">Legal Support</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Management of legal representation and support for FINTRAC penalty appeals, including legal counsel coordination and documentation.</p>
+                            <ul class="penalty-features">
+                                <li>Legal counsel coordination</li>
+                                <li>Legal documentation</li>
+                                <li>Legal strategy planning</li>
+                                <li>Legal representation tracking</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="openAppealManagement('legal')">Access Legal</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewAppealDetails('legal')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Documentation Management -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-folder-open"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Documentation Management</div>
+                                    <div class="penalty-subtitle-card">Appeal Documentation</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Comprehensive management of documentation required for FINTRAC penalty appeals, including evidence collection and document organization.</p>
+                            <ul class="penalty-features">
+                                <li>Evidence collection</li>
+                                <li>Document organization</li>
+                                <li>Documentation completeness</li>
+                                <li>Appeal documentation tracking</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="openAppealManagement('documentation')">Access Documentation</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewAppealDetails('documentation')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Appeal Timeline -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Appeal Timeline</div>
+                                    <div class="penalty-subtitle-card">Timeline Management</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Comprehensive timeline management for FINTRAC penalty appeals, including deadline tracking, milestone management, and progress monitoring.</p>
+                            <ul class="penalty-features">
+                                <li>Deadline tracking</li>
+                                <li>Milestone management</li>
+                                <li>Progress monitoring</li>
+                                <li>Timeline compliance</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="openAppealManagement('timeline')">Access Timeline</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewAppealDetails('timeline')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Processing Tab -->
+                <div id="payment-processing" class="tab-content">
+                    <h2>Payment Processing</h2>
+                    <div class="penalty-grid">
+                        <!-- Payment Management -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Payment Management</div>
+                                    <div class="penalty-subtitle-card">Payment Processing</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Comprehensive management of FINTRAC penalty payments, including payment processing, tracking, and reconciliation.</p>
+                            <ul class="penalty-features">
+                                <li>Payment processing</li>
+                                <li>Payment tracking</li>
+                                <li>Payment reconciliation</li>
+                                <li>Payment status monitoring</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="openPaymentProcessing('management')">Access Management</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewPaymentDetails('management')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Payment Methods -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Payment Methods</div>
+                                    <div class="penalty-subtitle-card">Payment Options</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Management of various payment methods for FINTRAC penalties, including bank transfers, electronic payments, and payment plans.</p>
+                            <ul class="penalty-features">
+                                <li>Payment method options</li>
+                                <li>Electronic payment processing</li>
+                                <li>Payment plan management</li>
+                                <li>Payment method validation</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="openPaymentProcessing('methods')">Access Methods</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewPaymentDetails('methods')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Payment Tracking -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Payment Tracking</div>
+                                    <div class="penalty-subtitle-card">Payment Monitoring</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Comprehensive tracking and monitoring of FINTRAC penalty payments, including payment status, confirmation, and audit trail.</p>
+                            <ul class="penalty-features">
+                                <li>Payment status tracking</li>
+                                <li>Payment confirmation</li>
+                                <li>Audit trail maintenance</li>
+                                <li>Payment monitoring</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="openPaymentProcessing('tracking')">Access Tracking</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewPaymentDetails('tracking')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Payment Reconciliation -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Payment Reconciliation</div>
+                                    <div class="penalty-subtitle-card">Reconciliation Process</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Comprehensive reconciliation of FINTRAC penalty payments, including payment verification, reconciliation reports, and discrepancy resolution.</p>
+                            <ul class="penalty-features">
+                                <li>Payment verification</li>
+                                <li>Reconciliation reports</li>
+                                <li>Discrepancy resolution</li>
+                                <li>Reconciliation audit</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="openPaymentProcessing('reconciliation')">Access Reconciliation</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewPaymentDetails('reconciliation')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div id="reports" class="tab-content">
+                    <h2>Penalties Management Reports</h2>
+                    <div class="penalty-grid">
+                        <!-- Penalty Summary Report -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Penalty Summary Report</div>
+                                    <div class="penalty-subtitle-card">Monthly Overview</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Comprehensive summary of FINTRAC penalties, including penalty amounts, violation types, payment status, and compliance metrics.</p>
+                            <ul class="penalty-features">
+                                <li>Penalty amount summary</li>
+                                <li>Violation type analysis</li>
+                                <li>Payment status tracking</li>
+                                <li>Compliance metrics</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="generateReport('penalty-summary')">Generate Report</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewReportDetails('penalty-summary')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Appeal Status Report -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Appeal Status Report</div>
+                                    <div class="penalty-subtitle-card">Appeal Analysis</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Detailed analysis of FINTRAC penalty appeals, including appeal status, timeline, success rates, and legal representation effectiveness.</p>
+                            <ul class="penalty-features">
+                                <li>Appeal status tracking</li>
+                                <li>Timeline analysis</li>
+                                <li>Success rate analysis</li>
+                                <li>Legal representation effectiveness</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="generateReport('appeal-status')">Generate Report</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewReportDetails('appeal-status')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Payment Analysis Report -->
+                        <div class="penalty-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="penalty-header-card">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div>
+                                    <div class="penalty-title-card">Payment Analysis Report</div>
+                                    <div class="penalty-subtitle-card">Payment Tracking</div>
+                                </div>
+                            </div>
+                            <p class="penalty-description">Comprehensive analysis of FINTRAC penalty payments, including payment processing, reconciliation, and financial impact assessment.</p>
+                            <ul class="penalty-features">
+                                <li>Payment processing analysis</li>
+                                <li>Payment reconciliation</li>
+                                <li>Financial impact assessment</li>
+                                <li>Payment trend analysis</li>
+                            </ul>
+                            <div class="penalty-actions">
+                                <button class="btn-penalty btn-primary" onclick="generateReport('payment-analysis')">Generate Report</button>
+                                <button class="btn-penalty btn-secondary" onclick="viewReportDetails('payment-analysis')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Tab Functions
+        function showTab(tabId) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+        }
+
+        // Penalty Tracking Functions
+        function openPenaltyTracking(trackingType) {
+            showNotification(`Opening ${trackingType} penalty tracking...`, 'info');
+        }
+
+        function viewPenaltyDetails(trackingType) {
+            showNotification(`Viewing details for ${trackingType} penalty tracking...`, 'info');
+        }
+
+        // Appeal Management Functions
+        function openAppealManagement(appealType) {
+            showNotification(`Opening ${appealType} appeal management...`, 'info');
+        }
+
+        function viewAppealDetails(appealType) {
+            showNotification(`Viewing details for ${appealType} appeal management...`, 'info');
+        }
+
+        // Payment Processing Functions
+        function openPaymentProcessing(paymentType) {
+            showNotification(`Opening ${paymentType} payment processing...`, 'info');
+        }
+
+        function viewPaymentDetails(paymentType) {
+            showNotification(`Viewing details for ${paymentType} payment processing...`, 'info');
+        }
+
+        // Report Functions
+        function generateReport(reportType) {
+            showNotification(`Generating ${reportType} report...`, 'info');
+        }
+
+        function viewReportDetails(reportType) {
+            showNotification(`Viewing details for ${reportType} report...`, 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

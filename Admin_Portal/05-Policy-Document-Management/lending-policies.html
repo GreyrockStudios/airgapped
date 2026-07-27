@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lending Policies - Compliance Framework</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Lending Policies</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <script src="../theme.js"></script>
+
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <div class="logo-text">
+                            <div class="logo-title">Air-Gapped AI</div>
+                            <div class="logo-subtitle">ADMIN PORTAL</div>
+                        </div>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../01-Main-Navigation/admin-portal.html" class="nav-link"><i class="fas fa-tachometer-alt nav-icon"></i><span>Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/alerts.html" class="nav-link"><i class="fas fa-bell nav-icon"></i><span>Alerts & Notifications</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/system-health.html" class="nav-link"><i class="fas fa-heartbeat nav-icon"></i><span>System Health</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Policy & Document Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/policy-management.html" class="nav-link"><i class="fas fa-file-alt nav-icon"></i><span>Policy Management</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/hr-policies.html" class="nav-link"><i class="fas fa-user-tie nav-icon"></i><span>HR Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/it-policies.html" class="nav-link"><i class="fas fa-laptop nav-icon"></i><span>IT Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/employment-policies.html" class="nav-link"><i class="fas fa-briefcase nav-icon"></i><span>Employment Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/lending-policies.html" class="nav-link active"><i class="fas fa-hand-holding-usd nav-icon"></i><span>Lending Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/sop-management.html" class="nav-link"><i class="fas fa-clipboard-list nav-icon"></i><span>SOP Management</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/training-sops.html" class="nav-link"><i class="fas fa-graduation-cap nav-icon"></i><span>Training & SOPs</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/security-governance.html" class="nav-link"><i class="fas fa-shield-alt nav-icon"></i><span>Security Governance</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../../index.html" class="nav-link"><i class="fas fa-external-link-alt nav-icon"></i><span>Exit Admin</span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+        <script src="../expandable-sidebar.js"></script>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="admin-portal.html">Dashboard</a>
+                <span>/</span>
+                <a href="compliance-dashboard.html">Compliance</a>
+                <span>/</span>
+                <span>Lending Policies</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Lending Policies</h2>
+                    <p>Compliance Framework and Monitoring System</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('newPolicyModal')">
+                        <i class="fas fa-plus"></i> New Policy
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateComplianceReport()">
+                        <i class="fas fa-file-pdf"></i> Compliance Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lending Overview -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>247</h3>
+                        <p>Active Policies</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>98.7%</h3>
+                        <p>Compliance Rate</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>12</h3>
+                        <p>Policy Violations</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>8</h3>
+                        <p>Due for Review</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Policy Categories -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Policy Categories</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('categoryManagementModal')">
+                            <i class="fas fa-cog"></i> Manage Categories
+                        </button>
+                    </div>
+                </div>
+                <div class="policy-categories">
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Credit Assessment Policies</h4>
+                                <p>Policies governing credit evaluation and risk assessment</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">45</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">99.1%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-20</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewCategoryPolicies('credit-assessment')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageCategory('credit-assessment')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Interest Rate Policies</h4>
+                                <p>Policies governing interest rate determination and application</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">23</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-18</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">98.5%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-18</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewCategoryPolicies('interest-rates')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageCategory('interest-rates')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Risk Management Policies</h4>
+                                <p>Policies for managing lending risks and exposure</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">67</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-22</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">97.8%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-22</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewCategoryPolicies('risk-management')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageCategory('risk-management')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Regulatory Compliance Policies</h4>
+                                <p>Policies ensuring compliance with lending regulations</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">89</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-25</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">99.3%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-25</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewCategoryPolicies('regulatory-compliance')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageCategory('regulatory-compliance')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Customer Service Policies</h4>
+                                <p>Policies governing customer interactions and service standards</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">34</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-15</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">98.9%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-15</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewCategoryPolicies('customer-service')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageCategory('customer-service')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Performance Monitoring Policies</h4>
+                                <p>Policies for monitoring lending performance and metrics</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">28</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-12</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">97.5%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-12</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewCategoryPolicies('performance-monitoring')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageCategory('performance-monitoring')">Manage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Policy Violations -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Policy Violations</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('violationManagementModal')">
+                            <i class="fas fa-tasks"></i> Manage Violations
+                        </button>
+                    </div>
+                </div>
+                <div class="violations-list">
+                    <div class="violation-card high-priority">
+                        <div class="violation-header">
+                            <div class="violation-info">
+                                <h4>Credit Assessment Policy Violation</h4>
+                                <p>Incomplete credit assessment documentation for loan application #LA-2024-001234</p>
+                            </div>
+                            <div class="violation-priority">
+                                <span class="priority-badge high">High</span>
+                            </div>
+                        </div>
+                        <div class="violation-details">
+                            <div class="detail-item">
+                                <span class="label">Policy ID:</span>
+                                <span class="value">LP-CA-001</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Violation Date:</span>
+                                <span class="value">2024-03-25</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">Sarah Johnson</span>
+                            </div>
+                        </div>
+                        <div class="violation-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewViolationDetails('violation-001')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="resolveViolation('violation-001')">Resolve</button>
+                        </div>
+                    </div>
+
+                    <div class="violation-card medium-priority">
+                        <div class="violation-header">
+                            <div class="violation-info">
+                                <h4>Interest Rate Policy Violation</h4>
+                                <p>Interest rate applied outside approved range for loan #LA-2024-001235</p>
+                            </div>
+                            <div class="violation-priority">
+                                <span class="priority-badge medium">Medium</span>
+                            </div>
+                        </div>
+                        <div class="violation-details">
+                            <div class="detail-item">
+                                <span class="label">Policy ID:</span>
+                                <span class="value">LP-IR-002</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Violation Date:</span>
+                                <span class="value">2024-03-24</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">Michael Chen</span>
+                            </div>
+                        </div>
+                        <div class="violation-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewViolationDetails('violation-002')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="resolveViolation('violation-002')">Resolve</button>
+                        </div>
+                    </div>
+
+                    <div class="violation-card low-priority">
+                        <div class="violation-header">
+                            <div class="violation-info">
+                                <h4>Customer Service Policy Violation</h4>
+                                <p>Response time exceeded policy limits for customer inquiry #CI-2024-001236</p>
+                            </div>
+                            <div class="violation-priority">
+                                <span class="priority-badge low">Low</span>
+                            </div>
+                        </div>
+                        <div class="violation-details">
+                            <div class="detail-item">
+                                <span class="label">Policy ID:</span>
+                                <span class="value">LP-CS-003</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Violation Date:</span>
+                                <span class="value">2024-03-23</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">Lisa Rodriguez</span>
+                            </div>
+                        </div>
+                        <div class="violation-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewViolationDetails('violation-003')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="resolveViolation('violation-003')">Resolve</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Policy Review Schedule -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Policy Review Schedule</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('reviewScheduleModal')">
+                            <i class="fas fa-calendar-plus"></i> Schedule Review
+                        </button>
+                    </div>
+                </div>
+                <div class="review-schedule">
+                    <div class="schedule-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Policy Name</th>
+                                    <th>Category</th>
+                                    <th>Last Review</th>
+                                    <th>Next Review</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="policy-info">
+                                            <span class="policy-name">Credit Assessment Guidelines</span>
+                                            <span class="policy-id">LP-CA-001</span>
+                                        </div>
+                                    </td>
+                                    <td>Credit Assessment</td>
+                                    <td>2024-03-20</td>
+                                    <td>2024-06-20</td>
+                                    <td><span class="status-badge scheduled">Scheduled</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewPolicyReview('LP-CA-001')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="scheduleReview('LP-CA-001')">Schedule</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="policy-info">
+                                            <span class="policy-name">Interest Rate Determination</span>
+                                            <span class="policy-id">LP-IR-002</span>
+                                        </div>
+                                    </td>
+                                    <td>Interest Rates</td>
+                                    <td>2024-03-18</td>
+                                    <td>2024-06-18</td>
+                                    <td><span class="status-badge scheduled">Scheduled</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewPolicyReview('LP-IR-002')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="scheduleReview('LP-IR-002')">Schedule</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="policy-info">
+                                            <span class="policy-name">Risk Management Framework</span>
+                                            <span class="policy-id">LP-RM-003</span>
+                                        </div>
+                                    </td>
+                                    <td>Risk Management</td>
+                                    <td>2024-03-22</td>
+                                    <td>2024-06-22</td>
+                                    <td><span class="status-badge scheduled">Scheduled</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewPolicyReview('LP-RM-003')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="scheduleReview('LP-RM-003')">Schedule</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="policy-info">
+                                            <span class="policy-name">Regulatory Compliance Standards</span>
+                                            <span class="policy-id">LP-RC-004</span>
+                                        </div>
+                                    </td>
+                                    <td>Regulatory Compliance</td>
+                                    <td>2024-03-25</td>
+                                    <td>2024-06-25</td>
+                                    <td><span class="status-badge scheduled">Scheduled</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewPolicyReview('LP-RC-004')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="scheduleReview('LP-RC-004')">Schedule</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="policy-info">
+                                            <span class="policy-name">Customer Service Standards</span>
+                                            <span class="policy-id">LP-CS-005</span>
+                                        </div>
+                                    </td>
+                                    <td>Customer Service</td>
+                                    <td>2024-03-15</td>
+                                    <td>2024-06-15</td>
+                                    <td><span class="status-badge scheduled">Scheduled</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewPolicyReview('LP-CS-005')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="scheduleReview('LP-CS-005')">Schedule</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="newPolicyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Policy</h3>
+                <button class="close" onclick="closeModal('newPolicyModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newPolicyForm">
+                    <div class="form-group">
+                        <label for="policyName">Policy Name</label>
+                        <input type="text" id="policyName" placeholder="Enter policy name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="policyCategory">Category</label>
+                        <select id="policyCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="credit-assessment">Credit Assessment</option>
+                            <option value="interest-rates">Interest Rates</option>
+                            <option value="risk-management">Risk Management</option>
+                            <option value="regulatory-compliance">Regulatory Compliance</option>
+                            <option value="customer-service">Customer Service</option>
+                            <option value="performance-monitoring">Performance Monitoring</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="policyDescription">Description</label>
+                        <textarea id="policyDescription" placeholder="Enter policy description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="policyContent">Policy Content</label>
+                        <textarea id="policyContent" placeholder="Enter policy content" rows="5"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewDate">Review Date</label>
+                        <input type="date" id="reviewDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignedTo">Assigned To</label>
+                        <select id="assignedTo" required>
+                            <option value="">Select Assignee</option>
+                            <option value="sarah-johnson">Sarah Johnson</option>
+                            <option value="michael-chen">Michael Chen</option>
+                            <option value="lisa-rodriguez">Lisa Rodriguez</option>
+                            <option value="john-smith">John Smith</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newPolicyModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createPolicy()">Create Policy</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="categoryManagementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Policy Categories</h3>
+                <button class="close" onclick="closeModal('categoryManagementModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="category-management">
+                    <div class="category-list">
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Credit Assessment Policies</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editCategory('credit-assessment')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewCategoryStats('credit-assessment')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Policies: 45</span>
+                                <span>Compliance: 99.1%</span>
+                                <span>Last Updated: 2024-03-20</span>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Interest Rate Policies</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editCategory('interest-rates')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewCategoryStats('interest-rates')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Policies: 23</span>
+                                <span>Compliance: 98.5%</span>
+                                <span>Last Updated: 2024-03-18</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('categoryManagementModal')">Close</button>
+                <button class="btn btn-primary" onclick="createNewCategory()">Create New Category</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-portal-scripts.js"></script>
+    <script>
+        // Lending Policies specific functions
+        function viewCategoryPolicies(categoryId) {
+            const categoryData = {
+                'credit-assessment': {
+                    name: "Credit Assessment Policies",
+                    count: 45,
+                    description: "Policies governing credit evaluation and risk assessment"
+                },
+                'interest-rates': {
+                    name: "Interest Rate Policies",
+                    count: 23,
+                    description: "Policies governing interest rate determination and application"
+                },
+                'risk-management': {
+                    name: "Risk Management Policies",
+                    count: 67,
+                    description: "Policies for managing lending risks and exposure"
+                }
+            };
+
+            const category = categoryData[categoryId];
+            if (category) {
+                alert(`Category: ${category.name}\n\nDescription: ${category.description}\n\nTotal Policies: ${category.count}\n\nThis would open a detailed view of all policies in this category.`);
+            }
+        }
+
+        function manageCategory(categoryId) {
+            alert(`Managing category ${categoryId} - This would open the category management interface.`);
+        }
+
+        function viewViolationDetails(violationId) {
+            alert(`Viewing violation details for ${violationId} - This would show detailed information about the policy violation, impact, and resolution steps.`);
+        }
+
+        function resolveViolation(violationId) {
+            alert(`Resolving violation ${violationId} - This would open the violation resolution interface.`);
+        }
+
+        function viewPolicyReview(policyId) {
+            alert(`Viewing policy review for ${policyId} - This would show detailed review information including history, changes, and compliance status.`);
+        }
+
+        function scheduleReview(policyId) {
+            alert(`Scheduling review for ${policyId} - This would open the review scheduling interface.`);
+        }
+
+        function createPolicy() {
+            const form = document.getElementById('newPolicyForm');
+            const formData = new FormData(form);
+            
+            alert('Policy created successfully!');
+            closeModal('newPolicyModal');
+            form.reset();
+        }
+
+        function generateComplianceReport() {
+            alert('Generating compliance report... This would create a comprehensive PDF report of all lending policy compliance metrics and status.');
+        }
+
+        function editCategory(categoryId) {
+            alert(`Editing category ${categoryId} - This would open the category configuration interface.`);
+        }
+
+        function viewCategoryStats(categoryId) {
+            alert(`Viewing statistics for category ${categoryId} - This would show detailed analytics including policy counts, compliance rates, and violation trends.`);
+        }
+
+        function createNewCategory() {
+            alert('Creating new policy category... This would open the category creation wizard.');
+        }
+    </script>
+</body>
+</html>
+
+
+

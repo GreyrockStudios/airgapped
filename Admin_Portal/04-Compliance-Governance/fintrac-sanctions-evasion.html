@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINTRAC Sanctions Evasion | Air-Gapped AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin-portal-styles.css">
+    <style>
+        .evasion-header { background: linear-gradient(135deg, var(--primary-color), var(--accent-primary)); color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; }
+        .evasion-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .evasion-subtitle { font-size: 1.25rem; color: rgba(255,255,255,0.95); margin-bottom: 1rem; line-height: 1.5; }
+        .evasion-badge { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.875rem; font-weight: 600; }
+        .evasion-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .stat-label { color: var(--text-secondary); font-size: 0.875rem; }
+        .evasion-tabs { display: flex; background: var(--background-secondary); border-radius: 8px; padding: 0.25rem; margin-bottom: 2rem; border: 1px solid var(--border-color); }
+        .tab-button { flex: 1; padding: 0.75rem 1rem; background: transparent; border: none; color: var(--text-secondary); font-weight: 500; border-radius: 6px; cursor: pointer; transition: all 0.2s ease; }
+        .tab-button.active { background: var(--primary-color); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .evasion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .evasion-card { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .evasion-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .evasion-header-card { display: flex; align-items: center; margin-bottom: 1rem; }
+        .evasion-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-right: 1rem; }
+        .evasion-title-card { font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem; }
+        .evasion-subtitle-card { color: var(--text-secondary); font-size: 0.875rem; }
+        .evasion-description { color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem; }
+        .evasion-features { list-style: none; padding: 0; margin-bottom: 1.5rem; }
+        .evasion-features li { padding: 0.25rem 0; color: var(--text-secondary); font-size: 0.875rem; display: flex; align-items: center; }
+        .evasion-features li:before { content: "✓"; color: var(--success-color); font-weight: 600; margin-right: 0.5rem; }
+        .evasion-actions { display: flex; gap: 0.5rem; }
+        .btn-evasion { flex: 1; padding: 0.75rem 1rem; border-radius: 6px; font-weight: 500; text-decoration: none; text-align: center; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: var(--accent-primary); }
+        .btn-secondary { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { background: var(--background-primary); }
+        .evasion-list { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+        .evasion-item { display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border-color); transition: all 0.2s ease; }
+        .evasion-item:hover { background: var(--background-primary); }
+        .evasion-item:last-child { border-bottom: none; }
+        .evasion-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; margin-right: 1rem; }
+        .evasion-info { flex: 1; }
+        .evasion-name { font-weight: 600; margin-bottom: 0.25rem; }
+        .evasion-details { font-size: 0.875rem; color: var(--text-secondary); }
+        .evasion-status { padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 1rem; }
+        .status-detected { background: var(--danger-color); color: white; }
+        .status-suspected { background: var(--warning-color); color: white; }
+        .status-cleared { background: var(--success-color); color: white; }
+        .status-investigating { background: var(--info-color); color: white; }
+        .evasion-actions-list { display: flex; gap: 0.5rem; }
+        .btn-evasion-action { padding: 0.5rem 1rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-view { background: var(--info-color); color: white; }
+        .btn-investigate { background: var(--warning-color); color: white; }
+        .btn-report { background: var(--danger-color); color: white; }
+        .risk-indicator { position: absolute; top: 1rem; right: 1rem; width: 12px; height: 12px; border-radius: 50%; }
+        .risk-low { background: var(--success-color); }
+        .risk-medium { background: var(--warning-color); }
+        .risk-high { background: var(--danger-color); }
+        .evasion-form { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 2rem; margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary); }
+        .form-input { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; }
+        .form-input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.1); }
+        .form-select { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; }
+        .form-textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; min-height: 100px; resize: vertical; }
+        .form-actions { display: flex; gap: 1rem; justify-content: flex-end; }
+        .btn-form { padding: 0.75rem 2rem; border-radius: 6px; font-weight: 500; text-decoration: none; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-submit { background: var(--primary-color); color: white; }
+        .btn-cancel { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .evasion-alert { background: var(--danger-color); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; }
+        .evasion-alert i { margin-right: 0.5rem; font-size: 1.25rem; }
+        .compliance-info { background: var(--info-color); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; }
+        .compliance-info i { margin-right: 0.5rem; font-size: 1.25rem; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - Sanctions Evasion</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">SANCTIONS EVASION</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="compliance-dashboard.html" class="nav-link">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance.html" class="nav-link">
+                                <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>FINTRAC Overview</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance-program.html" class="nav-link">
+                                <i class="fas fa-cogs nav-icon"></i>
+                                <span>Compliance Program</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-listed-person-reports.html" class="nav-link">
+                                <i class="fas fa-list nav-icon"></i>
+                                <span>Listed Person Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-24-hour-rule.html" class="nav-link">
+                                <i class="fas fa-clock nav-icon"></i>
+                                <span>24-Hour Rule</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="fas fa-ban nav-icon"></i>
+                                <span>Sanctions Evasion</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="fintrac-compliance-program.html" class="breadcrumb-link">FINTRAC Program</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Sanctions Evasion</span>
+                    </div>
+                </nav>
+
+                <!-- Evasion Header -->
+                <div class="evasion-header">
+                    <h1 class="evasion-title">FINTRAC Sanctions Evasion</h1>
+                    <p class="evasion-subtitle">Comprehensive sanctions evasion detection and reporting system for FINTRAC compliance and anti-money laundering efforts.</p>
+                    <span class="evasion-badge">Active System - Updated January 2024</span>
+                </div>
+
+                <!-- Compliance Information -->
+                <div class="compliance-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Sanctions Evasion Requirements:</strong> All transactions must be monitored for potential sanctions evasion activities, including attempts to circumvent sanctions through complex transaction structures, shell companies, or other evasion techniques.
+                    </div>
+                </div>
+
+                <!-- Evasion Statistics -->
+                <div class="evasion-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">1,847</div>
+                        <div class="stat-label">Total Transactions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1,756</div>
+                        <div class="stat-label">Cleared Transactions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">67</div>
+                        <div class="stat-label">Suspected Evasion</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Detected Evasion</div>
+                    </div>
+                </div>
+
+                <!-- Evasion Tabs -->
+                <div class="evasion-tabs">
+                    <button class="tab-button active" onclick="showTab('detection-methods')">Detection Methods</button>
+                    <button class="tab-button" onclick="showTab('evasion-list')">Evasion List</button>
+                    <button class="tab-button" onclick="showTab('investigation')">Investigation</button>
+                    <button class="tab-button" onclick="showTab('reports')">Reports</button>
+                </div>
+
+                <!-- Detection Methods Tab -->
+                <div id="detection-methods" class="tab-content active">
+                    <h2>Sanctions Evasion Detection Methods</h2>
+                    <div class="evasion-grid">
+                        <!-- Pattern Analysis -->
+                        <div class="evasion-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="evasion-header-card">
+                                <div class="evasion-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <div class="evasion-title-card">Pattern Analysis</div>
+                                    <div class="evasion-subtitle-card">Transaction Pattern Detection</div>
+                                </div>
+                            </div>
+                            <p class="evasion-description">Advanced pattern analysis to identify suspicious transaction patterns that may indicate sanctions evasion attempts.</p>
+                            <ul class="evasion-features">
+                                <li>Transaction pattern recognition</li>
+                                <li>Behavioral analysis and detection</li>
+                                <li>Anomaly identification</li>
+                                <li>Risk scoring and assessment</li>
+                            </ul>
+                            <div class="evasion-actions">
+                                <button class="btn-evasion btn-primary" onclick="openDetectionMethod('pattern-analysis')">Access Analysis</button>
+                                <button class="btn-evasion btn-secondary" onclick="viewMethodDetails('pattern-analysis')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Shell Company Detection -->
+                        <div class="evasion-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="evasion-header-card">
+                                <div class="evasion-icon">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div>
+                                    <div class="evasion-title-card">Shell Company Detection</div>
+                                    <div class="evasion-subtitle-card">Corporate Structure Analysis</div>
+                                </div>
+                            </div>
+                            <p class="evasion-description">Comprehensive analysis of corporate structures to identify shell companies and complex ownership arrangements used for sanctions evasion.</p>
+                            <ul class="evasion-features">
+                                <li>Corporate structure analysis</li>
+                                <li>Shell company identification</li>
+                                <li>Ownership chain mapping</li>
+                                <li>Beneficial ownership verification</li>
+                            </ul>
+                            <div class="evasion-actions">
+                                <button class="btn-evasion btn-primary" onclick="openDetectionMethod('shell-company')">Access Detection</button>
+                                <button class="btn-evasion btn-secondary" onclick="viewMethodDetails('shell-company')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Geographic Analysis -->
+                        <div class="evasion-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="evasion-header-card">
+                                <div class="evasion-icon">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+                                <div>
+                                    <div class="evasion-title-card">Geographic Analysis</div>
+                                    <div class="evasion-subtitle-card">Location-based Detection</div>
+                                </div>
+                            </div>
+                            <p class="evasion-description">Geographic analysis of transactions and entities to identify potential sanctions evasion through location-based activities.</p>
+                            <ul class="evasion-features">
+                                <li>Geographic transaction analysis</li>
+                                <li>Sanctions jurisdiction monitoring</li>
+                                <li>Cross-border activity tracking</li>
+                                <li>Location-based risk assessment</li>
+                            </ul>
+                            <div class="evasion-actions">
+                                <button class="btn-evasion btn-primary" onclick="openDetectionMethod('geographic-analysis')">Access Analysis</button>
+                                <button class="btn-evasion btn-secondary" onclick="viewMethodDetails('geographic-analysis')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Network Analysis -->
+                        <div class="evasion-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="evasion-header-card">
+                                <div class="evasion-icon">
+                                    <i class="fas fa-project-diagram"></i>
+                                </div>
+                                <div>
+                                    <div class="evasion-title-card">Network Analysis</div>
+                                    <div class="evasion-subtitle-card">Relationship Mapping</div>
+                                </div>
+                            </div>
+                            <p class="evasion-description">Network analysis to identify complex relationship structures and connections that may be used for sanctions evasion.</p>
+                            <ul class="evasion-features">
+                                <li>Relationship network mapping</li>
+                                <li>Connection analysis</li>
+                                <li>Network pattern detection</li>
+                                <li>Association identification</li>
+                            </ul>
+                            <div class="evasion-actions">
+                                <button class="btn-evasion btn-primary" onclick="openDetectionMethod('network-analysis')">Access Analysis</button>
+                                <button class="btn-evasion btn-secondary" onclick="viewMethodDetails('network-analysis')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Automated Detection -->
+                        <div class="evasion-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="evasion-header-card">
+                                <div class="evasion-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div>
+                                    <div class="evasion-title-card">Automated Detection</div>
+                                    <div class="evasion-subtitle-card">AI-Powered Analysis</div>
+                                </div>
+                            </div>
+                            <p class="evasion-description">Automated detection of sanctions evasion using artificial intelligence and machine learning algorithms.</p>
+                            <ul class="evasion-features">
+                                <li>AI-powered pattern recognition</li>
+                                <li>Machine learning algorithms</li>
+                                <li>Automated risk scoring</li>
+                                <li>Real-time detection and alerts</li>
+                            </ul>
+                            <div class="evasion-actions">
+                                <button class="btn-evasion btn-primary" onclick="openDetectionMethod('automated-detection')">Run Detection</button>
+                                <button class="btn-evasion btn-secondary" onclick="viewMethodDetails('automated-detection')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Enhanced Monitoring -->
+                        <div class="evasion-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="evasion-header-card">
+                                <div class="evasion-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div>
+                                    <div class="evasion-title-card">Enhanced Monitoring</div>
+                                    <div class="evasion-subtitle-card">Continuous Surveillance</div>
+                                </div>
+                            </div>
+                            <p class="evasion-description">Enhanced monitoring and surveillance of high-risk transactions and entities for potential sanctions evasion activities.</p>
+                            <ul class="evasion-features">
+                                <li>Continuous transaction monitoring</li>
+                                <li>Enhanced surveillance protocols</li>
+                                <li>Real-time risk assessment</li>
+                                <li>Proactive threat detection</li>
+                            </ul>
+                            <div class="evasion-actions">
+                                <button class="btn-evasion btn-primary" onclick="openDetectionMethod('enhanced-monitoring')">Access Monitoring</button>
+                                <button class="btn-evasion btn-secondary" onclick="viewMethodDetails('enhanced-monitoring')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Evasion List Tab -->
+                <div id="evasion-list" class="tab-content">
+                    <h2>Sanctions Evasion Detection</h2>
+                    
+                    <!-- Evasion Alert -->
+                    <div class="evasion-alert">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <strong>High Priority:</strong> 24 transactions have been detected as potential sanctions evasion and require immediate investigation.
+                        </div>
+                    </div>
+                    
+                    <div class="evasion-list">
+                        <!-- Sample Evasion 1 -->
+                        <div class="evasion-item">
+                            <div class="evasion-avatar">SE</div>
+                            <div class="evasion-info">
+                                <div class="evasion-name">Transaction #SE-001: Shell Company Structure</div>
+                                <div class="evasion-details">Amount: $500,000 | Date: 2024-01-15 | Entity: ABC Holdings Ltd | Status: Detected</div>
+                            </div>
+                            <div class="evasion-status status-detected">Detected</div>
+                            <div class="evasion-actions-list">
+                                <button class="btn-evasion-action btn-view" onclick="viewEvasionDetails('SE-001')">View</button>
+                                <button class="btn-evasion-action btn-investigate" onclick="investigateEvasion('SE-001')">Investigate</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Evasion 2 -->
+                        <div class="evasion-item">
+                            <div class="evasion-avatar">SE</div>
+                            <div class="evasion-info">
+                                <div class="evasion-name">Transaction #SE-002: Geographic Evasion</div>
+                                <div class="evasion-details">Amount: $250,000 | Date: 2024-01-14 | Location: Sanctions Jurisdiction | Status: Suspected</div>
+                            </div>
+                            <div class="evasion-status status-suspected">Suspected</div>
+                            <div class="evasion-actions-list">
+                                <button class="btn-evasion-action btn-view" onclick="viewEvasionDetails('SE-002')">View</button>
+                                <button class="btn-evasion-action btn-investigate" onclick="investigateEvasion('SE-002')">Investigate</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Evasion 3 -->
+                        <div class="evasion-item">
+                            <div class="evasion-avatar">SE</div>
+                            <div class="evasion-info">
+                                <div class="evasion-name">Transaction #SE-003: Network Evasion</div>
+                                <div class="evasion-details">Amount: $750,000 | Date: 2024-01-13 | Network: Complex Structure | Status: Cleared</div>
+                            </div>
+                            <div class="evasion-status status-cleared">Cleared</div>
+                            <div class="evasion-actions-list">
+                                <button class="btn-evasion-action btn-view" onclick="viewEvasionDetails('SE-003')">View</button>
+                                <button class="btn-evasion-action btn-report" onclick="reportEvasion('SE-003')">Report</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Evasion 4 -->
+                        <div class="evasion-item">
+                            <div class="evasion-avatar">SE</div>
+                            <div class="evasion-info">
+                                <div class="evasion-name">Transaction #SE-004: Pattern Evasion</div>
+                                <div class="evasion-details">Amount: $1,000,000 | Date: 2024-01-12 | Pattern: Unusual Activity | Status: Investigating</div>
+                            </div>
+                            <div class="evasion-status status-investigating">Investigating</div>
+                            <div class="evasion-actions-list">
+                                <button class="btn-evasion-action btn-view" onclick="viewEvasionDetails('SE-004')">View</button>
+                                <button class="btn-evasion-action btn-investigate" onclick="investigateEvasion('SE-004')">Investigate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Investigation Tab -->
+                <div id="investigation" class="tab-content">
+                    <h2>Sanctions Evasion Investigation</h2>
+                    <div class="evasion-grid">
+                        <!-- Investigation Management -->
+                        <div class="evasion-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="evasion-header-card">
+                                <div class="evasion-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <div>
+                                    <div class="evasion-title-card">Investigation Management</div>
+                                    <div class="evasion-subtitle-card">Case Management</div>
+                                </div>
+                            </div>
+                            <p class="evasion-description">Comprehensive investigation management system for tracking and managing sanctions evasion cases.</p>
+                            <ul class="evasion-features">
+                                <li>Case management and tracking</li>
+                                <li>Investigation workflow</li>
+                                <li>Evidence collection and management</li>
+                                <li>Investigation reporting</li>
+                            </ul>
+                            <div class="evasion-actions">
+                                <button class="btn-evasion btn-primary" onclick="openInvestigation('management')">Access Management</button>
+                                <button class="btn-evasion btn-secondary" onclick="viewInvestigationDetails('management')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Evidence Collection -->
+                        <div class="evasion-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="evasion-header-card">
+                                <div class="evasion-icon">
+                                    <i class="fas fa-folder-open"></i>
+                                </div>
+                                <div>
+                                    <div class="evasion-title-card">Evidence Collection</div>
+                                    <div class="evasion-subtitle-card">Documentation Management</div>
+                                </div>
+                            </div>
+                            <p class="evasion-description">Systematic collection and management of evidence related to sanctions evasion investigations.</p>
+                            <ul class="evasion-features">
+                                <li>Evidence collection protocols</li>
+                                <li>Document management system</li>
+                                <li>Chain of custody tracking</li>
+                                <li>Evidence analysis tools</li>
+                            </ul>
+                            <div class="evasion-actions">
+                                <button class="btn-evasion btn-primary" onclick="openInvestigation('evidence')">Access Collection</button>
+                                <button class="btn-evasion btn-secondary" onclick="viewInvestigationDetails('evidence')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Analysis Tools -->
+                        <div class="evasion-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="evasion-header-card">
+                                <div class="evasion-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div>
+                                    <div class="evasion-title-card">Analysis Tools</div>
+                                    <div class="evasion-subtitle-card">Investigation Analytics</div>
+                                </div>
+                            </div>
+                            <p class="evasion-description">Advanced analysis tools and techniques for investigating sanctions evasion activities.</p>
+                            <ul class="evasion-features">
+                                <li>Transaction analysis tools</li>
+                                <li>Network analysis capabilities</li>
+                                <li>Pattern recognition algorithms</li>
+                                <li>Risk assessment models</li>
+                            </ul>
+                            <div class="evasion-actions">
+                                <button class="btn-evasion btn-primary" onclick="openInvestigation('analysis')">Access Tools</button>
+                                <button class="btn-evasion btn-secondary" onclick="viewInvestigationDetails('analysis')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Reporting System -->
+                        <div class="evasion-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="evasion-header-card">
+                                <div class="evasion-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div>
+                                    <div class="evasion-title-card">Reporting System</div>
+                                    <div class="evasion-subtitle-card">Investigation Reports</div>
+                                </div>
+                            </div>
+                            <p class="evasion-description">Comprehensive reporting system for documenting and submitting sanctions evasion investigation results.</p>
+                            <ul class="evasion-features">
+                                <li>Investigation report generation</li>
+                                <li>Regulatory submission system</li>
+                                <li>Internal reporting protocols</li>
+                                <li>Documentation management</li>
+                            </ul>
+                            <div class="evasion-actions">
+                                <button class="btn-evasion btn-primary" onclick="openInvestigation('reporting')">Access Reporting</button>
+                                <button class="btn-evasion btn-secondary" onclick="viewInvestigationDetails('reporting')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div id="reports" class="tab-content">
+                    <h2>Sanctions Evasion Reports</h2>
+                    <div class="evasion-grid">
+                        <!-- Detection Summary Report -->
+                        <div class="evasion-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="evasion-header-card">
+                                <div class="evasion-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div>
+                                    <div class="evasion-title-card">Detection Summary Report</div>
+                                    <div class="evasion-subtitle-card">Monthly Overview</div>
+                                </div>
+                            </div>
+                            <p class="evasion-description">Comprehensive summary of sanctions evasion detection activities, investigation results, and compliance metrics.</p>
+                            <ul class="evasion-features">
+                                <li>Detection performance metrics</li>
+                                <li>Investigation outcome analysis</li>
+                                <li>Compliance rate tracking</li>
+                                <li>Risk assessment trends</li>
+                            </ul>
+                            <div class="evasion-actions">
+                                <button class="btn-evasion btn-primary" onclick="generateReport('detection-summary')">Generate Report</button>
+                                <button class="btn-evasion btn-secondary" onclick="viewReportDetails('detection-summary')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Investigation Analysis Report -->
+                        <div class="evasion-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="evasion-header-card">
+                                <div class="evasion-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <div class="evasion-title-card">Investigation Analysis Report</div>
+                                    <div class="evasion-subtitle-card">Trend Analysis</div>
+                                </div>
+                            </div>
+                            <p class="evasion-description">Detailed analysis of sanctions evasion investigation trends, patterns, and effectiveness metrics.</p>
+                            <ul class="evasion-features">
+                                <li>Investigation trend analysis</li>
+                                <li>Pattern identification</li>
+                                <li>Effectiveness metrics</li>
+                                <li>Improvement recommendations</li>
+                            </ul>
+                            <div class="evasion-actions">
+                                <button class="btn-evasion btn-primary" onclick="generateReport('investigation-analysis')">Generate Report</button>
+                                <button class="btn-evasion btn-secondary" onclick="viewReportDetails('investigation-analysis')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Regulatory Compliance Report -->
+                        <div class="evasion-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="evasion-header-card">
+                                <div class="evasion-icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div>
+                                    <div class="evasion-title-card">Regulatory Compliance Report</div>
+                                    <div class="evasion-subtitle-card">Audit Trail</div>
+                                </div>
+                            </div>
+                            <p class="evasion-description">Complete audit trail of sanctions evasion detection activities, regulatory submissions, and compliance validation.</p>
+                            <ul class="evasion-features">
+                                <li>Compliance audit trail</li>
+                                <li>Regulatory submission tracking</li>
+                                <li>Compliance validation</li>
+                                <li>Documentation completeness</li>
+                            </ul>
+                            <div class="evasion-actions">
+                                <button class="btn-evasion btn-primary" onclick="generateReport('regulatory-compliance')">Generate Report</button>
+                                <button class="btn-evasion btn-secondary" onclick="viewReportDetails('regulatory-compliance')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Tab Functions
+        function showTab(tabId) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+        }
+
+        // Detection Functions
+        function openDetectionMethod(methodId) {
+            showNotification(`Opening ${methodId} detection method...`, 'info');
+        }
+
+        function viewMethodDetails(methodId) {
+            showNotification(`Viewing details for ${methodId} detection method...`, 'info');
+        }
+
+        // Evasion List Functions
+        function viewEvasionDetails(evasionId) {
+            showNotification(`Viewing evasion details for ${evasionId}...`, 'info');
+        }
+
+        function investigateEvasion(evasionId) {
+            showNotification(`Investigating evasion ${evasionId}...`, 'info');
+        }
+
+        function reportEvasion(evasionId) {
+            showNotification(`Reporting evasion ${evasionId}...`, 'info');
+        }
+
+        // Investigation Functions
+        function openInvestigation(investigationType) {
+            showNotification(`Opening ${investigationType} investigation...`, 'info');
+        }
+
+        function viewInvestigationDetails(investigationType) {
+            showNotification(`Viewing details for ${investigationType} investigation...`, 'info');
+        }
+
+        // Report Functions
+        function generateReport(reportType) {
+            showNotification(`Generating ${reportType} report...`, 'info');
+        }
+
+        function viewReportDetails(reportType) {
+            showNotification(`Viewing details for ${reportType} report...`, 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

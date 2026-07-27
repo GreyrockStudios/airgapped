@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP Management - Standard Operating Procedures</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>SOP Management</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <script src="../theme.js"></script>
+
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <div class="logo-text">
+                            <div class="logo-title">Air-Gapped AI</div>
+                            <div class="logo-subtitle">ADMIN PORTAL</div>
+                        </div>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../01-Main-Navigation/admin-portal.html" class="nav-link"><i class="fas fa-tachometer-alt nav-icon"></i><span>Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/alerts.html" class="nav-link"><i class="fas fa-bell nav-icon"></i><span>Alerts & Notifications</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/system-health.html" class="nav-link"><i class="fas fa-heartbeat nav-icon"></i><span>System Health</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Policy & Document Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/policy-management.html" class="nav-link"><i class="fas fa-file-alt nav-icon"></i><span>Policy Management</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/hr-policies.html" class="nav-link"><i class="fas fa-user-tie nav-icon"></i><span>HR Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/it-policies.html" class="nav-link"><i class="fas fa-laptop nav-icon"></i><span>IT Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/employment-policies.html" class="nav-link"><i class="fas fa-briefcase nav-icon"></i><span>Employment Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/lending-policies.html" class="nav-link"><i class="fas fa-hand-holding-usd nav-icon"></i><span>Lending Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/sop-management.html" class="nav-link active"><i class="fas fa-clipboard-list nav-icon"></i><span>SOP Management</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/training-sops.html" class="nav-link"><i class="fas fa-graduation-cap nav-icon"></i><span>Training & SOPs</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/security-governance.html" class="nav-link"><i class="fas fa-shield-alt nav-icon"></i><span>Security Governance</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../../index.html" class="nav-link"><i class="fas fa-external-link-alt nav-icon"></i><span>Exit Admin</span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+        <script src="../expandable-sidebar.js"></script>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="admin-portal.html">Dashboard</a>
+                <span>/</span>
+                <a href="compliance-dashboard.html">Compliance</a>
+                <span>/</span>
+                <span>SOP Management</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>SOP Management</h2>
+                    <p>Standard Operating Procedures for Different Roles and Functions</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('newSOPModal')">
+                        <i class="fas fa-plus"></i> New SOP
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateSOPReport()">
+                        <i class="fas fa-file-pdf"></i> SOP Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- SOP Overview -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>89</h3>
+                        <p>Active SOPs</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>12</h3>
+                        <p>Role Categories</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>97.8%</h3>
+                        <p>Compliance Rate</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>15</h3>
+                        <p>Due for Review</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Role Categories -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Role Categories</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('roleCategoryManagementModal')">
+                            <i class="fas fa-cog"></i> Manage Categories
+                        </button>
+                    </div>
+                </div>
+                <div class="role-categories">
+                    <div class="role-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Executive Management</h4>
+                                <p>SOPs for C-level executives and senior management roles</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">8</span>
+                                <span class="label">SOPs</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">99.2%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-20</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewRoleSOPs('executive-management')">View SOPs</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageRoleCategory('executive-management')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="role-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Compliance Officers</h4>
+                                <p>SOPs for compliance officers and regulatory specialists</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">15</span>
+                                <span class="label">SOPs</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-22</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">98.7%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-22</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewRoleSOPs('compliance-officers')">View SOPs</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageRoleCategory('compliance-officers')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="role-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Lending Specialists</h4>
+                                <p>SOPs for mortgage brokers, loan officers, and lending staff</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">22</span>
+                                <span class="label">SOPs</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-18</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">97.5%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-18</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewRoleSOPs('lending-specialists')">View SOPs</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageRoleCategory('lending-specialists')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="role-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>IT Professionals</h4>
+                                <p>SOPs for IT staff, developers, and technical support</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">18</span>
+                                <span class="label">SOPs</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-25</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">98.9%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-25</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewRoleSOPs('it-professionals')">View SOPs</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageRoleCategory('it-professionals')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="role-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>HR Personnel</h4>
+                                <p>SOPs for human resources staff and administrators</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">12</span>
+                                <span class="label">SOPs</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-15</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">99.1%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-15</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewRoleSOPs('hr-personnel')">View SOPs</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageRoleCategory('hr-personnel')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="role-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Finance & Accounting</h4>
+                                <p>SOPs for finance, accounting, and audit professionals</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">14</span>
+                                <span class="label">SOPs</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-12</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">98.3%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-12</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewRoleSOPs('finance-accounting')">View SOPs</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageRoleCategory('finance-accounting')">Manage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOP Review Schedule -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>SOP Review Schedule</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('sopReviewScheduleModal')">
+                            <i class="fas fa-calendar-plus"></i> Schedule Review
+                        </button>
+                    </div>
+                </div>
+                <div class="sop-review-schedule">
+                    <div class="schedule-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SOP Name</th>
+                                    <th>Role Category</th>
+                                    <th>Last Review</th>
+                                    <th>Next Review</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="sop-info">
+                                            <span class="sop-name">Executive Decision Making Process</span>
+                                            <span class="sop-id">SOP-EXEC-001</span>
+                                        </div>
+                                    </td>
+                                    <td>Executive Management</td>
+                                    <td>2024-03-20</td>
+                                    <td>2024-06-20</td>
+                                    <td><span class="status-badge scheduled">Scheduled</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewSOPReview('SOP-EXEC-001')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="scheduleSOPReview('SOP-EXEC-001')">Schedule</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="sop-info">
+                                            <span class="sop-name">Compliance Monitoring Procedures</span>
+                                            <span class="sop-id">SOP-COMP-002</span>
+                                        </div>
+                                    </td>
+                                    <td>Compliance Officers</td>
+                                    <td>2024-03-22</td>
+                                    <td>2024-06-22</td>
+                                    <td><span class="status-badge scheduled">Scheduled</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewSOPReview('SOP-COMP-002')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="scheduleSOPReview('SOP-COMP-002')">Schedule</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="sop-info">
+                                            <span class="sop-name">Loan Application Processing</span>
+                                            <span class="sop-id">SOP-LEND-003</span>
+                                        </div>
+                                    </td>
+                                    <td>Lending Specialists</td>
+                                    <td>2024-03-18</td>
+                                    <td>2024-06-18</td>
+                                    <td><span class="status-badge scheduled">Scheduled</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewSOPReview('SOP-LEND-003')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="scheduleSOPReview('SOP-LEND-003')">Schedule</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="sop-info">
+                                            <span class="sop-name">System Security Procedures</span>
+                                            <span class="sop-id">SOP-IT-004</span>
+                                        </div>
+                                    </td>
+                                    <td>IT Professionals</td>
+                                    <td>2024-03-25</td>
+                                    <td>2024-06-25</td>
+                                    <td><span class="status-badge scheduled">Scheduled</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewSOPReview('SOP-IT-004')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="scheduleSOPReview('SOP-IT-004')">Schedule</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="sop-info">
+                                            <span class="sop-name">Employee Onboarding Process</span>
+                                            <span class="sop-id">SOP-HR-005</span>
+                                        </div>
+                                    </td>
+                                    <td>HR Personnel</td>
+                                    <td>2024-03-15</td>
+                                    <td>2024-06-15</td>
+                                    <td><span class="status-badge scheduled">Scheduled</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewSOPReview('SOP-HR-005')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="scheduleSOPReview('SOP-HR-005')">Schedule</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOP Compliance Tracking -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>SOP Compliance Tracking</h3>
+                    <div class="section-actions">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search SOPs..." id="sopSearch">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <button class="btn btn-outline" onclick="exportSOPCompliance()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div class="sop-compliance-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SOP Name</th>
+                                <th>Role Category</th>
+                                <th>Version</th>
+                                <th>Compliance Rate</th>
+                                <th>Last Updated</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="sop-info">
+                                        <span class="sop-name">Executive Decision Making Process</span>
+                                        <span class="sop-id">SOP-EXEC-001</span>
+                                    </div>
+                                </td>
+                                <td>Executive Management</td>
+                                <td>v2.1</td>
+                                <td>
+                                    <div class="compliance-bar">
+                                        <div class="compliance-fill" style="width: 99%"></div>
+                                        <span class="compliance-text">99%</span>
+                                    </div>
+                                </td>
+                                <td>2024-03-20</td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewSOPDetails('SOP-EXEC-001')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="editSOP('SOP-EXEC-001')">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="sop-info">
+                                        <span class="sop-name">Compliance Monitoring Procedures</span>
+                                        <span class="sop-id">SOP-COMP-002</span>
+                                    </div>
+                                </td>
+                                <td>Compliance Officers</td>
+                                <td>v1.8</td>
+                                <td>
+                                    <div class="compliance-bar">
+                                        <div class="compliance-fill" style="width: 98%"></div>
+                                        <span class="compliance-text">98%</span>
+                                    </div>
+                                </td>
+                                <td>2024-03-22</td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewSOPDetails('SOP-COMP-002')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="editSOP('SOP-COMP-002')">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="sop-info">
+                                        <span class="sop-name">Loan Application Processing</span>
+                                        <span class="sop-id">SOP-LEND-003</span>
+                                    </div>
+                                </td>
+                                <td>Lending Specialists</td>
+                                <td>v3.2</td>
+                                <td>
+                                    <div class="compliance-bar">
+                                        <div class="compliance-fill" style="width: 97%"></div>
+                                        <span class="compliance-text">97%</span>
+                                    </div>
+                                </td>
+                                <td>2024-03-18</td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewSOPDetails('SOP-LEND-003')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="editSOP('SOP-LEND-003')">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="sop-info">
+                                        <span class="sop-name">System Security Procedures</span>
+                                        <span class="sop-id">SOP-IT-004</span>
+                                    </div>
+                                </td>
+                                <td>IT Professionals</td>
+                                <td>v2.5</td>
+                                <td>
+                                    <div class="compliance-bar">
+                                        <div class="compliance-fill" style="width: 98%"></div>
+                                        <span class="compliance-text">98%</span>
+                                    </div>
+                                </td>
+                                <td>2024-03-25</td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewSOPDetails('SOP-IT-004')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="editSOP('SOP-IT-004')">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="sop-info">
+                                        <span class="sop-name">Employee Onboarding Process</span>
+                                        <span class="sop-id">SOP-HR-005</span>
+                                    </div>
+                                </td>
+                                <td>HR Personnel</td>
+                                <td>v1.9</td>
+                                <td>
+                                    <div class="compliance-bar">
+                                        <div class="compliance-fill" style="width: 99%"></div>
+                                        <span class="compliance-text">99%</span>
+                                    </div>
+                                </td>
+                                <td>2024-03-15</td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewSOPDetails('SOP-HR-005')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="editSOP('SOP-HR-005')">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="newSOPModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New SOP</h3>
+                <button class="close" onclick="closeModal('newSOPModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newSOPForm">
+                    <div class="form-group">
+                        <label for="sopName">SOP Name</label>
+                        <input type="text" id="sopName" placeholder="Enter SOP name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sopCategory">Role Category</label>
+                        <select id="sopCategory" required>
+                            <option value="">Select Role Category</option>
+                            <option value="executive-management">Executive Management</option>
+                            <option value="compliance-officers">Compliance Officers</option>
+                            <option value="lending-specialists">Lending Specialists</option>
+                            <option value="it-professionals">IT Professionals</option>
+                            <option value="hr-personnel">HR Personnel</option>
+                            <option value="finance-accounting">Finance & Accounting</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sopDescription">Description</label>
+                        <textarea id="sopDescription" placeholder="Enter SOP description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="sopContent">SOP Content</label>
+                        <textarea id="sopContent" placeholder="Enter SOP content and procedures" rows="5"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="sopVersion">Version</label>
+                        <input type="text" id="sopVersion" placeholder="e.g., v1.0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sopReviewDate">Review Date</label>
+                        <input type="date" id="sopReviewDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sopAssignedTo">Assigned To</label>
+                        <select id="sopAssignedTo" required>
+                            <option value="">Select Assignee</option>
+                            <option value="sop-manager">SOP Manager</option>
+                            <option value="compliance-officer">Compliance Officer</option>
+                            <option value="hr-manager">HR Manager</option>
+                            <option value="it-manager">IT Manager</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newSOPModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createSOP()">Create SOP</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="roleCategoryManagementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Role Categories</h3>
+                <button class="close" onclick="closeModal('roleCategoryManagementModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="role-category-management">
+                    <div class="category-list">
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Executive Management</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editRoleCategory('executive-management')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewRoleCategoryStats('executive-management')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>SOPs: 8</span>
+                                <span>Compliance: 99.2%</span>
+                                <span>Last Updated: 2024-03-20</span>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Compliance Officers</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editRoleCategory('compliance-officers')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewRoleCategoryStats('compliance-officers')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>SOPs: 15</span>
+                                <span>Compliance: 98.7%</span>
+                                <span>Last Updated: 2024-03-22</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('roleCategoryManagementModal')">Close</button>
+                <button class="btn btn-primary" onclick="createNewRoleCategory()">Create New Category</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-portal-scripts.js"></script>
+    <script>
+        // SOP Management specific functions
+        function viewRoleSOPs(roleCategoryId) {
+            const roleData = {
+                'executive-management': {
+                    name: "Executive Management",
+                    count: 8,
+                    description: "SOPs for C-level executives and senior management roles"
+                },
+                'compliance-officers': {
+                    name: "Compliance Officers",
+                    count: 15,
+                    description: "SOPs for compliance officers and regulatory specialists"
+                },
+                'lending-specialists': {
+                    name: "Lending Specialists",
+                    count: 22,
+                    description: "SOPs for mortgage brokers, loan officers, and lending staff"
+                }
+            };
+
+            const role = roleData[roleCategoryId];
+            if (role) {
+                alert(`Role Category: ${role.name}\n\nDescription: ${role.description}\n\nTotal SOPs: ${role.count}\n\nThis would open a detailed view of all SOPs for this role category.`);
+            }
+        }
+
+        function manageRoleCategory(roleCategoryId) {
+            alert(`Managing role category ${roleCategoryId} - This would open the category management interface.`);
+        }
+
+        function viewSOPReview(sopId) {
+            alert(`Viewing SOP review for ${sopId} - This would show detailed review information including history, changes, and compliance status.`);
+        }
+
+        function scheduleSOPReview(sopId) {
+            alert(`Scheduling review for ${sopId} - This would open the review scheduling interface.`);
+        }
+
+        function viewSOPDetails(sopId) {
+            alert(`Viewing SOP details for ${sopId} - This would show comprehensive SOP information including content, procedures, and compliance metrics.`);
+        }
+
+        function editSOP(sopId) {
+            alert(`Editing SOP ${sopId} - This would open the SOP editor interface.`);
+        }
+
+        function createSOP() {
+            const form = document.getElementById('newSOPForm');
+            const formData = new FormData(form);
+            
+            alert('SOP created successfully!');
+            closeModal('newSOPModal');
+            form.reset();
+        }
+
+        function generateSOPReport() {
+            alert('Generating SOP report... This would create a comprehensive PDF report of all SOPs, compliance metrics, and review status.');
+        }
+
+        function exportSOPCompliance() {
+            alert('Exporting SOP compliance data... This would generate a CSV file with all SOP compliance information.');
+        }
+
+        function editRoleCategory(roleCategoryId) {
+            alert(`Editing role category ${roleCategoryId} - This would open the category configuration interface.`);
+        }
+
+        function viewRoleCategoryStats(roleCategoryId) {
+            alert(`Viewing statistics for role category ${roleCategoryId} - This would show detailed analytics including SOP counts, compliance rates, and review trends.`);
+        }
+
+        function createNewRoleCategory() {
+            alert('Creating new role category... This would open the category creation wizard.');
+        }
+
+        // Search functionality
+        document.getElementById('sopSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('.sop-compliance-table tbody tr');
+            
+            rows.forEach(row => {
+                const sopName = row.querySelector('.sop-name').textContent.toLowerCase();
+                if (sopName.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,76 @@
+# Commit Summary
+Hash: 8ba03c3
+Date: 2025-09-19 15:41:37 -0400
+Message: Complete IAM dashboard with dynamic statistics and role/policy management
+
+- Fixed Roles & Policies tab styling to match Users/Groups tabs
+- Implemented complete role management (create, view, edit, delete)
+- Added role-user and role-policy association modals
+- Implemented policies section with full CRUD operations
+- Made all dashboard statistics dynamic with real backend data:
+  * Active Users: counts users with is_active=true
+  * User Groups: total groups from API
+  * Roles: total roles from API
+  * Active Sessions: current active sessions count
+- Fixed backend Role model policy_count property
+- Added comprehensive error handling and loading states
+- Cleaned up debug logging for production readiness
+
+## Changed Files:
+.commit-summary-c3400ae
+.project-stats
+RAG_IMPLEMENTATION.md
+ai_service/main.py
+ai_service/model_adapters.py
+ai_service/requirements.txt
+backend/Dockerfile
+backend/ai_platform/settings.py
+backend/ai_platform/urls.py
+backend/apps/accounts/management/__init__.py
+backend/apps/accounts/management/commands/__init__.py
+backend/apps/accounts/management/commands/cleanup_inactive_sessions.py
+backend/apps/accounts/management/commands/create_sample_groups.py
+backend/apps/accounts/management/commands/create_sample_roles_policies.py
+backend/apps/accounts/middleware.py
+backend/apps/accounts/migrations/0002_usergroup.py
+backend/apps/accounts/migrations/0003_usergroup_avatar_usergroup_color_usergroup_type.py
+backend/apps/accounts/migrations/0004_policy_role_userrole_rolepolicy.py
+backend/apps/accounts/models.py
+backend/apps/accounts/serializers.py
+backend/apps/accounts/urls.py
+backend/apps/accounts/views.py
+backend/create_user.py
+backend/init.sql
+backend/requirements.txt
+docker-compose.yml
+frontend/src/App.js
+frontend/src/components/AdminSidebar.js
+frontend/src/components/InactivityWarning.js
+frontend/src/contexts/AuthContext.js
+frontend/src/pages/AdminPortal.js
+frontend/src/pages/AlertsPage.js
+frontend/src/pages/IamPage.js
+frontend/src/pages/RbacPage.js
+frontend/src/pages/SuperAdminPage.js
+frontend/src/pages/SystemHealthPage.js
+frontend/src/pages/TeamPage.js
+frontend/src/services/api.js
+frontend/src/services/groupService.js
+frontend/src/services/policyService.js
+frontend/src/services/roleService.js
+frontend/src/services/sessionService.js
+frontend/src/services/userService.js
+frontend/src/styles/AdminPortal.css
+rag_service/Dockerfile
+rag_service/context_manager.py
+rag_service/document_processor.py
+rag_service/main.py
+rag_service/requirements-minimal.txt
+rag_service/requirements.txt
+rag_service/structured_data_handler.py
+rag_service/vector_store.py
+rag_service/vision_handler.py
+
+## File Statistics:
+53 files changed
+ 53 files changed, 21652 insertions(+), 151 deletions(-)

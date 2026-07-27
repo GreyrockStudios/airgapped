@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Settings - Admin Portal</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <!-- Admin Portal Specific Styles -->
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    
+    <style>
+        /* Settings Tabs */
+        .settings-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-light);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-color);
+            background: var(--background-tertiary);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+            background: var(--background-tertiary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Settings Sections */
+        .settings-section {
+            background: var(--background-primary);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .section-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            background: var(--background-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group input[readonly] {
+            background: var(--background-tertiary);
+            color: var(--text-muted);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-help {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border-light);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Setting Item */
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info {
+            flex: 1;
+        }
+
+        .setting-title {
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .setting-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .setting-control {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Status Indicators */
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-active { background: rgba(16, 185, 129, 0.2); color: var(--success-color); }
+        .status-inactive { background: rgba(239, 68, 68, 0.2); color: var(--danger-color); }
+        .status-warning { background: rgba(245, 158, 11, 0.2); color: var(--warning-color); }
+
+        /* Configuration Backup */
+        .backup-section {
+            background: var(--background-tertiary);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .backup-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+        }
+
+        .backup-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .backup-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .backup-success { background: rgba(16, 185, 129, 0.2); color: var(--success-color); }
+        .backup-warning { background: rgba(245, 158, 11, 0.2); color: var(--warning-color); }
+
+        .backup-details h4 {
+            margin: 0 0 0.25rem 0;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .backup-details p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            background: var(--background-secondary);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            border: 2px solid var(--border-light);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .close {
+            color: var(--text-secondary);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - Admin Portal</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">AD</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">System Administrator</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-section">
+                        <div class="dropdown-section-title">Profile</div>
+                        <a href="#" class="dropdown-item" onclick="showProfileModal()">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                            <span>View Profile</span>
+                        </a>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">ADMIN PORTAL</div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    
+                    <!-- Main Navigation Section -->
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item">
+                                    <a href="../01-Main-Navigation/admin-portal.html" class="nav-link">
+                                    <i class="fas fa-tachometer-alt nav-icon"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                    <a href="../01-Main-Navigation/alerts.html" class="nav-link">
+                                    <i class="fas fa-bell nav-icon"></i>
+                                    <span>Alerts & Notifications</span>
+                                </a>
+                            </li>
+                                <li class="nav-item">
+                                    <a href="../01-Main-Navigation/system-health.html" class="nav-link">
+                                        <i class="fas fa-heartbeat nav-icon"></i>
+                                        <span>System Health</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- User & Access Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>User & Access Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                        <li class="nav-item">
+                                <a href="../02-User-Access-Management/iam.html" class="nav-link">
+                                    <i class="fas fa-users nav-icon"></i>
+                                    <span>Identity & Access Management</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../02-User-Access-Management/rbac-management.html" class="nav-link">
+                                    <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>RBAC Management</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                                <a href="../02-User-Access-Management/team-management.html" class="nav-link">
+                                    <i class="fas fa-user-friends nav-icon"></i>
+                                    <span>Team Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../02-User-Access-Management/super-admin-dashboard.html" class="nav-link">
+                                    <i class="fas fa-crown nav-icon"></i>
+                                    <span>Super Admin Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+                    </div>
+
+                    <!-- AI System Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>AI System Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-models.html" class="nav-link">
+                                    <i class="fas fa-brain nav-icon"></i>
+                                    <span>AI Models</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-analytics.html" class="nav-link">
+                                    <i class="fas fa-chart-line nav-icon"></i>
+                                    <span>AI Analytics</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-policies.html" class="nav-link">
+                                    <i class="fas fa-cog nav-icon"></i>
+                                    <span>AI Policies</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Compliance & Governance Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Compliance & Governance</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/compliance-dashboard.html" class="nav-link">
+                                    <i class="fas fa-clipboard-check nav-icon"></i>
+                                    <span>Compliance Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/fintrac-compliance.html" class="nav-link">
+                                    <i class="fas fa-file-invoice nav-icon"></i>
+                                    <span>FINTRAC Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/fsra-compliance.html" class="nav-link">
+                                    <i class="fas fa-balance-scale nav-icon"></i>
+                                    <span>FSRA Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/iso27001-compliance.html" class="nav-link">
+                                    <i class="fas fa-certificate nav-icon"></i>
+                                    <span>ISO 27001 Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/cis-controls.html" class="nav-link">
+                                    <i class="fas fa-lock nav-icon"></i>
+                                    <span>CIS Controls</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Policy & Document Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Policy & Document Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/policy-management.html" class="nav-link">
+                                    <i class="fas fa-file-alt nav-icon"></i>
+                                    <span>Policy Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/hr-policies.html" class="nav-link">
+                                    <i class="fas fa-user-tie nav-icon"></i>
+                                    <span>HR Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/it-policies.html" class="nav-link">
+                                    <i class="fas fa-laptop nav-icon"></i>
+                                    <span>IT Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/employment-policies.html" class="nav-link">
+                                    <i class="fas fa-briefcase nav-icon"></i>
+                                    <span>Employment Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/lending-policies.html" class="nav-link">
+                                    <i class="fas fa-hand-holding-usd nav-icon"></i>
+                                    <span>Lending Policies</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Reporting & Analytics Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Reporting & Analytics</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/board-reporting.html" class="nav-link">
+                                    <i class="fas fa-chart-bar nav-icon"></i>
+                                    <span>Board Reporting</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/custom-reports.html" class="nav-link">
+                                    <i class="fas fa-chart-pie nav-icon"></i>
+                                    <span>Custom Reports</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/package-reporting.html" class="nav-link">
+                                    <i class="fas fa-box nav-icon"></i>
+                                    <span>Package Reporting</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Data & Risk Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Data & Risk Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../07-Data-Risk-Management/data-sovereignty.html" class="nav-link">
+                                    <i class="fas fa-database nav-icon"></i>
+                                    <span>Data Sovereignty</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../07-Data-Risk-Management/third-party-risk.html" class="nav-link">
+                                    <i class="fas fa-exclamation-triangle nav-icon"></i>
+                                    <span>Third Party Risk</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Billing & Usage Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Billing & Usage</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../08-Billing-Usage/billing-usage.html" class="nav-link">
+                                    <i class="fas fa-credit-card nav-icon"></i>
+                                    <span>Billing & Usage</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Maintenance & Operations Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Maintenance & Operations</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../09-Maintenance-Operations/system-maintenance.html" class="nav-link">
+                                    <i class="fas fa-tools nav-icon"></i>
+                                    <span>System Maintenance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../09-Maintenance-Operations/backup-recovery.html" class="nav-link">
+                                    <i class="fas fa-hdd nav-icon"></i>
+                                    <span>Backup & Recovery</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Notifications & Alerts Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Notifications & Alerts</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../10-Notifications-Alerts/alert-settings.html" class="nav-link">
+                                    <i class="fas fa-cog nav-icon"></i>
+                                    <span>Alert Settings</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Customer Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Customer Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-dashboard.html" class="nav-link">
+                                    <i class="fas fa-users nav-icon"></i>
+                                    <span>Customer Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-profiles.html" class="nav-link">
+                                    <i class="fas fa-user nav-icon"></i>
+                                    <span>Customer Profiles</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-onboarding.html" class="nav-link">
+                                    <i class="fas fa-user-plus nav-icon"></i>
+                                    <span>Customer Onboarding</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-analytics.html" class="nav-link">
+                                    <i class="fas fa-chart-line nav-icon"></i>
+                                    <span>Customer Analytics</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-billing.html" class="nav-link">
+                                    <i class="fas fa-credit-card nav-icon"></i>
+                                    <span>Customer Billing</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-support.html" class="nav-link">
+                                    <i class="fas fa-headset nav-icon"></i>
+                                    <span>Customer Support</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Integrations Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Integrations</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../12-Integrations/integration-dashboard.html" class="nav-link">
+                                    <i class="fas fa-plug nav-icon"></i>
+                                    <span>Integration Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- API Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>API Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../13-API-Integrations/api-dashboard.html" class="nav-link">
+                                    <i class="fas fa-code nav-icon"></i>
+                                    <span>API Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Module Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Module Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../14-Module-Management/module-dashboard.html" class="nav-link">
+                                    <i class="fas fa-puzzle-piece nav-icon"></i>
+                                    <span>Module Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Support & Ticketing Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Support & Ticketing</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../15-Support-Ticketing/ticket-dashboard.html" class="nav-link">
+                                    <i class="fas fa-ticket-alt nav-icon"></i>
+                                    <span>Ticket Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Actions Section -->
+                    <div class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                                <a href="../../index.html" class="nav-link">
+                                <i class="fas fa-external-link-alt nav-icon"></i>
+                                <span>Exit Admin</span>
+                            </a>
+                        </li>
+                    </ul>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">System Settings</span>
+                    </div>
+                </nav>
+
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>System Settings</h1>
+                    <p>Configure system-wide settings and preferences</p>
+                </div>
+
+                <!-- Page Actions -->
+                <div class="page-actions">
+                    <button class="btn btn-secondary" onclick="openModal('backupConfigModal')">
+                        <i class="fas fa-download"></i>
+                        Backup Config
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('restoreConfigModal')">
+                        <i class="fas fa-upload"></i>
+                        Restore Config
+                    </button>
+                    <button class="btn btn-primary" onclick="saveAllSettings()">
+                        <i class="fas fa-save"></i>
+                        Save All Settings
+                    </button>
+                </div>
+
+                <!-- Settings Tabs -->
+                <div class="settings-tabs">
+                    <button class="tab-btn active" onclick="showTab('general')">General</button>
+                    <button class="tab-btn" onclick="showTab('security')">Security</button>
+                    <button class="tab-btn" onclick="showTab('performance')">Performance</button>
+                    <button class="tab-btn" onclick="showTab('maintenance')">Maintenance</button>
+                    <button class="tab-btn" onclick="showTab('advanced')">Advanced</button>
+                </div>
+
+                <!-- General Settings -->
+                <div id="general" class="tab-content active">
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h3 class="section-title">System Information</h3>
+                        </div>
+                        <p class="section-description">Basic system configuration and identification settings.</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="systemName">System Name</label>
+                                <input type="text" id="systemName" name="systemName" value="Air-Gapped AI System" required>
+                                <div class="form-help">Display name for the system</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="systemVersion">System Version</label>
+                                <input type="text" id="systemVersion" name="systemVersion" value="v2.1.4" readonly>
+                                <div class="form-help">Current system version</div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="timezone">Timezone</label>
+                                <select id="timezone" name="timezone" required>
+                                    <option value="UTC">UTC</option>
+                                    <option value="America/New_York" selected>America/New_York</option>
+                                    <option value="America/Los_Angeles">America/Los_Angeles</option>
+                                    <option value="Europe/London">Europe/London</option>
+                                    <option value="Europe/Paris">Europe/Paris</option>
+                                    <option value="Asia/Tokyo">Asia/Tokyo</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="language">Language</label>
+                                <select id="language" name="language" required>
+                                    <option value="en" selected>English</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="fr">French</option>
+                                    <option value="de">German</option>
+                                    <option value="ja">Japanese</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="systemDescription">System Description</label>
+                            <textarea id="systemDescription" name="systemDescription" rows="3" placeholder="Brief description of the system's purpose and configuration">Air-gapped AI system for secure, isolated AI operations with comprehensive monitoring and management capabilities.</textarea>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h3 class="section-title">Contact Information</h3>
+                        </div>
+                        <p class="section-description">System administrator and support contact details.</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adminEmail">Administrator Email</label>
+                                <input type="email" id="adminEmail" name="adminEmail" value="admin@company.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="supportEmail">Support Email</label>
+                                <input type="email" id="supportEmail" name="supportEmail" value="support@company.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adminPhone">Administrator Phone</label>
+                                <input type="tel" id="adminPhone" name="adminPhone" value="+1 (555) 123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="emergencyContact">Emergency Contact</label>
+                                <input type="tel" id="emergencyContact" name="emergencyContact" value="+1 (555) 987-6543">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div id="security" class="tab-content">
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h3 class="section-title">Authentication Settings</h3>
+                        </div>
+                        <p class="section-description">Configure authentication and access control settings.</p>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Multi-Factor Authentication</div>
+                                <div class="setting-description">Require MFA for all user accounts</div>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="status-indicator status-active">Enabled</span>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Session Timeout</div>
+                                <div class="setting-description">Automatic logout after inactivity</div>
+                            </div>
+                            <div class="setting-control">
+                                <select style="width: 120px;">
+                                    <option value="15">15 minutes</option>
+                                    <option value="30" selected>30 minutes</option>
+                                    <option value="60">1 hour</option>
+                                    <option value="120">2 hours</option>
+                                    <option value="480">8 hours</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Password Policy</div>
+                                <div class="setting-description">Enforce strong password requirements</div>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="status-indicator status-active">Enabled</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passwordMinLength">Minimum Password Length</label>
+                            <input type="number" id="passwordMinLength" name="passwordMinLength" value="12" min="8" max="32">
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h3 class="section-title">Network Security</h3>
+                        </div>
+                        <p class="section-description">Configure network security and firewall settings.</p>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Air-Gap Monitoring</div>
+                                <div class="setting-description">Monitor for air-gap violations</div>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="status-indicator status-active">Active</span>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">IP Allowlist</div>
+                                <div class="setting-description">Restrict access to specific IP addresses</div>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="status-indicator status-active">Enabled</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="allowedIPs">Allowed IP Addresses</label>
+                            <textarea id="allowedIPs" name="allowedIPs" rows="4" placeholder="Enter IP addresses, one per line">192.168.1.0/24
+10.0.0.0/8
+172.16.0.0/12</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Settings -->
+                <div id="performance" class="tab-content">
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h3 class="section-title">Resource Limits</h3>
+                        </div>
+                        <p class="section-description">Configure system resource limits and performance settings.</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="maxCPU">Maximum CPU Usage (%)</label>
+                                <input type="number" id="maxCPU" name="maxCPU" value="80" min="10" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="maxMemory">Maximum Memory Usage (%)</label>
+                                <input type="number" id="maxMemory" name="maxMemory" value="85" min="10" max="100">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="maxDisk">Maximum Disk Usage (%)</label>
+                                <input type="number" id="maxDisk" name="maxDisk" value="90" min="10" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="maxConnections">Maximum Connections</label>
+                                <input type="number" id="maxConnections" name="maxConnections" value="1000" min="10" max="10000">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h3 class="section-title">AI Model Performance</h3>
+                        </div>
+                        <p class="section-description">Configure AI model performance and resource allocation.</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="modelTimeout">Model Response Timeout (seconds)</label>
+                                <input type="number" id="modelTimeout" name="modelTimeout" value="30" min="5" max="300">
+                            </div>
+                            <div class="form-group">
+                                <label for="concurrentModels">Maximum Concurrent Models</label>
+                                <input type="number" id="concurrentModels" name="concurrentModels" value="5" min="1" max="20">
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Auto-scaling</div>
+                                <div class="setting-description">Automatically scale resources based on demand</div>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="status-indicator status-active">Enabled</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Maintenance Settings -->
+                <div id="maintenance" class="tab-content">
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h3 class="section-title">Backup Configuration</h3>
+                        </div>
+                        <p class="section-description">Configure automatic backup settings and schedules.</p>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Automatic Backups</div>
+                                <div class="setting-description">Enable automatic system backups</div>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="status-indicator status-active">Enabled</span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="backupFrequency">Backup Frequency</label>
+                                <select id="backupFrequency" name="backupFrequency">
+                                    <option value="daily" selected>Daily</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="backupTime">Backup Time</label>
+                                <input type="time" id="backupTime" name="backupTime" value="02:00">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="backupRetention">Backup Retention (days)</label>
+                            <input type="number" id="backupRetention" name="backupRetention" value="30" min="1" max="365">
+                        </div>
+
+                        <div class="backup-section">
+                            <h4 style="color: var(--text-primary); margin-bottom: 1rem;">Recent Backups</h4>
+                            <div class="backup-item">
+                                <div class="backup-info">
+                                    <div class="backup-icon backup-success">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="backup-details">
+                                        <h4>Full System Backup</h4>
+                                        <p>Completed 2 hours ago • 2.3 GB</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-small">Download</button>
+                            </div>
+                            <div class="backup-item">
+                                <div class="backup-info">
+                                    <div class="backup-icon backup-warning">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="backup-details">
+                                        <h4>Configuration Backup</h4>
+                                        <p>Completed 1 day ago • 15 MB</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-small">Download</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h3 class="section-title">Maintenance Windows</h3>
+                        </div>
+                        <p class="section-description">Schedule maintenance windows for system updates and maintenance.</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="maintenanceDay">Maintenance Day</label>
+                                <select id="maintenanceDay" name="maintenanceDay">
+                                    <option value="sunday">Sunday</option>
+                                    <option value="monday">Monday</option>
+                                    <option value="tuesday">Tuesday</option>
+                                    <option value="wednesday">Wednesday</option>
+                                    <option value="thursday">Thursday</option>
+                                    <option value="friday">Friday</option>
+                                    <option value="saturday" selected>Saturday</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="maintenanceTime">Maintenance Time</label>
+                                <input type="time" id="maintenanceTime" name="maintenanceTime" value="02:00">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="maintenanceDuration">Maintenance Duration (hours)</label>
+                            <input type="number" id="maintenanceDuration" name="maintenanceDuration" value="4" min="1" max="24">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Settings -->
+                <div id="advanced" class="tab-content">
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h3 class="section-title">System Logging</h3>
+                        </div>
+                        <p class="section-description">Configure system logging and audit trail settings.</p>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Detailed Logging</div>
+                                <div class="setting-description">Enable detailed system logging</div>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="status-indicator status-active">Enabled</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="logLevel">Log Level</label>
+                            <select id="logLevel" name="logLevel">
+                                <option value="debug">Debug</option>
+                                <option value="info" selected>Info</option>
+                                <option value="warning">Warning</option>
+                                <option value="error">Error</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="logRetention">Log Retention (days)</label>
+                            <input type="number" id="logRetention" name="logRetention" value="90" min="1" max="365">
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h3 class="section-title">Development Settings</h3>
+                        </div>
+                        <p class="section-description">Advanced settings for development and debugging.</p>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Debug Mode</div>
+                                <div class="setting-description">Enable debug mode for troubleshooting</div>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="status-indicator status-inactive">Disabled</span>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">API Rate Limiting</div>
+                                <div class="setting-description">Enable API rate limiting</div>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="status-indicator status-active">Enabled</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="apiRateLimit">API Rate Limit (requests per minute)</label>
+                            <input type="number" id="apiRateLimit" name="apiRateLimit" value="1000" min="10" max="10000">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Backup Config Modal -->
+    <div id="backupConfigModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Backup Configuration</h3>
+                <span class="close" onclick="closeModal('backupConfigModal')">&times;</span>
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Create a backup of all system configuration settings.</p>
+                <div style="background: var(--background-tertiary); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Backup Contents</h4>
+                    <ul style="color: var(--text-secondary); margin: 0; padding-left: 1.5rem;">
+                        <li>System settings and preferences</li>
+                        <li>User roles and permissions</li>
+                        <li>AI model configurations</li>
+                        <li>Network and security settings</li>
+                        <li>Backup and maintenance schedules</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="closeModal('backupConfigModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="backupConfiguration()">Create Backup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restore Config Modal -->
+    <div id="restoreConfigModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Restore Configuration</h3>
+                <span class="close" onclick="closeModal('restoreConfigModal')">&times;</span>
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Restore system configuration from a backup file.</p>
+                <div class="form-group">
+                    <label for="configFile">Configuration File</label>
+                    <input type="file" id="configFile" name="configFile" accept=".json,.backup" required>
+                    <div class="form-help">Select a configuration backup file to restore</div>
+                </div>
+                <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid var(--warning-color); border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+                    <h4 style="color: var(--warning-color); margin-bottom: 0.5rem;">Warning</h4>
+                    <p style="color: var(--text-secondary); margin: 0; font-size: 0.9rem;">Restoring configuration will overwrite all current settings. This action cannot be undone.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="closeModal('restoreConfigModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="restoreConfiguration()">Restore Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script src="../expandable-sidebar.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Tab Functions
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Settings Functions
+        function saveAllSettings() {
+            showNotification('Saving all settings...', 'info');
+            
+            // Collect all form data
+            const settingsData = {
+                timestamp: new Date().toISOString(),
+                general: {
+                    systemName: document.getElementById('systemName').value,
+                    timezone: document.getElementById('timezone').value,
+                    language: document.getElementById('language').value,
+                    systemDescription: document.getElementById('systemDescription').value,
+                    adminEmail: document.getElementById('adminEmail').value,
+                    supportEmail: document.getElementById('supportEmail').value,
+                    adminPhone: document.getElementById('adminPhone').value,
+                    emergencyContact: document.getElementById('emergencyContact').value
+                },
+                security: {
+                    mfaEnabled: document.querySelector('#security input[type="checkbox"]').checked,
+                    sessionTimeout: document.querySelector('#security select').value,
+                    passwordPolicy: document.querySelectorAll('#security input[type="checkbox"]')[1].checked,
+                    passwordMinLength: document.getElementById('passwordMinLength').value,
+                    airGapMonitoring: document.querySelectorAll('#security input[type="checkbox"]')[2].checked,
+                    ipAllowlist: document.querySelectorAll('#security input[type="checkbox"]')[3].checked,
+                    allowedIPs: document.getElementById('allowedIPs').value
+                },
+                performance: {
+                    maxCPU: document.getElementById('maxCPU').value,
+                    maxMemory: document.getElementById('maxMemory').value,
+                    maxDisk: document.getElementById('maxDisk').value,
+                    maxConnections: document.getElementById('maxConnections').value,
+                    modelTimeout: document.getElementById('modelTimeout').value,
+                    concurrentModels: document.getElementById('concurrentModels').value,
+                    autoScaling: document.querySelector('#performance input[type="checkbox"]').checked
+                },
+                maintenance: {
+                    automaticBackups: document.querySelector('#maintenance input[type="checkbox"]').checked,
+                    backupFrequency: document.getElementById('backupFrequency').value,
+                    backupTime: document.getElementById('backupTime').value,
+                    backupRetention: document.getElementById('backupRetention').value,
+                    maintenanceDay: document.getElementById('maintenanceDay').value,
+                    maintenanceTime: document.getElementById('maintenanceTime').value,
+                    maintenanceDuration: document.getElementById('maintenanceDuration').value
+                },
+                advanced: {
+                    detailedLogging: document.querySelector('#advanced input[type="checkbox"]').checked,
+                    logLevel: document.getElementById('logLevel').value,
+                    logRetention: document.getElementById('logRetention').value,
+                    debugMode: document.querySelectorAll('#advanced input[type="checkbox"]')[1].checked,
+                    apiRateLimiting: document.querySelectorAll('#advanced input[type="checkbox"]')[2].checked,
+                    apiRateLimit: document.getElementById('apiRateLimit').value
+                }
+            };
+            
+            setTimeout(() => {
+                // Simulate saving to server
+                localStorage.setItem('systemSettings', JSON.stringify(settingsData));
+                showNotification('All settings have been saved successfully!', 'success');
+            }, 1500);
+        }
+
+        function backupConfiguration() {
+            showNotification('Creating configuration backup...', 'info');
+            
+            setTimeout(() => {
+                // Collect current settings
+                const currentSettings = {
+                    backup_type: 'System Configuration Backup',
+                    created_at: new Date().toISOString(),
+                    version: '2.1.4',
+                    settings: {
+                        general: {
+                            systemName: document.getElementById('systemName').value,
+                            timezone: document.getElementById('timezone').value,
+                            language: document.getElementById('language').value,
+                            systemDescription: document.getElementById('systemDescription').value,
+                            adminEmail: document.getElementById('adminEmail').value,
+                            supportEmail: document.getElementById('supportEmail').value,
+                            adminPhone: document.getElementById('adminPhone').value,
+                            emergencyContact: document.getElementById('emergencyContact').value
+                        },
+                        security: {
+                            mfaEnabled: document.querySelector('#security input[type="checkbox"]').checked,
+                            sessionTimeout: document.querySelector('#security select').value,
+                            passwordPolicy: document.querySelectorAll('#security input[type="checkbox"]')[1].checked,
+                            passwordMinLength: document.getElementById('passwordMinLength').value,
+                            airGapMonitoring: document.querySelectorAll('#security input[type="checkbox"]')[2].checked,
+                            ipAllowlist: document.querySelectorAll('#security input[type="checkbox"]')[3].checked,
+                            allowedIPs: document.getElementById('allowedIPs').value
+                        },
+                        performance: {
+                            maxCPU: document.getElementById('maxCPU').value,
+                            maxMemory: document.getElementById('maxMemory').value,
+                            maxDisk: document.getElementById('maxDisk').value,
+                            maxConnections: document.getElementById('maxConnections').value,
+                            modelTimeout: document.getElementById('modelTimeout').value,
+                            concurrentModels: document.getElementById('concurrentModels').value,
+                            autoScaling: document.querySelector('#performance input[type="checkbox"]').checked
+                        },
+                        maintenance: {
+                            automaticBackups: document.querySelector('#maintenance input[type="checkbox"]').checked,
+                            backupFrequency: document.getElementById('backupFrequency').value,
+                            backupTime: document.getElementById('backupTime').value,
+                            backupRetention: document.getElementById('backupRetention').value,
+                            maintenanceDay: document.getElementById('maintenanceDay').value,
+                            maintenanceTime: document.getElementById('maintenanceTime').value,
+                            maintenanceDuration: document.getElementById('maintenanceDuration').value
+                        },
+                        advanced: {
+                            detailedLogging: document.querySelector('#advanced input[type="checkbox"]').checked,
+                            logLevel: document.getElementById('logLevel').value,
+                            logRetention: document.getElementById('logRetention').value,
+                            debugMode: document.querySelectorAll('#advanced input[type="checkbox"]')[1].checked,
+                            apiRateLimiting: document.querySelectorAll('#advanced input[type="checkbox"]')[2].checked,
+                            apiRateLimit: document.getElementById('apiRateLimit').value
+                        }
+                    },
+                    metadata: {
+                        total_settings: 25,
+                        backup_size: '2.1 KB',
+                        checksum: 'a1b2c3d4e5f6g7h8i9j0'
+                    }
+                };
+                
+                // Create and download backup file
+                const blob = new Blob([JSON.stringify(currentSettings, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `system-config-backup-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                closeModal('backupConfigModal');
+                showNotification('Configuration backup created and downloaded successfully!', 'success');
+            }, 2000);
+        }
+
+        function restoreConfiguration() {
+            const fileInput = document.getElementById('configFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showNotification('Please select a configuration file to restore', 'warning');
+                return;
+            }
+            
+            showNotification('Restoring configuration...', 'info');
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const configData = JSON.parse(e.target.result);
+                    
+                    // Validate backup file
+                    if (!configData.backup_type || !configData.settings) {
+                        throw new Error('Invalid configuration file format');
+                    }
+                    
+                    setTimeout(() => {
+                        // Simulate restoring settings
+                        if (configData.settings.general) {
+                            const general = configData.settings.general;
+                            if (general.systemName) document.getElementById('systemName').value = general.systemName;
+                            if (general.timezone) document.getElementById('timezone').value = general.timezone;
+                            if (general.language) document.getElementById('language').value = general.language;
+                            if (general.systemDescription) document.getElementById('systemDescription').value = general.systemDescription;
+                            if (general.adminEmail) document.getElementById('adminEmail').value = general.adminEmail;
+                            if (general.supportEmail) document.getElementById('supportEmail').value = general.supportEmail;
+                            if (general.adminPhone) document.getElementById('adminPhone').value = general.adminPhone;
+                            if (general.emergencyContact) document.getElementById('emergencyContact').value = general.emergencyContact;
+                        }
+                        
+                        // Restore other settings sections
+                        if (configData.settings.security) {
+                            const security = configData.settings.security;
+                            if (security.mfaEnabled !== undefined) document.querySelector('#security input[type="checkbox"]').checked = security.mfaEnabled;
+                            if (security.sessionTimeout) document.querySelector('#security select').value = security.sessionTimeout;
+                            if (security.passwordPolicy !== undefined) document.querySelectorAll('#security input[type="checkbox"]')[1].checked = security.passwordPolicy;
+                            if (security.passwordMinLength) document.getElementById('passwordMinLength').value = security.passwordMinLength;
+                            if (security.airGapMonitoring !== undefined) document.querySelectorAll('#security input[type="checkbox"]')[2].checked = security.airGapMonitoring;
+                            if (security.ipAllowlist !== undefined) document.querySelectorAll('#security input[type="checkbox"]')[3].checked = security.ipAllowlist;
+                            if (security.allowedIPs) document.getElementById('allowedIPs').value = security.allowedIPs;
+                        }
+                        
+                        closeModal('restoreConfigModal');
+                        showNotification('Configuration restored successfully! Please review and save your settings.', 'success');
+                    }, 2000);
+                    
+                } catch (error) {
+                    showNotification('Error: Invalid configuration file format', 'error');
+                }
+            };
+            
+            reader.readAsText(file);
+        }
+
+        // Profile modal functions
+        function showProfileModal() {
+            showNotification('Profile modal opened', 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                border-radius: var(--border-radius-sm);
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                max-width: 400px;
+                box-shadow: var(--shadow-lg);
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            `;
+            
+            const colors = {
+                success: '#10b981',
+                error: '#ef4444',
+                warning: '#f59e0b',
+                info: '#3b82f6'
+            };
+            notification.style.backgroundColor = colors[type] || colors.info;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

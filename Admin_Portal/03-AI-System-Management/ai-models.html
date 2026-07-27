@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Management - Admin Portal</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <!-- Admin Portal Specific Styles -->
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    
+    <style>
+        /* AI Model Card Styles */
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .model-card {
+            background: var(--background-primary);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .model-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .model-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .model-card:hover::before {
+            opacity: 1;
+        }
+
+        .model-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .model-info {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex: 1;
+        }
+
+        .model-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--background-primary);
+            font-size: 1.4rem;
+            box-shadow: 0 4px 12px rgba(0, 255, 136, 0.3);
+        }
+
+        .model-details {
+            flex: 1;
+        }
+
+        .model-details h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .model-type {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .model-details p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .model-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-deployed { background: rgba(16, 185, 129, 0.2); color: var(--success-color); }
+        .status-training { background: rgba(245, 158, 11, 0.2); color: var(--warning-color); }
+        .status-error { background: rgba(239, 68, 68, 0.2); color: var(--danger-color); }
+        .status-pending { background: rgba(59, 130, 246, 0.2); color: var(--info-color); }
+
+        .model-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .model-metric {
+            text-align: center;
+            padding: 0.75rem;
+            background: var(--background-tertiary);
+            border-radius: 8px;
+        }
+
+        .model-metric-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .model-metric-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .model-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.25rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        /* Air-Gap Status Indicator */
+        .air-gap-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .air-gap-active {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success-color);
+        }
+
+        .air-gap-breach {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger-color);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Data Residency Controls */
+        .data-residency {
+            background: var(--background-tertiary);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .residency-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+        }
+
+        .residency-local { color: var(--success-color); }
+        .residency-cloud { color: var(--warning-color); }
+        .residency-mixed { color: var(--danger-color); }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            background: var(--background-secondary);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            border: 2px solid var(--border-light);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .close {
+            color: var(--text-secondary);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            background: var(--background-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Performance Chart Placeholder */
+        .performance-chart {
+            height: 200px;
+            background: linear-gradient(45deg, var(--background-tertiary), var(--background-secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            border: 2px dashed var(--border-light);
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - Admin Portal</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">AD</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">System Administrator</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-section">
+                        <div class="dropdown-section-title">Profile</div>
+                        <a href="#" class="dropdown-item" onclick="showProfileModal()">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                            <span>View Profile</span>
+                        </a>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">ADMIN PORTAL</div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    
+                    <!-- Main Navigation Section -->
+                    <div class="nav-section">
+                    <div class="nav-title">Main Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                                    <a href="../01-Main-Navigation/admin-portal.html" class="nav-link">
+                                <i class="fas fa-tachometer-alt nav-icon"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                                    <a href="../01-Main-Navigation/alerts.html" class="nav-link">
+                                <i class="fas fa-bell nav-icon"></i>
+                                <span>Alerts & Notifications</span>
+                            </a>
+                        </li>
+                                <li class="nav-item">
+                                    <a href="../01-Main-Navigation/system-health.html" class="nav-link">
+                                        <i class="fas fa-heartbeat nav-icon"></i>
+                                        <span>System Health</span>
+                            </a>
+                        </li>
+                    </ul>
+                    </div>
+
+                    <!-- User & Access Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>User & Access Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                        <li class="nav-item">
+                                <a href="../02-User-Access-Management/iam.html" class="nav-link">
+                                    <i class="fas fa-users nav-icon"></i>
+                                    <span>Identity & Access Management</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../02-User-Access-Management/rbac-management.html" class="nav-link">
+                                    <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>RBAC Management</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                                <a href="../02-User-Access-Management/team-management.html" class="nav-link">
+                                    <i class="fas fa-user-friends nav-icon"></i>
+                                    <span>Team Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../02-User-Access-Management/super-admin-dashboard.html" class="nav-link">
+                                    <i class="fas fa-crown nav-icon"></i>
+                                    <span>Super Admin Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+                    </div>
+
+                    <!-- AI System Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>AI System Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-models.html" class="nav-link active">
+                                <i class="fas fa-brain nav-icon"></i>
+                                    <span>AI Models</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-analytics.html" class="nav-link">
+                                <i class="fas fa-chart-line nav-icon"></i>
+                                <span>AI Analytics</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-policies.html" class="nav-link">
+                                    <i class="fas fa-cog nav-icon"></i>
+                                    <span>AI Policies</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Compliance & Governance Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Compliance & Governance</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/compliance-dashboard.html" class="nav-link">
+                                    <i class="fas fa-clipboard-check nav-icon"></i>
+                                    <span>Compliance Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/fintrac-compliance.html" class="nav-link">
+                                    <i class="fas fa-file-invoice nav-icon"></i>
+                                    <span>FINTRAC Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/fsra-compliance.html" class="nav-link">
+                                    <i class="fas fa-balance-scale nav-icon"></i>
+                                    <span>FSRA Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/iso27001-compliance.html" class="nav-link">
+                                    <i class="fas fa-certificate nav-icon"></i>
+                                    <span>ISO 27001 Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/cis-controls.html" class="nav-link">
+                                    <i class="fas fa-lock nav-icon"></i>
+                                    <span>CIS Controls</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Policy & Document Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Policy & Document Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/policy-management.html" class="nav-link">
+                                    <i class="fas fa-file-alt nav-icon"></i>
+                                    <span>Policy Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/hr-policies.html" class="nav-link">
+                                    <i class="fas fa-user-tie nav-icon"></i>
+                                    <span>HR Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/it-policies.html" class="nav-link">
+                                    <i class="fas fa-laptop nav-icon"></i>
+                                    <span>IT Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/employment-policies.html" class="nav-link">
+                                    <i class="fas fa-briefcase nav-icon"></i>
+                                    <span>Employment Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/lending-policies.html" class="nav-link">
+                                    <i class="fas fa-hand-holding-usd nav-icon"></i>
+                                    <span>Lending Policies</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Reporting & Analytics Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Reporting & Analytics</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/board-reporting.html" class="nav-link">
+                                    <i class="fas fa-chart-bar nav-icon"></i>
+                                    <span>Board Reporting</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/custom-reports.html" class="nav-link">
+                                    <i class="fas fa-chart-pie nav-icon"></i>
+                                    <span>Custom Reports</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/package-reporting.html" class="nav-link">
+                                    <i class="fas fa-box nav-icon"></i>
+                                    <span>Package Reporting</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Data & Risk Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Data & Risk Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../07-Data-Risk-Management/data-sovereignty.html" class="nav-link">
+                                    <i class="fas fa-database nav-icon"></i>
+                                    <span>Data Sovereignty</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../07-Data-Risk-Management/third-party-risk.html" class="nav-link">
+                                    <i class="fas fa-exclamation-triangle nav-icon"></i>
+                                    <span>Third Party Risk</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Billing & Usage Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Billing & Usage</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../08-Billing-Usage/billing-usage.html" class="nav-link">
+                                    <i class="fas fa-credit-card nav-icon"></i>
+                                    <span>Billing & Usage</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Maintenance & Operations Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Maintenance & Operations</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../09-Maintenance-Operations/system-maintenance.html" class="nav-link">
+                                    <i class="fas fa-tools nav-icon"></i>
+                                    <span>System Maintenance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../09-Maintenance-Operations/backup-recovery.html" class="nav-link">
+                                    <i class="fas fa-hdd nav-icon"></i>
+                                    <span>Backup & Recovery</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Notifications & Alerts Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Notifications & Alerts</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../10-Notifications-Alerts/alert-settings.html" class="nav-link">
+                                    <i class="fas fa-cog nav-icon"></i>
+                                    <span>Alert Settings</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Customer Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Customer Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-dashboard.html" class="nav-link">
+                                    <i class="fas fa-users nav-icon"></i>
+                                    <span>Customer Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-profiles.html" class="nav-link">
+                                    <i class="fas fa-user nav-icon"></i>
+                                    <span>Customer Profiles</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-onboarding.html" class="nav-link">
+                                    <i class="fas fa-user-plus nav-icon"></i>
+                                    <span>Customer Onboarding</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-analytics.html" class="nav-link">
+                                    <i class="fas fa-chart-line nav-icon"></i>
+                                    <span>Customer Analytics</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-billing.html" class="nav-link">
+                                    <i class="fas fa-credit-card nav-icon"></i>
+                                    <span>Customer Billing</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-support.html" class="nav-link">
+                                    <i class="fas fa-headset nav-icon"></i>
+                                    <span>Customer Support</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Integrations Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Integrations</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../12-Integrations/integration-dashboard.html" class="nav-link">
+                                    <i class="fas fa-plug nav-icon"></i>
+                                    <span>Integration Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- API Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>API Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../13-API-Integrations/api-dashboard.html" class="nav-link">
+                                    <i class="fas fa-code nav-icon"></i>
+                                    <span>API Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Module Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Module Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../14-Module-Management/module-dashboard.html" class="nav-link">
+                                <i class="fas fa-puzzle-piece nav-icon"></i>
+                                    <span>Module Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+                    </div>
+
+                    <!-- Support & Ticketing Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Support & Ticketing</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../15-Support-Ticketing/ticket-dashboard.html" class="nav-link">
+                                    <i class="fas fa-ticket-alt nav-icon"></i>
+                                    <span>Ticket Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Actions Section -->
+                    <div class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                                <a href="../../index.html" class="nav-link">
+                                <i class="fas fa-external-link-alt nav-icon"></i>
+                                <span>Exit Admin</span>
+                            </a>
+                        </li>
+                    </ul>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">AI Model Management</span>
+                    </div>
+                </nav>
+
+                <!-- Air-Gap Status -->
+                <div class="air-gap-status air-gap-active">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Air-Gap Status: ACTIVE</span>
+                </div>
+
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>AI Model Management</h1>
+                    <p>Deploy, monitor, and manage AI models in your air-gapped environment</p>
+                </div>
+
+                <!-- Page Actions -->
+                <div class="page-actions">
+                    <button class="btn btn-secondary" onclick="openModal('modelAnalyticsModal')">
+                        <i class="fas fa-chart-bar"></i>
+                        Model Analytics
+                    </button>
+                    <button class="btn btn-primary" onclick="openModal('deployModelModal')">
+                        <i class="fas fa-plus"></i>
+                        Deploy Model
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Active Models</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Training</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">98.7%</div>
+                        <div class="stat-label">Avg Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1,247</div>
+                        <div class="stat-label">Predictions Today</div>
+                    </div>
+                </div>
+
+                <!-- AI Models -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Deployed Models</h3>
+                    </div>
+                    <div class="model-grid">
+                        <div class="model-card">
+                            <div class="model-header">
+                                <div class="model-info">
+                                    <div class="model-icon">
+                                        <i class="fas fa-brain"></i>
+                                    </div>
+                                    <div class="model-details">
+                                        <h4>GPT-4 Air-Gapped</h4>
+                                        <div class="model-type">Large Language Model</div>
+                                        <p>Version 4.0.1 • Deployed 2 days ago</p>
+                                    </div>
+                                </div>
+                                <span class="model-status status-deployed">Deployed</span>
+                            </div>
+                            
+                            <div class="data-residency">
+                                <div class="residency-indicator residency-local">
+                                    <i class="fas fa-server"></i>
+                                    <span>Data Residency: Local Only</span>
+                                </div>
+                            </div>
+
+                            <div class="model-metrics">
+                                <div class="model-metric">
+                                    <div class="model-metric-value">98.7%</div>
+                                    <div class="model-metric-label">Accuracy</div>
+                                </div>
+                                <div class="model-metric">
+                                    <div class="model-metric-value">245ms</div>
+                                    <div class="model-metric-label">Avg Response</div>
+                                </div>
+                                <div class="model-metric">
+                                    <div class="model-metric-value">1,247</div>
+                                    <div class="model-metric-label">Requests</div>
+                                </div>
+                                <div class="model-metric">
+                                    <div class="model-metric-value">2.3GB</div>
+                                    <div class="model-metric-label">Memory</div>
+                                </div>
+                            </div>
+
+                            <div class="performance-chart">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Performance Chart</span>
+                            </div>
+
+                            <div class="model-actions">
+                                <button class="btn btn-outline btn-small" onclick="viewModelDetails('gpt4')">Details</button>
+                                <button class="btn btn-outline btn-small" onclick="editModel('gpt4')">Configure</button>
+                                <button class="btn btn-outline btn-small" onclick="viewLogs('gpt4')">Logs</button>
+                                <button class="btn btn-danger btn-small" onclick="stopModel('gpt4')">Stop</button>
+                            </div>
+                        </div>
+
+                        <div class="model-card">
+                            <div class="model-header">
+                                <div class="model-info">
+                                    <div class="model-icon">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                    <div class="model-details">
+                                        <h4>Computer Vision v2.1</h4>
+                                        <div class="model-type">Image Recognition</div>
+                                        <p>Version 2.1.3 • Deployed 1 week ago</p>
+                                    </div>
+                                </div>
+                                <span class="model-status status-deployed">Deployed</span>
+                            </div>
+                            
+                            <div class="data-residency">
+                                <div class="residency-indicator residency-local">
+                                    <i class="fas fa-server"></i>
+                                    <span>Data Residency: Local Only</span>
+                                </div>
+                            </div>
+
+                            <div class="model-metrics">
+                                <div class="model-metric">
+                                    <div class="model-metric-value">96.2%</div>
+                                    <div class="model-metric-label">Accuracy</div>
+                                </div>
+                                <div class="model-metric">
+                                    <div class="model-metric-value">89ms</div>
+                                    <div class="model-metric-label">Avg Response</div>
+                                </div>
+                                <div class="model-metric">
+                                    <div class="model-metric-value">3,456</div>
+                                    <div class="model-metric-label">Requests</div>
+                                </div>
+                                <div class="model-metric">
+                                    <div class="model-metric-value">1.8GB</div>
+                                    <div class="model-metric-label">Memory</div>
+                                </div>
+                            </div>
+
+                            <div class="performance-chart">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Performance Chart</span>
+                            </div>
+
+                            <div class="model-actions">
+                                <button class="btn btn-outline btn-small" onclick="viewModelDetails('cv')">Details</button>
+                                <button class="btn btn-outline btn-small" onclick="editModel('cv')">Configure</button>
+                                <button class="btn btn-outline btn-small" onclick="viewLogs('cv')">Logs</button>
+                                <button class="btn btn-danger btn-small" onclick="stopModel('cv')">Stop</button>
+                            </div>
+                        </div>
+
+                        <div class="model-card">
+                            <div class="model-header">
+                                <div class="model-info">
+                                    <div class="model-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="model-details">
+                                        <h4>Predictive Analytics</h4>
+                                        <div class="model-type">Time Series Model</div>
+                                        <p>Version 1.5.2 • Training in progress</p>
+                                    </div>
+                                </div>
+                                <span class="model-status status-training">Training</span>
+                            </div>
+                            
+                            <div class="data-residency">
+                                <div class="residency-indicator residency-local">
+                                    <i class="fas fa-server"></i>
+                                    <span>Data Residency: Local Only</span>
+                                </div>
+                            </div>
+
+                            <div class="model-metrics">
+                                <div class="model-metric">
+                                    <div class="model-metric-value">87.3%</div>
+                                    <div class="model-metric-label">Progress</div>
+                                </div>
+                                <div class="model-metric">
+                                    <div class="model-metric-value">2.1h</div>
+                                    <div class="model-metric-label">ETA</div>
+                                </div>
+                                <div class="model-metric">
+                                    <div class="model-metric-value">0</div>
+                                    <div class="model-metric-label">Requests</div>
+                                </div>
+                                <div class="model-metric">
+                                    <div class="model-metric-value">4.2GB</div>
+                                    <div class="model-metric-label">Memory</div>
+                                </div>
+                            </div>
+
+                            <div class="performance-chart">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Training Progress</span>
+                            </div>
+
+                            <div class="model-actions">
+                                <button class="btn btn-outline btn-small" onclick="viewTrainingProgress('predictive')">Progress</button>
+                                <button class="btn btn-outline btn-small" onclick="pauseTraining('predictive')">Pause</button>
+                                <button class="btn btn-outline btn-small" onclick="viewLogs('predictive')">Logs</button>
+                                <button class="btn btn-danger btn-small" onclick="cancelTraining('predictive')">Cancel</button>
+                            </div>
+                        </div>
+
+                        <div class="model-card">
+                            <div class="model-header">
+                                <div class="model-info">
+                                    <div class="model-icon">
+                                        <i class="fas fa-language"></i>
+                                    </div>
+                                    <div class="model-details">
+                                        <h4>NLP Processor</h4>
+                                        <div class="model-type">Natural Language Processing</div>
+                                        <p>Version 3.2.1 • Deployed 3 days ago</p>
+                                    </div>
+                                </div>
+                                <span class="model-status status-deployed">Deployed</span>
+                            </div>
+                            
+                            <div class="data-residency">
+                                <div class="residency-indicator residency-local">
+                                    <i class="fas fa-server"></i>
+                                    <span>Data Residency: Local Only</span>
+                                </div>
+                            </div>
+
+                            <div class="model-metrics">
+                                <div class="model-metric">
+                                    <div class="model-metric-value">94.8%</div>
+                                    <div class="model-metric-label">Accuracy</div>
+                                </div>
+                                <div class="model-metric">
+                                    <div class="model-metric-value">156ms</div>
+                                    <div class="model-metric-label">Avg Response</div>
+                                </div>
+                                <div class="model-metric">
+                                    <div class="model-metric-value">892</div>
+                                    <div class="model-metric-label">Requests</div>
+                                </div>
+                                <div class="model-metric">
+                                    <div class="model-metric-value">1.5GB</div>
+                                    <div class="model-metric-label">Memory</div>
+                                </div>
+                            </div>
+
+                            <div class="performance-chart">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Performance Chart</span>
+                            </div>
+
+                            <div class="model-actions">
+                                <button class="btn btn-outline btn-small" onclick="viewModelDetails('nlp')">Details</button>
+                                <button class="btn btn-outline btn-small" onclick="editModel('nlp')">Configure</button>
+                                <button class="btn btn-outline btn-small" onclick="viewLogs('nlp')">Logs</button>
+                                <button class="btn btn-danger btn-small" onclick="stopModel('nlp')">Stop</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deploy Model Modal -->
+    <div id="deployModelModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Deploy New Model</h3>
+                <span class="close" onclick="closeModal('deployModelModal')">&times;</span>
+            </div>
+            <form id="deployModelForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modelName">Model Name</label>
+                        <input type="text" id="modelName" name="modelName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modelType">Model Type</label>
+                        <select id="modelType" name="modelType" required>
+                            <option value="">Select type...</option>
+                            <option value="llm">Large Language Model</option>
+                            <option value="vision">Computer Vision</option>
+                            <option value="nlp">Natural Language Processing</option>
+                            <option value="predictive">Predictive Analytics</option>
+                            <option value="custom">Custom Model</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="modelVersion">Version</label>
+                    <input type="text" id="modelVersion" name="modelVersion" placeholder="e.g., 1.0.0" required>
+                </div>
+                <div class="form-group">
+                    <label for="modelDescription">Description</label>
+                    <textarea id="modelDescription" name="modelDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="memoryLimit">Memory Limit (GB)</label>
+                        <input type="number" id="memoryLimit" name="memoryLimit" min="1" max="32" value="4">
+                    </div>
+                    <div class="form-group">
+                        <label for="cpuCores">CPU Cores</label>
+                        <input type="number" id="cpuCores" name="cpuCores" min="1" max="16" value="2">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="modelFile">Model File</label>
+                    <input type="file" id="modelFile" name="modelFile" accept=".pkl,.joblib,.h5,.pb,.onnx" required>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('deployModelModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Deploy Model</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Model Analytics Modal -->
+    <div id="modelAnalyticsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Model Analytics Dashboard</h3>
+                <span class="close" onclick="closeModal('modelAnalyticsModal')">&times;</span>
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Performance Overview</h4>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">98.7%</div>
+                        <div class="stat-label">Overall Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">245ms</div>
+                        <div class="stat-label">Avg Response Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5,695</div>
+                        <div class="stat-label">Total Requests</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">99.2%</div>
+                        <div class="stat-label">Uptime</div>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="closeModal('modelAnalyticsModal')">Close</button>
+                <button class="btn btn-primary" onclick="exportAnalytics()">Export Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script src="../expandable-sidebar.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Model Management Functions
+        function viewModelDetails(modelId) {
+            const modelData = getModelData(modelId);
+            showNotification(`Viewing details for ${modelData.name}`, 'info');
+            
+            // Create detailed model view
+            const detailsWindow = window.open('', '_blank', 'width=800,height=600');
+            detailsWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>${modelData.name} - Model Details</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+                        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+                        .header { border-bottom: 2px solid #8b5cf6; padding-bottom: 10px; margin-bottom: 20px; }
+                        .metric { display: flex; justify-content: space-between; padding: 10px; background: #f8f9fa; margin: 5px 0; border-radius: 4px; }
+                        .status { padding: 4px 8px; border-radius: 4px; color: white; font-weight: bold; }
+                        .active { background: #10b981; }
+                        .training { background: #f59e0b; }
+                    </style>
+                </head>
+                <body>
+                    <div class="container">
+                        <div class="header">
+                            <h1>${modelData.name}</h1>
+                            <span class="status ${modelData.status.toLowerCase()}">${modelData.status}</span>
+                        </div>
+                        <div class="metric"><strong>Model ID:</strong> <span>${modelId}</span></div>
+                        <div class="metric"><strong>Version:</strong> <span>${modelData.version}</span></div>
+                        <div class="metric"><strong>Type:</strong> <span>${modelData.type}</span></div>
+                        <div class="metric"><strong>Uptime:</strong> <span>${modelData.uptime}</span></div>
+                        <div class="metric"><strong>Requests/Hour:</strong> <span>${modelData.requestsPerHour}</span></div>
+                        <div class="metric"><strong>Success Rate:</strong> <span>${modelData.successRate}</span></div>
+                        <div class="metric"><strong>Avg Response Time:</strong> <span>${modelData.avgResponseTime}</span></div>
+                        <div class="metric"><strong>GPU Usage:</strong> <span>${modelData.gpuUsage}</span></div>
+                        <div class="metric"><strong>Memory Usage:</strong> <span>${modelData.memoryUsage}</span></div>
+                        <div class="metric"><strong>Last Updated:</strong> <span>${modelData.lastUpdated}</span></div>
+                    </div>
+                </body>
+                </html>
+            `);
+            detailsWindow.document.close();
+        }
+
+        function editModel(modelId) {
+            const modelData = getModelData(modelId);
+            showNotification(`Opening configuration for ${modelData.name}`, 'info');
+            
+            // Create configuration modal content
+            const configWindow = window.open('', '_blank', 'width=600,height=500');
+            configWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Configure ${modelData.name}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+                        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+                        .form-group { margin-bottom: 15px; }
+                        label { display: block; margin-bottom: 5px; font-weight: bold; }
+                        input, select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+                        .btn { padding: 10px 20px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; }
+                        .btn-primary { background: #8b5cf6; color: white; }
+                        .btn-secondary { background: #6b7280; color: white; }
+                    </style>
+                </head>
+                <body>
+                    <div class="container">
+                        <h1>Configure ${modelData.name}</h1>
+                        <form>
+                            <div class="form-group">
+                                <label>Model Name:</label>
+                                <input type="text" value="${modelData.name}" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Max Concurrent Requests:</label>
+                                <input type="number" value="100" min="1" max="1000">
+                            </div>
+                            <div class="form-group">
+                                <label>Timeout (seconds):</label>
+                                <input type="number" value="30" min="5" max="300">
+                            </div>
+                            <div class="form-group">
+                                <label>Auto-scaling:</label>
+                                <select>
+                                    <option>Enabled</option>
+                                    <option>Disabled</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Priority Level:</label>
+                                <select>
+                                    <option>High</option>
+                                    <option>Medium</option>
+                                    <option>Low</option>
+                                </select>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="alert('Configuration saved!'); window.close();">Save Changes</button>
+                            <button type="button" class="btn btn-secondary" onclick="window.close();">Cancel</button>
+                        </form>
+                    </div>
+                </body>
+                </html>
+            `);
+            configWindow.document.close();
+        }
+
+        function viewLogs(modelId) {
+            const modelData = getModelData(modelId);
+            showNotification(`Opening logs for ${modelData.name}`, 'info');
+            
+            // Generate sample log data
+            const logs = generateSampleLogs(modelId);
+            
+            const logsWindow = window.open('', '_blank', 'width=900,height=600');
+            logsWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>${modelData.name} - Logs</title>
+                    <style>
+                        body { font-family: 'Courier New', monospace; padding: 20px; background: #1a1a1a; color: #f0f0f0; }
+                        .container { max-width: 900px; margin: 0 auto; }
+                        .log-entry { padding: 5px; margin: 2px 0; border-radius: 3px; }
+                        .log-info { background: #1e40af; }
+                        .log-warn { background: #d97706; }
+                        .log-error { background: #dc2626; }
+                        .log-success { background: #059669; }
+                        .header { border-bottom: 2px solid #8b5cf6; padding-bottom: 10px; margin-bottom: 20px; color: #8b5cf6; }
+                    </style>
+                </head>
+                <body>
+                    <div class="container">
+                        <div class="header">
+                            <h1>${modelData.name} - System Logs</h1>
+                            <p>Real-time model activity and system events</p>
+                        </div>
+                        <div class="logs">
+                            ${logs.map(log => `<div class="log-entry log-${log.level}">[${log.timestamp}] ${log.level.toUpperCase()}: ${log.message}</div>`).join('')}
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `);
+            logsWindow.document.close();
+        }
+
+        function stopModel(modelId) {
+            const modelData = getModelData(modelId);
+            if (confirm(`Are you sure you want to stop ${modelData.name}? This will interrupt all active requests.`)) {
+                // Simulate stopping the model
+                showNotification(`Stopping ${modelData.name}...`, 'warning');
+                
+                // Update model card status
+                setTimeout(() => {
+                    const modelCard = document.querySelector(`[data-model-id="${modelId}"]`);
+                    if (modelCard) {
+                        const statusBadge = modelCard.querySelector('.status-badge');
+                        if (statusBadge) {
+                            statusBadge.textContent = 'Stopped';
+                            statusBadge.className = 'status-badge status-stopped';
+                        }
+                        
+                        // Disable action buttons
+                        const actionButtons = modelCard.querySelectorAll('.btn');
+                        actionButtons.forEach(btn => {
+                            if (!btn.textContent.includes('Details')) {
+                                btn.disabled = true;
+                                btn.style.opacity = '0.5';
+                            }
+                        });
+                    }
+                    
+                    showNotification(`${modelData.name} has been stopped successfully`, 'success');
+                }, 2000);
+            }
+        }
+
+        function viewTrainingProgress(modelId) {
+            const modelData = getModelData(modelId);
+            showNotification(`Viewing training progress for ${modelData.name}`, 'info');
+            
+            // Create training progress window
+            const progressWindow = window.open('', '_blank', 'width=700,height=500');
+            progressWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>${modelData.name} - Training Progress</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+                        .container { max-width: 700px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+                        .progress-bar { width: 100%; height: 20px; background: #e5e7eb; border-radius: 10px; margin: 10px 0; }
+                        .progress-fill { height: 100%; background: linear-gradient(90deg, #8b5cf6, #06b6d4); border-radius: 10px; transition: width 0.3s ease; }
+                        .metric { display: flex; justify-content: space-between; padding: 10px; background: #f8f9fa; margin: 5px 0; border-radius: 4px; }
+                        .header { border-bottom: 2px solid #8b5cf6; padding-bottom: 10px; margin-bottom: 20px; }
+                        .status { padding: 4px 8px; border-radius: 4px; background: #f59e0b; color: white; font-weight: bold; }
+                    </style>
+                </head>
+                <body>
+                    <div class="container">
+                        <div class="header">
+                            <h1>${modelData.name} - Training Progress</h1>
+                            <span class="status">Training In Progress</span>
+                        </div>
+                        <div>
+                            <h3>Overall Progress</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 73%;"></div>
+                            </div>
+                            <p>73% Complete - Epoch 73/100</p>
+                        </div>
+                        <div class="metric"><strong>Training Accuracy:</strong> <span>94.2%</span></div>
+                        <div class="metric"><strong>Validation Accuracy:</strong> <span>91.8%</span></div>
+                        <div class="metric"><strong>Loss:</strong> <span>0.0642</span></div>
+                        <div class="metric"><strong>Learning Rate:</strong> <span>0.001</span></div>
+                        <div class="metric"><strong>Batch Size:</strong> <span>32</span></div>
+                        <div class="metric"><strong>Time Elapsed:</strong> <span>2h 14m</span></div>
+                        <div class="metric"><strong>Estimated Time Remaining:</strong> <span>42 minutes</span></div>
+                        <div class="metric"><strong>GPU Utilization:</strong> <span>89%</span></div>
+                        <div class="metric"><strong>Memory Usage:</strong> <span>11.2 GB / 16 GB</span></div>
+                    </div>
+                </body>
+                </html>
+            `);
+            progressWindow.document.close();
+        }
+
+        function pauseTraining(modelId) {
+            const modelData = getModelData(modelId);
+            if (confirm(`Pause training for ${modelData.name}? You can resume later.`)) {
+                showNotification(`Pausing training for ${modelData.name}...`, 'warning');
+                
+                setTimeout(() => {
+                    // Update model card status
+                    const modelCard = document.querySelector(`[data-model-id="${modelId}"]`);
+                    if (modelCard) {
+                        const statusBadge = modelCard.querySelector('.status-badge');
+                        if (statusBadge) {
+                            statusBadge.textContent = 'Paused';
+                            statusBadge.className = 'status-badge status-paused';
+                        }
+                    }
+                    
+                    showNotification(`Training for ${modelData.name} has been paused`, 'success');
+                }, 1500);
+            }
+        }
+
+        function cancelTraining(modelId) {
+            const modelData = getModelData(modelId);
+            if (confirm(`Are you sure you want to cancel training for ${modelData.name}? This action cannot be undone and all training progress will be lost.`)) {
+                showNotification(`Cancelling training for ${modelData.name}...`, 'error');
+                
+                setTimeout(() => {
+                    // Update model card status
+                    const modelCard = document.querySelector(`[data-model-id="${modelId}"]`);
+                    if (modelCard) {
+                        const statusBadge = modelCard.querySelector('.status-badge');
+                        if (statusBadge) {
+                            statusBadge.textContent = 'Cancelled';
+                            statusBadge.className = 'status-badge status-cancelled';
+                        }
+                        
+                        // Update action buttons
+                        const actionButtons = modelCard.querySelectorAll('.btn');
+                        actionButtons.forEach(btn => {
+                            btn.disabled = true;
+                            btn.style.opacity = '0.5';
+                        });
+                    }
+                    
+                    showNotification(`Training for ${modelData.name} has been cancelled`, 'success');
+                }, 2000);
+            }
+        }
+
+        function exportAnalytics() {
+            showNotification('Generating analytics report...', 'info');
+            
+            // Generate comprehensive analytics data
+            const analyticsData = {
+                timestamp: new Date().toISOString(),
+                reportType: 'AI Models Analytics Report',
+                generatedBy: 'Admin User',
+                period: 'Last 30 Days',
+                summary: {
+                    totalModels: 4,
+                    activeModels: 3,
+                    trainingModels: 1,
+                    totalRequests: 328747,
+                    avgResponseTime: 164,
+                    overallSuccessRate: 97.2
+                },
+                modelMetrics: [
+                    {
+                        modelId: 'gpt4',
+                        name: 'GPT-4 Turbo',
+                        status: 'Active',
+                        requests: 142356,
+                        successRate: 99.1,
+                        avgResponseTime: 145,
+                        uptime: '99.2%',
+                        gpuUsage: 78.4,
+                        memoryUsage: 12.8
+                    },
+                    {
+                        modelId: 'cv',
+                        name: 'Computer Vision Model',
+                        status: 'Active',
+                        requests: 98234,
+                        successRate: 96.8,
+                        avgResponseTime: 187,
+                        uptime: '97.8%',
+                        gpuUsage: 82.1,
+                        memoryUsage: 8.4
+                    },
+                    {
+                        modelId: 'nlp',
+                        name: 'NLP Processor',
+                        status: 'Active',
+                        requests: 88157,
+                        successRate: 98.4,
+                        avgResponseTime: 132,
+                        uptime: '99.4%',
+                        gpuUsage: 65.2,
+                        memoryUsage: 6.2
+                    },
+                    {
+                        modelId: 'predictive',
+                        name: 'Predictive Analytics Model',
+                        status: 'Training',
+                        trainingProgress: 73,
+                        trainingAccuracy: 94.2,
+                        validationAccuracy: 91.8,
+                        epochsCompleted: 73,
+                        totalEpochs: 100
+                    }
+                ],
+                resourceUtilization: {
+                    avgCpuUsage: 67.4,
+                    avgGpuUsage: 78.9,
+                    avgMemoryUsage: 82.1,
+                    avgNetworkIO: 234.5,
+                    avgDiskIO: 156.7
+                },
+                recommendations: [
+                    'Consider scaling up GPU resources during peak hours',
+                    'Monitor GPT-4 Turbo memory usage - approaching limits',
+                    'Predictive Analytics model training progressing well',
+                    'Computer Vision model may benefit from optimization'
+                ]
+            };
+
+            // Create and download the report
+            const blob = new Blob([JSON.stringify(analyticsData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ai-models-analytics-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showNotification('Analytics report exported successfully', 'success');
+            closeModal('modelAnalyticsModal');
+        }
+
+        // Form submission
+        document.getElementById('deployModelForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(e.target);
+            const modelData = {
+                name: formData.get('modelName'),
+                type: formData.get('modelType'),
+                version: formData.get('modelVersion'),
+                environment: formData.get('environment'),
+                resources: formData.get('resources')
+            };
+            
+            showNotification(`Deploying ${modelData.name}...`, 'info');
+            
+            // Simulate deployment process
+            setTimeout(() => {
+                showNotification(`${modelData.name} deployed successfully!`, 'success');
+                
+                // Add new model card to the grid (simulate)
+                console.log('New model deployed:', modelData);
+                
+                // Reset form and close modal
+                e.target.reset();
+                closeModal('deployModelModal');
+            }, 3000);
+        });
+
+        // Helper Functions
+        function getModelData(modelId) {
+            const models = {
+                'gpt4': {
+                    name: 'GPT-4 Turbo',
+                    version: '4.0.1',
+                    type: 'Language Model',
+                    status: 'Active',
+                    uptime: '99.2%',
+                    requestsPerHour: 2847,
+                    successRate: '99.1%',
+                    avgResponseTime: '145ms',
+                    gpuUsage: '78.4%',
+                    memoryUsage: '12.8 GB',
+                    lastUpdated: '2024-01-15 14:30:25'
+                },
+                'cv': {
+                    name: 'Computer Vision Model',
+                    version: '2.3.4',
+                    type: 'Computer Vision',
+                    status: 'Active',
+                    uptime: '97.8%',
+                    requestsPerHour: 1923,
+                    successRate: '96.8%',
+                    avgResponseTime: '187ms',
+                    gpuUsage: '82.1%',
+                    memoryUsage: '8.4 GB',
+                    lastUpdated: '2024-01-15 14:28:12'
+                },
+                'nlp': {
+                    name: 'NLP Processor',
+                    version: '1.8.2',
+                    type: 'Natural Language Processing',
+                    status: 'Active',
+                    uptime: '99.4%',
+                    requestsPerHour: 1654,
+                    successRate: '98.4%',
+                    avgResponseTime: '132ms',
+                    gpuUsage: '65.2%',
+                    memoryUsage: '6.2 GB',
+                    lastUpdated: '2024-01-15 14:25:43'
+                },
+                'predictive': {
+                    name: 'Predictive Analytics Model',
+                    version: '3.1.0',
+                    type: 'Predictive Analytics',
+                    status: 'Training',
+                    uptime: '96.9%',
+                    requestsPerHour: 0,
+                    successRate: 'N/A',
+                    avgResponseTime: 'N/A',
+                    gpuUsage: '89.3%',
+                    memoryUsage: '11.2 GB',
+                    lastUpdated: '2024-01-15 14:22:07'
+                }
+            };
+            
+            return models[modelId] || {
+                name: 'Unknown Model',
+                version: '1.0.0',
+                type: 'Unknown',
+                status: 'Unknown',
+                uptime: '0%',
+                requestsPerHour: 0,
+                successRate: '0%',
+                avgResponseTime: '0ms',
+                gpuUsage: '0%',
+                memoryUsage: '0 GB',
+                lastUpdated: 'Never'
+            };
+        }
+
+        function generateSampleLogs(modelId) {
+            const modelData = getModelData(modelId);
+            const now = new Date();
+            const logs = [];
+            
+            // Generate recent log entries
+            for (let i = 0; i < 20; i++) {
+                const timestamp = new Date(now.getTime() - (i * 30000)).toISOString().slice(0, 19);
+                const logTypes = [
+                    { level: 'info', message: `Model ${modelData.name} processed request successfully` },
+                    { level: 'info', message: `Health check passed for ${modelData.name}` },
+                    { level: 'warn', message: `High memory usage detected: ${modelData.memoryUsage}` },
+                    { level: 'success', message: `Request completed in ${modelData.avgResponseTime}` },
+                    { level: 'info', message: `GPU utilization: ${modelData.gpuUsage}` },
+                    { level: 'error', message: 'Request timeout after 30 seconds' },
+                    { level: 'info', message: 'Model weights updated successfully' },
+                    { level: 'warn', message: 'Rate limit approaching for current hour' }
+                ];
+                
+                const randomLog = logTypes[Math.floor(Math.random() * logTypes.length)];
+                logs.push({
+                    timestamp: timestamp,
+                    level: randomLog.level,
+                    message: randomLog.message
+                });
+            }
+            
+            return logs;
+        }
+
+        // Profile modal functions
+        function showProfileModal() {
+            showNotification('Profile functionality would be available here', 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification-banner ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 10000;
+                background: var(--background-primary);
+                border: 1px solid var(--border-light);
+                border-radius: 8px;
+                padding: 1rem 1.5rem;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                max-width: 400px;
+                animation: slideInRight 0.3s ease;
+            `;
+            
+            // Set colors based on type
+            switch (type) {
+                case 'success':
+                    notification.style.borderLeftColor = 'var(--success-color)';
+                    notification.style.borderLeftWidth = '4px';
+                    break;
+                case 'error':
+                    notification.style.borderLeftColor = 'var(--danger-color)';
+                    notification.style.borderLeftWidth = '4px';
+                    break;
+                case 'warning':
+                    notification.style.borderLeftColor = 'var(--warning-color)';
+                    notification.style.borderLeftWidth = '4px';
+                    break;
+                default:
+                    notification.style.borderLeftColor = 'var(--info-color)';
+                    notification.style.borderLeftWidth = '4px';
+            }
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="color: var(--text-primary); font-size: 0.9rem;">${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" 
+                            style="background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1rem; padding: 0; margin-left: auto;">&times;</button>
+                </div>
+            `;
+            
+            // Add animation styles
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideInRight {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            if (!document.querySelector('style[data-notification-styles]')) {
+                style.setAttribute('data-notification-styles', 'true');
+                document.head.appendChild(style);
+            }
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.style.animation = 'slideInRight 0.3s ease reverse';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

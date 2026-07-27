@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy Viewer | CIS Controls | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    
+    <style>
+        .viewer-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .viewer-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .viewer-description {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .viewer-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+        
+        .policy-selector {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+        
+        .btn-viewer {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-viewer.btn-primary {
+            background: var(--accent-primary);
+            color: white;
+        }
+        
+        .btn-viewer.btn-secondary {
+            background: var(--background-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-viewer:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .viewer-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            height: calc(100vh - 300px);
+        }
+        
+        .policy-sidebar {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+        
+        .sidebar-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .policy-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .policy-item {
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+        
+        .policy-item:hover {
+            background: var(--background-hover);
+        }
+        
+        .policy-item.active {
+            background: var(--accent-primary);
+            color: white;
+        }
+        
+        .policy-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .policy-meta {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+        
+        .document-viewer {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        
+        .document-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .document-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .document-meta {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .document-content {
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+        
+        .document-content h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 2rem 0 1rem 0;
+        }
+        
+        .document-content h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 1.5rem 0 0.75rem 0;
+        }
+        
+        .document-content h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 1rem 0 0.5rem 0;
+        }
+        
+        .document-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .document-content ul, .document-content ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+        
+        .document-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .document-actions {
+            position: sticky;
+            top: 0;
+            background: var(--background-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        
+        .download-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-download {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-download.btn-pdf {
+            background: #dc2626;
+            color: white;
+        }
+        
+        .btn-download.btn-docx {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .btn-download.btn-txt {
+            background: var(--background-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        
+        .modification-tracker {
+            background: var(--background-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .tracker-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .modification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .modification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .modification-info {
+            flex: 1;
+        }
+        
+        .modification-type {
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
+        
+        .modification-date {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .modification-user {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .empty-state p {
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="breadcrumb">
+                    <a href="../compliance-dashboard.html">Compliance</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <a href="cis-controls.html">CIS Controls</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span>Policy Viewer</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-menu">
+                    <div class="user-avatar" onclick="toggleUserMenu()">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="../profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="../settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="../logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav class="app-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>CIS Controls</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="cis-controls.html"><i class="fas fa-shield-alt"></i> Overview</a></li>
+                <li><a href="document-management.html"><i class="fas fa-file-alt"></i> Document Management</a></li>
+                <li><a href="policy-version-control.html"><i class="fas fa-code-branch"></i> Version Control</a></li>
+                <li><a href="policy-assignment.html"><i class="fas fa-link"></i> Policy Assignment</a></li>
+                <li class="active"><a href="policy-viewer.html"><i class="fas fa-eye"></i> Policy Viewer</a></li>
+                <li><a href="compliance-tracking.html"><i class="fas fa-chart-line"></i> Compliance Tracking</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="viewer-header">
+                <h1 class="viewer-title">Policy Viewer & Downloader</h1>
+                <p class="viewer-description">
+                    View, download, and track modifications for all CIS Control policies with comprehensive document management capabilities.
+                </p>
+            </div>
+
+            <!-- Viewer Controls -->
+            <div class="viewer-controls">
+                <select class="policy-selector" id="policySelector" onchange="loadPolicy()">
+                    <option value="">Select a policy to view</option>
+                    <option value="asset-inventory-policy">Asset Inventory Policy</option>
+                    <option value="software-inventory-policy">Software Inventory Policy</option>
+                    <option value="data-protection-policy">Data Protection Policy</option>
+                    <option value="secure-configuration-policy">Secure Configuration Policy</option>
+                    <option value="account-management-policy">Account Management Policy</option>
+                    <option value="access-control-policy">Access Control Policy</option>
+                    <option value="vulnerability-management-policy">Vulnerability Management Policy</option>
+                    <option value="audit-log-management-policy">Audit Log Management Policy</option>
+                    <option value="email-security-policy">Email Security Policy</option>
+                    <option value="malware-defense-policy">Malware Defense Policy</option>
+                    <option value="data-recovery-policy">Data Recovery Policy</option>
+                    <option value="network-infrastructure-policy">Network Infrastructure Policy</option>
+                    <option value="network-monitoring-policy">Network Monitoring Policy</option>
+                    <option value="security-awareness-policy">Security Awareness Policy</option>
+                    <option value="service-provider-policy">Service Provider Policy</option>
+                    <option value="application-security-policy">Application Security Policy</option>
+                    <option value="incident-response-policy">Incident Response Policy</option>
+                    <option value="penetration-testing-policy">Penetration Testing Policy</option>
+                </select>
+                <button class="btn-viewer btn-primary" onclick="refreshPolicies()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+
+            <!-- Viewer Container -->
+            <div class="viewer-container">
+                <!-- Policy Sidebar -->
+                <div class="policy-sidebar">
+                    <h3 class="sidebar-title">Available Policies</h3>
+                    <ul class="policy-list" id="policyList">
+                        <li class="policy-item" onclick="selectPolicy('asset-inventory-policy')">
+                            <div class="policy-name">Asset Inventory Policy</div>
+                            <div class="policy-meta">v2.1 • Control 1</div>
+                        </li>
+                        <li class="policy-item" onclick="selectPolicy('software-inventory-policy')">
+                            <div class="policy-name">Software Inventory Policy</div>
+                            <div class="policy-meta">v2.0 • Control 2</div>
+                        </li>
+                        <li class="policy-item" onclick="selectPolicy('data-protection-policy')">
+                            <div class="policy-name">Data Protection Policy</div>
+                            <div class="policy-meta">v1.9 • Control 3</div>
+                        </li>
+                        <li class="policy-item" onclick="selectPolicy('secure-configuration-policy')">
+                            <div class="policy-name">Secure Configuration Policy</div>
+                            <div class="policy-meta">v2.2 • Control 4</div>
+                        </li>
+                        <li class="policy-item" onclick="selectPolicy('account-management-policy')">
+                            <div class="policy-name">Account Management Policy</div>
+                            <div class="policy-meta">v1.8 • Control 5</div>
+                        </li>
+                        <li class="policy-item" onclick="selectPolicy('access-control-policy')">
+                            <div class="policy-name">Access Control Policy</div>
+                            <div class="policy-meta">v2.1 • Control 6</div>
+                        </li>
+                        <li class="policy-item" onclick="selectPolicy('vulnerability-management-policy')">
+                            <div class="policy-name">Vulnerability Management Policy</div>
+                            <div class="policy-meta">v1.7 • Control 7</div>
+                        </li>
+                        <li class="policy-item" onclick="selectPolicy('audit-log-management-policy')">
+                            <div class="policy-name">Audit Log Management Policy</div>
+                            <div class="policy-meta">v1.6 • Control 8</div>
+                        </li>
+                        <li class="policy-item" onclick="selectPolicy('email-security-policy')">
+                            <div class="policy-name">Email Security Policy</div>
+                            <div class="policy-meta">v2.1 • Control 9</div>
+                        </li>
+                        <li class="policy-item" onclick="selectPolicy('malware-defense-policy')">
+                            <div class="policy-name">Malware Defense Policy</div>
+                            <div class="policy-meta">v2.3 • Control 10</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Document Viewer -->
+                <div class="document-viewer" id="documentViewer">
+                    <div class="empty-state">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>Select a Policy</h3>
+                        <p>Choose a policy from the sidebar to view its content</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // Sidebar toggle function
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('collapsed');
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Global variables
+        let currentPolicy = null;
+
+        // Policy data
+        const policies = {
+            'asset-inventory-policy': {
+                title: 'Asset Inventory Policy',
+                version: 'v2.1',
+                control: 'Control 1',
+                lastModified: '2024-01-15',
+                modifiedBy: 'John Smith',
+                content: `
+                    <h1>Asset Inventory Policy</h1>
+                    
+                    <h2>1. Purpose</h2>
+                    <p>This policy establishes guidelines for maintaining an accurate and up-to-date inventory of all technology assets within the organization. The purpose is to ensure proper asset management, security, and compliance with regulatory requirements.</p>
+                    
+                    <h2>2. Scope</h2>
+                    <p>This policy applies to all technology assets owned, leased, or managed by the organization, including but not limited to:</p>
+                    <ul>
+                        <li>Desktop computers and laptops</li>
+                        <li>Servers and network equipment</li>
+                        <li>Mobile devices and tablets</li>
+                        <li>Printers and peripherals</li>
+                        <li>Software applications and licenses</li>
+                    </ul>
+                    
+                    <h2>3. Asset Discovery</h2>
+                    <p>All assets must be discovered and inventoried using automated tools and manual processes. The discovery process should include:</p>
+                    <ul>
+                        <li>Network scanning and discovery</li>
+                        <li>DHCP logging analysis</li>
+                        <li>Physical asset audits</li>
+                        <li>Software inventory scanning</li>
+                    </ul>
+                    
+                    <h2>4. Asset Classification</h2>
+                    <p>Assets must be classified according to their criticality and sensitivity:</p>
+                    <ul>
+                        <li><strong>Critical:</strong> Essential for business operations</li>
+                        <li><strong>Important:</strong> Significant impact if unavailable</li>
+                        <li><strong>Standard:</strong> Normal business use</li>
+                        <li><strong>Low:</strong> Minimal business impact</li>
+                    </ul>
+                    
+                    <h2>5. Responsibilities</h2>
+                    <p><strong>IT Asset Manager:</strong> Overall responsibility for asset inventory management</p>
+                    <p><strong>System Administrators:</strong> Technical implementation and maintenance</p>
+                    <p><strong>Department Heads:</strong> Asset accountability and compliance</p>
+                    
+                    <h2>6. Compliance</h2>
+                    <p>This policy supports compliance with CIS Control 1 and related regulatory requirements. Regular audits will be conducted to ensure adherence to this policy.</p>
+                `,
+                modifications: [
+                    { type: 'Updated', date: '2024-01-15', user: 'John Smith', description: 'Added mobile device inventory requirements' },
+                    { type: 'Revised', date: '2024-01-10', user: 'Sarah Johnson', description: 'Updated asset classification criteria' },
+                    { type: 'Created', date: '2024-01-01', user: 'Mike Chen', description: 'Initial policy creation' }
+                ]
+            },
+            'software-inventory-policy': {
+                title: 'Software Inventory Policy',
+                version: 'v2.0',
+                control: 'Control 2',
+                lastModified: '2024-01-12',
+                modifiedBy: 'Sarah Johnson',
+                content: `
+                    <h1>Software Inventory Policy</h1>
+                    
+                    <h2>1. Purpose</h2>
+                    <p>This policy establishes guidelines for maintaining an accurate and up-to-date inventory of all software assets within the organization. The purpose is to ensure proper software management, licensing compliance, and security.</p>
+                    
+                    <h2>2. Scope</h2>
+                    <p>This policy applies to all software applications, operating systems, and related components installed on organizational assets, including:</p>
+                    <ul>
+                        <li>Operating systems and system software</li>
+                        <li>Business applications and productivity software</li>
+                        <li>Security software and tools</li>
+                        <li>Development tools and utilities</li>
+                        <li>Open source and freeware applications</li>
+                    </ul>
+                    
+                    <h2>3. Software Discovery</h2>
+                    <p>Software discovery must be performed using automated tools and manual verification:</p>
+                    <ul>
+                        <li>Automated software scanning</li>
+                        <li>License management systems</li>
+                        <li>Manual verification and documentation</li>
+                        <li>Regular compliance audits</li>
+                    </ul>
+                    
+                    <h2>4. License Management</h2>
+                    <p>All software must be properly licensed and documented:</p>
+                    <ul>
+                        <li>License tracking and compliance</li>
+                        <li>Renewal management and notifications</li>
+                        <li>Usage monitoring and optimization</li>
+                        <li>Cost management and budgeting</li>
+                    </ul>
+                    
+                    <h2>5. Security Considerations</h2>
+                    <p>Software inventory supports security objectives:</p>
+                    <ul>
+                        <li>Vulnerability management and patching</li>
+                        <li>Unauthorized software detection</li>
+                        <li>Compliance with security policies</li>
+                        <li>Risk assessment and mitigation</li>
+                    </ul>
+                `,
+                modifications: [
+                    { type: 'Updated', date: '2024-01-12', user: 'Sarah Johnson', description: 'Enhanced license management requirements' },
+                    { type: 'Revised', date: '2024-01-08', user: 'David Brown', description: 'Added security considerations section' },
+                    { type: 'Created', date: '2024-01-01', user: 'Lisa Wang', description: 'Initial policy creation' }
+                ]
+            }
+        };
+
+        // Select policy from sidebar
+        function selectPolicy(policyId) {
+            currentPolicy = policyId;
+            
+            // Update sidebar selection
+            document.querySelectorAll('.policy-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.policy-item').classList.add('active');
+            
+            // Update selector
+            document.getElementById('policySelector').value = policyId;
+            
+            // Load policy content
+            loadPolicyContent(policyId);
+        }
+
+        // Load policy from selector
+        function loadPolicy() {
+            const policyId = document.getElementById('policySelector').value;
+            if (policyId) {
+                selectPolicy(policyId);
+            }
+        }
+
+        // Load policy content
+        function loadPolicyContent(policyId) {
+            const policy = policies[policyId];
+            if (!policy) {
+                showNotification('Policy not found', 'error');
+                return;
+            }
+            
+            const viewer = document.getElementById('documentViewer');
+            viewer.innerHTML = `
+                <div class="document-actions">
+                    <div class="download-options">
+                        <button class="btn-download btn-pdf" onclick="downloadPolicy('${policyId}', 'pdf')">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                        <button class="btn-download btn-docx" onclick="downloadPolicy('${policyId}', 'docx')">
+                            <i class="fas fa-file-word"></i> DOCX
+                        </button>
+                        <button class="btn-download btn-txt" onclick="downloadPolicy('${policyId}', 'txt')">
+                            <i class="fas fa-file-alt"></i> TXT
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="document-header">
+                    <h1 class="document-title">${policy.title}</h1>
+                    <div class="document-meta">
+                        <span><strong>Version:</strong> ${policy.version}</span>
+                        <span><strong>Control:</strong> ${policy.control}</span>
+                        <span><strong>Last Modified:</strong> ${policy.lastModified}</span>
+                        <span><strong>Modified By:</strong> ${policy.modifiedBy}</span>
+                    </div>
+                </div>
+                
+                <div class="document-content">
+                    ${policy.content}
+                </div>
+                
+                <div class="modification-tracker">
+                    <h3 class="tracker-title">Modification History</h3>
+                    ${policy.modifications.map(mod => `
+                        <div class="modification-item">
+                            <div class="modification-info">
+                                <div class="modification-type">${mod.type}</div>
+                                <div class="modification-date">${mod.date}</div>
+                                <div class="modification-user">${mod.user}</div>
+                            </div>
+                            <div class="modification-description">${mod.description}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Download policy
+        function downloadPolicy(policyId, format) {
+            const policy = policies[policyId];
+            if (!policy) {
+                showNotification('Policy not found', 'error');
+                return;
+            }
+            
+            showNotification(`Downloading ${policy.title} as ${format.toUpperCase()}...`, 'info');
+            
+            // Simulate download
+            let content, mimeType, extension;
+            
+            switch (format) {
+                case 'pdf':
+                    content = `PDF content for ${policy.title}`;
+                    mimeType = 'application/pdf';
+                    extension = 'pdf';
+                    break;
+                case 'docx':
+                    content = `DOCX content for ${policy.title}`;
+                    mimeType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+                    extension = 'docx';
+                    break;
+                case 'txt':
+                    content = policy.content.replace(/<[^>]*>/g, ''); // Strip HTML tags
+                    mimeType = 'text/plain';
+                    extension = 'txt';
+                    break;
+            }
+            
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${policy.title.replace(/\s+/g, '-').toLowerCase()}.${extension}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            setTimeout(() => {
+                showNotification(`${policy.title} downloaded successfully`, 'success');
+            }, 1000);
+        }
+
+        // Refresh policies
+        function refreshPolicies() {
+            showNotification('Refreshing policy list...', 'info');
+            setTimeout(() => {
+                showNotification('Policy list refreshed', 'success');
+            }, 1000);
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

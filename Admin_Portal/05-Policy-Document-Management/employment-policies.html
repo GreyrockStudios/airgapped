@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employment Policies - Compliance Framework</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Employment Policies</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <script src="../theme.js"></script>
+
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <div class="logo-text">
+                            <div class="logo-title">Air-Gapped AI</div>
+                            <div class="logo-subtitle">ADMIN PORTAL</div>
+                        </div>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../01-Main-Navigation/admin-portal.html" class="nav-link"><i class="fas fa-tachometer-alt nav-icon"></i><span>Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/alerts.html" class="nav-link"><i class="fas fa-bell nav-icon"></i><span>Alerts & Notifications</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/system-health.html" class="nav-link"><i class="fas fa-heartbeat nav-icon"></i><span>System Health</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Policy & Document Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/policy-management.html" class="nav-link"><i class="fas fa-file-alt nav-icon"></i><span>Policy Management</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/hr-policies.html" class="nav-link"><i class="fas fa-user-tie nav-icon"></i><span>HR Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/it-policies.html" class="nav-link"><i class="fas fa-laptop nav-icon"></i><span>IT Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/employment-policies.html" class="nav-link active"><i class="fas fa-briefcase nav-icon"></i><span>Employment Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/lending-policies.html" class="nav-link"><i class="fas fa-hand-holding-usd nav-icon"></i><span>Lending Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/sop-management.html" class="nav-link"><i class="fas fa-clipboard-list nav-icon"></i><span>SOP Management</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/training-sops.html" class="nav-link"><i class="fas fa-graduation-cap nav-icon"></i><span>Training & SOPs</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/security-governance.html" class="nav-link"><i class="fas fa-shield-alt nav-icon"></i><span>Security Governance</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../../index.html" class="nav-link"><i class="fas fa-external-link-alt nav-icon"></i><span>Exit Admin</span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+        <script src="../expandable-sidebar.js"></script>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="admin-portal.html">Dashboard</a>
+                <span>/</span>
+                <a href="compliance-dashboard.html">Compliance</a>
+                <span>/</span>
+                <span>Employment Policies</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Employment Policies</h2>
+                    <p>Employment Policies Compliance Tracking and Management</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('newEmploymentPolicyModal')">
+                        <i class="fas fa-plus"></i> New Employment Policy
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateEmploymentComplianceReport()">
+                        <i class="fas fa-file-pdf"></i> Compliance Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Employment Overview -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>67</h3>
+                        <p>Employment Policies</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>234</h3>
+                        <p>Employees</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>97.8%</h3>
+                        <p>Policy Compliance</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>5</h3>
+                        <p>Policy Violations</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employment Policy Categories -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Employment Policy Categories</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('employmentCategoryManagementModal')">
+                            <i class="fas fa-cog"></i> Manage Categories
+                        </button>
+                    </div>
+                </div>
+                <div class="employment-policy-categories">
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Hiring & Recruitment</h4>
+                                <p>Policies governing hiring practices, recruitment procedures, and candidate evaluation</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">15</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">98.5%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-20</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewEmploymentCategoryPolicies('hiring-recruitment')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageEmploymentCategory('hiring-recruitment')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Workplace Conduct</h4>
+                                <p>Policies defining acceptable workplace behavior, ethics, and professional standards</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">12</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-18</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">97.2%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-18</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewEmploymentCategoryPolicies('workplace-conduct')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageEmploymentCategory('workplace-conduct')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Work Hours & Attendance</h4>
+                                <p>Policies for work schedules, attendance requirements, and time tracking</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">8</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-22</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">96.8%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-22</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewEmploymentCategoryPolicies('work-hours-attendance')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageEmploymentCategory('work-hours-attendance')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Benefits & Compensation</h4>
+                                <p>Policies for employee benefits, compensation structures, and performance reviews</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">18</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-25</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">98.1%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-25</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewEmploymentCategoryPolicies('benefits-compensation')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageEmploymentCategory('benefits-compensation')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-user-times"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Termination & Separation</h4>
+                                <p>Policies for employee termination, resignation procedures, and exit processes</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">14</span>
+                                <span class="label">Policies</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-15</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">95.3%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-15</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewEmploymentCategoryPolicies('termination-separation')">View Policies</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageEmploymentCategory('termination-separation')">Manage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employment Policy Violations -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Employment Policy Violations</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('employmentViolationManagementModal')">
+                            <i class="fas fa-tasks"></i> Manage Violations
+                        </button>
+                    </div>
+                </div>
+                <div class="employment-violations-list">
+                    <div class="violation-card high-priority">
+                        <div class="violation-header">
+                            <div class="violation-info">
+                                <h4>Workplace Harassment</h4>
+                                <p>Employee #EMP-001234 reported workplace harassment incident</p>
+                            </div>
+                            <div class="violation-priority">
+                                <span class="priority-badge high">High</span>
+                            </div>
+                        </div>
+                        <div class="violation-details">
+                            <div class="detail-item">
+                                <span class="label">Policy ID:</span>
+                                <span class="value">EMP-WC-001</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Violation Date:</span>
+                                <span class="value">2024-03-25</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">HR Manager</span>
+                            </div>
+                        </div>
+                        <div class="violation-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewEmploymentViolationDetails('emp-violation-001')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="resolveEmploymentViolation('emp-violation-001')">Resolve</button>
+                        </div>
+                    </div>
+
+                    <div class="violation-card medium-priority">
+                        <div class="violation-header">
+                            <div class="violation-info">
+                                <h4>Attendance Policy Violation</h4>
+                                <p>Employee #EMP-001235 exceeded allowed absences without proper documentation</p>
+                            </div>
+                            <div class="violation-priority">
+                                <span class="priority-badge medium">Medium</span>
+                            </div>
+                        </div>
+                        <div class="violation-details">
+                            <div class="detail-item">
+                                <span class="label">Policy ID:</span>
+                                <span class="value">EMP-WA-002</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Violation Date:</span>
+                                <span class="value">2024-03-24</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">HR Specialist</span>
+                            </div>
+                        </div>
+                        <div class="violation-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewEmploymentViolationDetails('emp-violation-002')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="resolveEmploymentViolation('emp-violation-002')">Resolve</button>
+                        </div>
+                    </div>
+
+                    <div class="violation-card low-priority">
+                        <div class="violation-header">
+                            <div class="violation-info">
+                                <h4>Dress Code Policy Violation</h4>
+                                <p>Employee #EMP-001236 not adhering to company dress code policy</p>
+                            </div>
+                            <div class="violation-priority">
+                                <span class="priority-badge low">Low</span>
+                            </div>
+                        </div>
+                        <div class="violation-details">
+                            <div class="detail-item">
+                                <span class="label">Policy ID:</span>
+                                <span class="value">EMP-WC-003</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Violation Date:</span>
+                                <span class="value">2024-03-23</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">Supervisor</span>
+                            </div>
+                        </div>
+                        <div class="violation-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewEmploymentViolationDetails('emp-violation-003')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="resolveEmploymentViolation('emp-violation-003')">Resolve</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employee Compliance Status -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Employee Compliance Status</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('employeeComplianceModal')">
+                            <i class="fas fa-users"></i> Manage Employees
+                        </button>
+                    </div>
+                </div>
+                <div class="employee-compliance-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Policy Compliance</th>
+                                <th>Last Review</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <span class="employee-name">John Smith</span>
+                                        <span class="employee-id">EMP-001</span>
+                                    </div>
+                                </td>
+                                <td>IT Department</td>
+                                <td>98.5%</td>
+                                <td>2024-03-15</td>
+                                <td><span class="status-badge compliant">Compliant</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewEmployeeCompliance('emp-001')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="editEmployeeCompliance('emp-001')">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <span class="employee-name">Sarah Johnson</span>
+                                        <span class="employee-id">EMP-002</span>
+                                    </div>
+                                </td>
+                                <td>HR Department</td>
+                                <td>97.2%</td>
+                                <td>2024-03-18</td>
+                                <td><span class="status-badge compliant">Compliant</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewEmployeeCompliance('emp-002')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="editEmployeeCompliance('emp-002')">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <span class="employee-name">Mike Davis</span>
+                                        <span class="employee-id">EMP-003</span>
+                                    </div>
+                                </td>
+                                <td>Finance Department</td>
+                                <td>95.8%</td>
+                                <td>2024-03-20</td>
+                                <td><span class="status-badge warning">Warning</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewEmployeeCompliance('emp-003')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="editEmployeeCompliance('emp-003')">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <span class="employee-name">Lisa Wilson</span>
+                                        <span class="employee-id">EMP-004</span>
+                                    </div>
+                                </td>
+                                <td>Operations Department</td>
+                                <td>99.1%</td>
+                                <td>2024-03-22</td>
+                                <td><span class="status-badge compliant">Compliant</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewEmployeeCompliance('emp-004')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="editEmployeeCompliance('emp-004')">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="newEmploymentPolicyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Employment Policy</h3>
+                <button class="close" onclick="closeModal('newEmploymentPolicyModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newEmploymentPolicyForm">
+                    <div class="form-group">
+                        <label for="employmentPolicyName">Policy Name</label>
+                        <input type="text" id="employmentPolicyName" placeholder="Enter policy name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="employmentPolicyCategory">Category</label>
+                        <select id="employmentPolicyCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="hiring-recruitment">Hiring & Recruitment</option>
+                            <option value="workplace-conduct">Workplace Conduct</option>
+                            <option value="work-hours-attendance">Work Hours & Attendance</option>
+                            <option value="benefits-compensation">Benefits & Compensation</option>
+                            <option value="termination-separation">Termination & Separation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="employmentPolicyDescription">Description</label>
+                        <textarea id="employmentPolicyDescription" placeholder="Enter policy description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="employmentPolicyContent">Policy Content</label>
+                        <textarea id="employmentPolicyContent" placeholder="Enter policy content" rows="5"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="employmentReviewDate">Review Date</label>
+                        <input type="date" id="employmentReviewDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="employmentAssignedTo">Assigned To</label>
+                        <select id="employmentAssignedTo" required>
+                            <option value="">Select Assignee</option>
+                            <option value="hr-manager">HR Manager</option>
+                            <option value="hr-specialist">HR Specialist</option>
+                            <option value="compliance-officer">Compliance Officer</option>
+                            <option value="legal-counsel">Legal Counsel</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newEmploymentPolicyModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createEmploymentPolicy()">Create Policy</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="employmentCategoryManagementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Employment Policy Categories</h3>
+                <button class="close" onclick="closeModal('employmentCategoryManagementModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="employment-category-management">
+                    <div class="category-list">
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Hiring & Recruitment</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editEmploymentCategory('hiring-recruitment')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewEmploymentCategoryStats('hiring-recruitment')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Policies: 15</span>
+                                <span>Compliance: 98.5%</span>
+                                <span>Last Updated: 2024-03-20</span>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Workplace Conduct</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editEmploymentCategory('workplace-conduct')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewEmploymentCategoryStats('workplace-conduct')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Policies: 12</span>
+                                <span>Compliance: 97.2%</span>
+                                <span>Last Updated: 2024-03-18</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('employmentCategoryManagementModal')">Close</button>
+                <button class="btn btn-primary" onclick="createNewEmploymentCategory()">Create New Category</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-portal-scripts.js"></script>
+    <script>
+        // Employment Policies specific functions
+        function viewEmploymentCategoryPolicies(categoryId) {
+            const categoryData = {
+                'hiring-recruitment': {
+                    name: "Hiring & Recruitment",
+                    count: 15,
+                    description: "Policies governing hiring practices, recruitment procedures, and candidate evaluation"
+                },
+                'workplace-conduct': {
+                    name: "Workplace Conduct",
+                    count: 12,
+                    description: "Policies defining acceptable workplace behavior, ethics, and professional standards"
+                },
+                'work-hours-attendance': {
+                    name: "Work Hours & Attendance",
+                    count: 8,
+                    description: "Policies for work schedules, attendance requirements, and time tracking"
+                },
+                'benefits-compensation': {
+                    name: "Benefits & Compensation",
+                    count: 18,
+                    description: "Policies for employee benefits, compensation structures, and performance reviews"
+                },
+                'termination-separation': {
+                    name: "Termination & Separation",
+                    count: 14,
+                    description: "Policies for employee termination, resignation procedures, and exit processes"
+                }
+            };
+
+            const category = categoryData[categoryId];
+            if (category) {
+                alert(`Category: ${category.name}\n\nDescription: ${category.description}\n\nTotal Policies: ${category.count}\n\nThis would open a detailed view of all employment policies in this category.`);
+            }
+        }
+
+        function manageEmploymentCategory(categoryId) {
+            alert(`Managing employment category ${categoryId} - This would open the category management interface.`);
+        }
+
+        function viewEmploymentViolationDetails(violationId) {
+            alert(`Viewing employment violation details for ${violationId} - This would show detailed information about the employment policy violation, impact, and resolution steps.`);
+        }
+
+        function resolveEmploymentViolation(violationId) {
+            alert(`Resolving employment violation ${violationId} - This would open the violation resolution interface.`);
+        }
+
+        function viewEmployeeCompliance(employeeId) {
+            alert(`Viewing employee compliance for ${employeeId} - This would show detailed compliance information including policy adherence, training completion, and performance metrics.`);
+        }
+
+        function editEmployeeCompliance(employeeId) {
+            alert(`Editing employee compliance for ${employeeId} - This would open the employee compliance management interface.`);
+        }
+
+        function createEmploymentPolicy() {
+            const form = document.getElementById('newEmploymentPolicyForm');
+            const formData = new FormData(form);
+            
+            alert('Employment policy created successfully!');
+            closeModal('newEmploymentPolicyModal');
+            form.reset();
+        }
+
+        function generateEmploymentComplianceReport() {
+            alert('Generating employment compliance report... This would create a comprehensive PDF report of employment policy compliance metrics and status.');
+        }
+
+        function editEmploymentCategory(categoryId) {
+            alert(`Editing employment category ${categoryId} - This would open the category configuration interface.`);
+        }
+
+        function viewEmploymentCategoryStats(categoryId) {
+            alert(`Viewing statistics for employment category ${categoryId} - This would show detailed analytics including policy counts, compliance rates, and violation trends.`);
+        }
+
+        function createNewEmploymentCategory() {
+            alert('Creating new employment policy category... This would open the category creation wizard.');
+        }
+    </script>
+</body>
+</html>
+
+
+

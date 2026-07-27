@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Dashboard - Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../admin-portal-styles.css">
+    
+    <style>
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .compliance-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .compliance-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .compliance-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .compliance-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .compliance-icon.fsra { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .compliance-icon.cis { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .compliance-icon.iso { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; }
+        .compliance-icon.data { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; }
+        
+        .compliance-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-primary);
+        }
+        
+        .compliance-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 0.25rem 0 0 0;
+        }
+        
+        .compliance-status {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        
+        .status-indicator.compliant { background: var(--success-color); }
+        .status-indicator.partial { background: var(--warning-color); }
+        .status-indicator.non-compliant { background: var(--danger-color); }
+        
+        .compliance-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .metric-item {
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        .compliance-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-compliance {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-secondary { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-success { background: var(--success-color); color: white; }
+        .btn-warning { background: var(--warning-color); color: white; }
+        
+        .btn-compliance:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .overview-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 0.5rem 0 0 0;
+        }
+        
+        .recent-activities {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 0.875rem;
+        }
+        
+        .activity-icon.success { background: var(--success-color); color: white; }
+        .activity-icon.warning { background: var(--warning-color); color: white; }
+        .activity-icon.info { background: var(--info-color); color: white; }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: 500;
+            margin: 0 0 0.25rem 0;
+            color: var(--text-primary);
+        }
+        
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - Compliance Dashboard</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    
+                    <!-- Profile Section -->
+                    <div class="dropdown-section">
+                        <div class="dropdown-section-title">Profile</div>
+                        <a href="#" class="dropdown-item" onclick="showProfileModal()">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                            <span>View Profile</span>
+                        </a>
+                        <a href="#" class="dropdown-item" onclick="showEditProfileModal()">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                            </svg>
+                            <span>Edit Profile</span>
+                        </a>
+                    </div>
+                    
+                    <div class="dropdown-divider"></div>
+                    
+                    <!-- Sign Out -->
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">COMPLIANCE PORTAL</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Compliance Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="compliance-dashboard.html" class="nav-link active">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="cis-controls.html" class="nav-link">
+                                <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>CIS Controls v8</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fsra-compliance.html" class="nav-link">
+                                <i class="fas fa-university nav-icon"></i>
+                                <span>FSRA Compliance</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance.html" class="nav-link">
+                                <i class="fas fa-money-bill-wave nav-icon"></i>
+                                <span>FINTRAC Compliance</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="iso27001-compliance.html" class="nav-link">
+                                <i class="fas fa-certificate nav-icon"></i>
+                                <span>ISO 27001</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="data-sovereignty.html" class="nav-link">
+                                <i class="fas fa-globe nav-icon"></i>
+                                <span>Data Sovereignty</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="policy-management.html" class="nav-link">
+                                <i class="fas fa-file-contract nav-icon"></i>
+                                <span>Policy Management</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Policy Management</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="lending-policies.html" class="nav-link">
+                                <i class="fas fa-hand-holding-usd nav-icon"></i>
+                                <span>Lending Policies</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="hr-policies.html" class="nav-link">
+                                <i class="fas fa-users nav-icon"></i>
+                                <span>HR Policies</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sop-management.html" class="nav-link">
+                                <i class="fas fa-clipboard-list nav-icon"></i>
+                                <span>SOP Management</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="third-party-risk.html" class="nav-link">
+                                <i class="fas fa-handshake nav-icon"></i>
+                                <span>Third Party Risk</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="it-policies.html" class="nav-link">
+                                <i class="fas fa-laptop-code nav-icon"></i>
+                                <span>IT Policies</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="security-governance.html" class="nav-link">
+                                <i class="fas fa-shield-virus nav-icon"></i>
+                                <span>Security Governance</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="training-sops.html" class="nav-link">
+                                <i class="fas fa-graduation-cap nav-icon"></i>
+                                <span>Training SOPs</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="employment-policies.html" class="nav-link">
+                                <i class="fas fa-briefcase nav-icon"></i>
+                                <span>Employment Policies</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="ai-policies.html" class="nav-link">
+                                <i class="fas fa-robot nav-icon"></i>
+                                <span>AI Policies</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Reporting & Analytics</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="board-reporting.html" class="nav-link">
+                                <i class="fas fa-chart-line nav-icon"></i>
+                                <span>Board Reporting</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="package-reporting.html" class="nav-link">
+                                <i class="fas fa-box nav-icon"></i>
+                                <span>Package Reporting</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="custom-reports.html" class="nav-link">
+                                <i class="fas fa-tools nav-icon"></i>
+                                <span>Custom Reports</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../index.html" class="nav-link">
+                                <i class="fas fa-external-link-alt nav-icon"></i>
+                                <span>Exit to Main Site</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Compliance Dashboard</span>
+                    </div>
+                </nav>
+
+                <!-- Notifications -->
+                <div class="notification-banner success">
+                    <svg class="notification-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <div class="notification-content">
+                        <div class="notification-title">Compliance Status: All Systems Compliant</div>
+                        <div class="notification-message">All regulatory frameworks are currently within acceptable compliance thresholds.</div>
+                    </div>
+                    <button class="notification-close" onclick="this.parentElement.style.display='none'">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1rem; height: 1rem;">
+                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Compliance Dashboard</h1>
+                    <p>Comprehensive regulatory compliance monitoring and reporting for financial institutions</p>
+                </div>
+
+                <!-- Page Actions -->
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('generateReportModal')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1rem; height: 1rem;">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                        Generate Compliance Report
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('gapAnalysisModal')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1rem; height: 1rem;">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        Run Gap Analysis
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('auditPreparationModal')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1rem; height: 1rem;">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Prepare for Audit
+                    </button>
+                </div>
+
+                <!-- Overview Stats -->
+                <div class="overview-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">96%</div>
+                        <div class="stat-label">Overall Compliance Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">18</div>
+                        <div class="stat-label">CIS Controls Implemented</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Active Frameworks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">456</div>
+                        <div class="stat-label">Policies Managed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Critical Gaps</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">Days to Next Audit</div>
+                    </div>
+                </div>
+
+                <!-- Compliance Framework Cards -->
+                <div class="compliance-grid">
+                    <!-- FSRA Compliance Card -->
+                    <div class="compliance-card">
+                        <div class="compliance-header">
+                            <div class="compliance-icon fsra">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div>
+                                <h3 class="compliance-title">FSRA Compliance</h3>
+                                <p class="compliance-subtitle">Financial Services Regulatory Authority</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="compliance-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">98%</div>
+                                <div class="metric-label">Compliance Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">12</div>
+                                <div class="metric-label">Requirements Met</div>
+                            </div>
+                        </div>
+                        <div class="compliance-actions">
+                            <button class="btn-compliance btn-primary" onclick="window.location.href='fsra-compliance.html'">View Details</button>
+                            <button class="btn-compliance btn-secondary" onclick="generateFSRAReport()">Generate Report</button>
+                        </div>
+                    </div>
+
+                    <!-- CIS Controls Card -->
+                    <div class="compliance-card">
+                        <div class="compliance-header">
+                            <div class="compliance-icon cis">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="compliance-title">CIS Controls v8</h3>
+                                <p class="compliance-subtitle">Center for Internet Security</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>IG3 Implemented</span>
+                        </div>
+                        <div class="compliance-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">18/18</div>
+                                <div class="metric-label">Controls Active</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">156</div>
+                                <div class="metric-label">Safeguards</div>
+                            </div>
+                        </div>
+                        <div class="compliance-actions">
+                            <button class="btn-compliance btn-primary" onclick="window.location.href='cis-controls.html'">View Controls</button>
+                            <button class="btn-compliance btn-secondary" onclick="runCISAssessment()">Run Assessment</button>
+                        </div>
+                    </div>
+
+                    <!-- ISO 27001 Card -->
+                    <div class="compliance-card">
+                        <div class="compliance-header">
+                            <div class="compliance-icon iso">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <div>
+                                <h3 class="compliance-title">ISO 27001</h3>
+                                <p class="compliance-subtitle">Information Security Management</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Certified</span>
+                        </div>
+                        <div class="compliance-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">95%</div>
+                                <div class="metric-label">ISMS Compliance</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">114</div>
+                                <div class="metric-label">Controls</div>
+                            </div>
+                        </div>
+                        <div class="compliance-actions">
+                            <button class="btn-compliance btn-primary" onclick="window.location.href='iso27001-compliance.html'">View ISMS</button>
+                            <button class="btn-compliance btn-secondary" onclick="viewISOCertificate()">View Certificate</button>
+                        </div>
+                    </div>
+
+                    <!-- Data Sovereignty Card -->
+                    <div class="compliance-card">
+                        <div class="compliance-header">
+                            <div class="compliance-icon data">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div>
+                                <h3 class="compliance-title">Data Sovereignty</h3>
+                                <p class="compliance-subtitle">Geographic Data Residency</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>All Regions Compliant</span>
+                        </div>
+                        <div class="compliance-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Data Residency</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">8</div>
+                                <div class="metric-label">Jurisdictions</div>
+                            </div>
+                        </div>
+                        <div class="compliance-actions">
+                            <button class="btn-compliance btn-primary" onclick="window.location.href='data-sovereignty.html'">View Regions</button>
+                            <button class="btn-compliance btn-secondary" onclick="checkDataResidency()">Check Residency</button>
+                        </div>
+                    </div>
+
+                    <!-- FINTRAC Compliance Card -->
+                    <div class="compliance-card">
+                        <div class="compliance-header">
+                            <div class="compliance-icon" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%); color: white;">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div>
+                                <h3 class="compliance-title">FINTRAC Compliance</h3>
+                                <p class="compliance-subtitle">Financial Transactions and Reports Analysis Centre</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="compliance-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">97%</div>
+                                <div class="metric-label">Compliance Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">15</div>
+                                <div class="metric-label">Modules Active</div>
+                            </div>
+                        </div>
+                        <div class="compliance-actions">
+                            <button class="btn-compliance btn-primary" onclick="window.location.href='fintrac-compliance.html'">View Details</button>
+                            <button class="btn-compliance btn-secondary" onclick="generateFINTRACReport()">Generate Report</button>
+                        </div>
+                    </div>
+
+                    <!-- Lending Policies Card -->
+                    <div class="compliance-card">
+                        <div class="compliance-header">
+                            <div class="compliance-icon" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); color: white;">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <div>
+                                <h3 class="compliance-title">Lending Policies</h3>
+                                <p class="compliance-subtitle">Lending Policy Compliance Framework</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="compliance-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">98%</div>
+                                <div class="metric-label">Compliance Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">24</div>
+                                <div class="metric-label">Policies Active</div>
+                            </div>
+                        </div>
+                        <div class="compliance-actions">
+                            <button class="btn-compliance btn-primary" onclick="window.location.href='lending-policies.html'">View Policies</button>
+                            <button class="btn-compliance btn-secondary" onclick="generateLendingReport()">Generate Report</button>
+                        </div>
+                    </div>
+
+                    <!-- HR Policies Card -->
+                    <div class="compliance-card">
+                        <div class="compliance-header">
+                            <div class="compliance-icon" style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); color: white;">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h3 class="compliance-title">HR Policies</h3>
+                                <p class="compliance-subtitle">Human Resource Policy Management</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="compliance-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">96%</div>
+                                <div class="metric-label">Compliance Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">18</div>
+                                <div class="metric-label">Policies Active</div>
+                            </div>
+                        </div>
+                        <div class="compliance-actions">
+                            <button class="btn-compliance btn-primary" onclick="window.location.href='hr-policies.html'">View Policies</button>
+                            <button class="btn-compliance btn-secondary" onclick="generateHRReport()">Generate Report</button>
+                        </div>
+                    </div>
+
+                    <!-- IT Policies Card -->
+                    <div class="compliance-card">
+                        <div class="compliance-header">
+                            <div class="compliance-icon" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white;">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div>
+                                <h3 class="compliance-title">IT Policies</h3>
+                                <p class="compliance-subtitle">Information Technology Policy Framework</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="compliance-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">97%</div>
+                                <div class="metric-label">Compliance Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">78</div>
+                                <div class="metric-label">Policies Active</div>
+                            </div>
+                        </div>
+                        <div class="compliance-actions">
+                            <button class="btn-compliance btn-primary" onclick="window.location.href='it-policies.html'">View Policies</button>
+                            <button class="btn-compliance btn-secondary" onclick="generateITReport()">Generate Report</button>
+                        </div>
+                    </div>
+
+                    <!-- AI Policies Card -->
+                    <div class="compliance-card">
+                        <div class="compliance-header">
+                            <div class="compliance-icon" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); color: white;">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div>
+                                <h3 class="compliance-title">AI Policies</h3>
+                                <p class="compliance-subtitle">AI System Compliance and Governance</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="compliance-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">96%</div>
+                                <div class="metric-label">Compliance Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">23</div>
+                                <div class="metric-label">Policies Active</div>
+                            </div>
+                        </div>
+                        <div class="compliance-actions">
+                            <button class="btn-compliance btn-primary" onclick="window.location.href='ai-policies.html'">View Policies</button>
+                            <button class="btn-compliance btn-secondary" onclick="generateAIReport()">Generate Report</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="recent-activities">
+                    <h3 style="margin: 0 0 1.5rem 0; color: var(--text-primary);">Recent Compliance Activities</h3>
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">CIS Control 15 - Service Provider Management Assessment Completed</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon info">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">FSRA Quarterly Risk Report Generated</div>
+                            <div class="activity-time">4 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">ISO 27001 Control A.12.6.1 - Technical Vulnerability Management Updated</div>
+                            <div class="activity-time">6 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Data Sovereignty Review Required for EU Region</div>
+                            <div class="activity-time">1 day ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Policy Template Uploaded for CIS Control 8 - Audit Log Management</div>
+                            <div class="activity-time">2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generate Report Modal -->
+    <div class="modal-overlay" id="generateReportModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 class="modal-title">Generate Compliance Report</h2>
+                <button class="modal-close" onclick="closeModal('generateReportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="reportForm">
+                    <div class="form-group">
+                        <label for="reportType">Report Type</label>
+                        <select id="reportType" class="form-control" required>
+                            <option value="">Select Report Type...</option>
+                            <option value="comprehensive">Comprehensive Compliance Report</option>
+                            <option value="fsra">FSRA Regulatory Report</option>
+                            <option value="cis">CIS Controls Assessment</option>
+                            <option value="iso">ISO 27001 Compliance Report</option>
+                            <option value="data-sovereignty">Data Sovereignty Report</option>
+                            <option value="gap-analysis">Gap Analysis Report</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reportPeriod">Reporting Period</label>
+                            <select id="reportPeriod" class="form-control" required>
+                                <option value="">Select Period...</option>
+                                <option value="monthly">Monthly</option>
+                                <option value="quarterly">Quarterly</option>
+                                <option value="annual">Annual</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reportFormat">Output Format</label>
+                            <select id="reportFormat" class="form-control" required>
+                                <option value="pdf">PDF Document</option>
+                                <option value="excel">Excel Spreadsheet</option>
+                                <option value="json">JSON Data</option>
+                                <option value="csv">CSV Export</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportRecipients">Recipients (Optional)</label>
+                        <input type="text" id="reportRecipients" class="form-control" placeholder="Enter email addresses separated by commas">
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                            Include executive summary
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                            Include detailed findings
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('generateReportModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="generateComplianceReport()">Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gap Analysis Modal -->
+    <div class="modal-overlay" id="gapAnalysisModal">
+        <div class="modal modal-xl">
+            <div class="modal-header">
+                <h2 class="modal-title">Compliance Gap Analysis</h2>
+                <button class="modal-close" onclick="closeModal('gapAnalysisModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="gap-analysis-content">
+                    <div class="form-group">
+                        <label for="gapFramework">Select Framework for Analysis</label>
+                        <select id="gapFramework" class="form-control" required>
+                            <option value="">Select Framework...</option>
+                            <option value="all">All Frameworks</option>
+                            <option value="fsra">FSRA Requirements</option>
+                            <option value="cis">CIS Controls v8</option>
+                            <option value="iso">ISO 27001</option>
+                            <option value="data-sovereignty">Data Sovereignty</option>
+                        </select>
+                    </div>
+                    
+                    <div class="gap-results" style="margin-top: 2rem;">
+                        <h3>Gap Analysis Results</h3>
+                        <div class="gap-summary" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;">
+                            <div class="gap-stat" style="text-align: center; padding: 1rem; background: var(--background-tertiary); border-radius: 8px;">
+                                <div style="font-size: 2rem; font-weight: 700; color: var(--success-color);">0</div>
+                                <div style="font-size: 0.875rem; color: var(--text-secondary);">Critical Gaps</div>
+                            </div>
+                            <div class="gap-stat" style="text-align: center; padding: 1rem; background: var(--background-tertiary); border-radius: 8px;">
+                                <div style="font-size: 2rem; font-weight: 700; color: var(--warning-color);">3</div>
+                                <div style="font-size: 0.875rem; color: var(--text-secondary);">Medium Gaps</div>
+                            </div>
+                            <div class="gap-stat" style="text-align: center; padding: 1rem; background: var(--background-tertiary); border-radius: 8px;">
+                                <div style="font-size: 2rem; font-weight: 700; color: var(--info-color);">7</div>
+                                <div style="font-size: 0.875rem; color: var(--text-secondary);">Low Priority Gaps</div>
+                            </div>
+                        </div>
+                        
+                        <div class="gap-details">
+                            <h4>Identified Gaps</h4>
+                            <div class="gap-item" style="padding: 1rem; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 0.5rem;">
+                                    <strong style="color: var(--warning-color);">CIS Control 15 - Service Provider Management</strong>
+                                    <span style="background: var(--warning-color); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">MEDIUM</span>
+                                </div>
+                                <p style="margin: 0; color: var(--text-secondary);">Missing third-party risk assessment procedures for cloud service providers.</p>
+                            </div>
+                            <div class="gap-item" style="padding: 1rem; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 0.5rem;">
+                                    <strong style="color: var(--info-color);">ISO 27001 A.12.6.1</strong>
+                                    <span style="background: var(--info-color); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">LOW</span>
+                                </div>
+                                <p style="margin: 0; color: var(--text-secondary);">Technical vulnerability management process needs documentation update.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('gapAnalysisModal')">Close</button>
+                <button class="btn btn-primary" onclick="exportGapAnalysis()">Export Gap Analysis</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audit Preparation Modal -->
+    <div class="modal-overlay" id="auditPreparationModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 class="modal-title">Audit Preparation Checklist</h2>
+                <button class="modal-close" onclick="closeModal('auditPreparationModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="audit-checklist">
+                    <h3>Pre-Audit Checklist</h3>
+                    <div class="checklist-items">
+                        <div class="checklist-item" style="display: flex; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid var(--border-color);">
+                            <input type="checkbox" checked style="margin-right: 1rem;">
+                            <span>All compliance documentation is up to date</span>
+                        </div>
+                        <div class="checklist-item" style="display: flex; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid var(--border-color);">
+                            <input type="checkbox" checked style="margin-right: 1rem;">
+                            <span>Evidence collection completed for all frameworks</span>
+                        </div>
+                        <div class="checklist-item" style="display: flex; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid var(--border-color);">
+                            <input type="checkbox" style="margin-right: 1rem;">
+                            <span>Stakeholder interviews scheduled</span>
+                        </div>
+                        <div class="checklist-item" style="display: flex; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid var(--border-color);">
+                            <input type="checkbox" checked style="margin-right: 1rem;">
+                            <span>System access provided to auditors</span>
+                        </div>
+                        <div class="checklist-item" style="display: flex; align-items: center; padding: 0.75rem 0;">
+                            <input type="checkbox" style="margin-right: 1rem;">
+                            <span>Remediation plan for identified gaps</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('auditPreparationModal')">Close</button>
+                <button class="btn btn-primary" onclick="downloadAuditPackage()">Download Audit Package</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Modal System
+        let currentModal = null;
+
+        function openModal(modalId) {
+            if (currentModal) {
+                closeModal();
+            }
+            
+            const modal = document.getElementById(modalId);
+            if (!modal) {
+                console.error('Modal not found:', modalId);
+                return;
+            }
+            
+            modal.classList.add('show');
+            currentModal = modalId;
+            document.body.classList.add('modal-open');
+            
+            setTimeout(() => {
+                const firstFocusable = modal.querySelector('button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+                if (firstFocusable) {
+                    firstFocusable.focus();
+                }
+            }, 100);
+        }
+
+        function closeModal(modalId = null) {
+            const modal = modalId ? document.getElementById(modalId) : document.querySelector('.modal-overlay.show');
+            
+            if (modal) {
+                modal.classList.remove('show');
+            }
+            
+            currentModal = null;
+            document.body.classList.remove('modal-open');
+        }
+
+        // ESC key to close
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && currentModal) {
+                closeModal();
+            }
+        });
+
+        // Click outside to close
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal();
+            }
+        });
+
+        // Compliance Functions
+        function generateFSRAReport() {
+            showNotification('FSRA compliance report generated successfully', 'success');
+        }
+
+        function runCISAssessment() {
+            showNotification('CIS Controls assessment completed', 'success');
+        }
+
+        function viewISOCertificate() {
+            showNotification('ISO 27001 certificate opened', 'info');
+        }
+
+        function checkDataResidency() {
+            showNotification('Data residency check completed - all regions compliant', 'success');
+        }
+
+        function generateFINTRACReport() {
+            showNotification('Generating FINTRAC compliance report...', 'info');
+            setTimeout(() => {
+                showNotification('FINTRAC compliance report generated successfully', 'success');
+            }, 2000);
+        }
+
+        function generateLendingReport() {
+            showNotification('Generating lending policy compliance report...', 'info');
+            setTimeout(() => {
+                showNotification('Lending policy report generated successfully', 'success');
+            }, 2000);
+        }
+
+        function generateHRReport() {
+            showNotification('Generating HR policy compliance report...', 'info');
+            setTimeout(() => {
+                showNotification('HR policy report generated successfully', 'success');
+            }, 2000);
+        }
+
+        function generateITReport() {
+            showNotification('Generating IT policy compliance report...', 'info');
+            setTimeout(() => {
+                showNotification('IT policy report generated successfully', 'success');
+            }, 2000);
+        }
+
+        function generateAIReport() {
+            showNotification('Generating AI policy compliance report...', 'info');
+            setTimeout(() => {
+                showNotification('AI policy report generated successfully', 'success');
+            }, 2000);
+        }
+
+        function generateComplianceReport() {
+            const form = document.getElementById('reportForm');
+            const formData = new FormData(form);
+            
+            const reportType = formData.get('reportType');
+            const reportPeriod = formData.get('reportPeriod');
+            const reportFormat = formData.get('reportFormat');
+            
+            if (!reportType || !reportPeriod || !reportFormat) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Simulate report generation
+            const reportData = {
+                type: reportType,
+                period: reportPeriod,
+                format: reportFormat,
+                generatedDate: new Date().toISOString(),
+                generatedBy: 'Compliance Officer'
+            };
+            
+            // Simulate file download
+            const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `compliance-report-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('Compliance report generated and downloaded successfully', 'success');
+            closeModal('generateReportModal');
+        }
+
+        function exportGapAnalysis() {
+            const gapData = {
+                framework: document.getElementById('gapFramework').value,
+                criticalGaps: 0,
+                mediumGaps: 3,
+                lowGaps: 7,
+                generatedDate: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(gapData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `gap-analysis-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('Gap analysis exported successfully', 'success');
+        }
+
+        function downloadAuditPackage() {
+            const auditPackage = {
+                checklist: 'completed',
+                documentation: 'ready',
+                evidence: 'collected',
+                generatedDate: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(auditPackage, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `audit-package-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('Audit package downloaded successfully', 'success');
+        }
+
+        // Profile Modal Functions
+        function showProfileModal() {
+            showNotification('Profile modal would open here', 'info');
+        }
+
+        function showEditProfileModal() {
+            showNotification('Edit profile modal would open here', 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>

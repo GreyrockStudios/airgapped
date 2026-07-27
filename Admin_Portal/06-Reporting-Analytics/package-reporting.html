@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Package Reporting - Compliance Framework</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Package Reporting</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <div class="logo-text">
+                            <div class="logo-title">Air-Gapped AI</div>
+                            <div class="logo-subtitle">ADMIN PORTAL</div>
+                        </div>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../01-Main-Navigation/admin-portal.html" class="nav-link"><i class="fas fa-tachometer-alt nav-icon"></i><span>Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/alerts.html" class="nav-link"><i class="fas fa-bell nav-icon"></i><span>Alerts & Notifications</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/system-health.html" class="nav-link"><i class="fas fa-heartbeat nav-icon"></i><span>System Health</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Reporting & Analytics</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../06-Reporting-Analytics/board-reporting.html" class="nav-link"><i class="fas fa-chart-bar nav-icon"></i><span>Board Reporting</span></a></li>
+                            <li class="nav-item"><a href="../06-Reporting-Analytics/custom-reports.html" class="nav-link"><i class="fas fa-chart-pie nav-icon"></i><span>Custom Reports</span></a></li>
+                            <li class="nav-item"><a href="../06-Reporting-Analytics/package-reporting.html" class="nav-link active"><i class="fas fa-box nav-icon"></i><span>Package Reporting</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../../index.html" class="nav-link"><i class="fas fa-external-link-alt nav-icon"></i><span>Exit Admin</span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="admin-portal.html">Dashboard</a>
+                <span>/</span>
+                <a href="compliance-dashboard.html">Compliance</a>
+                <span>/</span>
+                <span>Package Reporting</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Package Reporting</h2>
+                    <p>Package Reporting System for Comprehensive Compliance Reports</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('newPackageModal')">
+                        <i class="fas fa-plus"></i> New Package
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateCustomPackage()">
+                        <i class="fas fa-cogs"></i> Custom Package
+                    </button>
+                </div>
+            </div>
+
+            <!-- Package Overview -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>15</h3>
+                        <p>Report Packages</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>89</h3>
+                        <p>Total Reports</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>97.2%</h3>
+                        <p>Package Accuracy</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>4.1</h3>
+                        <p>Avg. Days to Generate</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Package Categories -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Package Categories</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('packageCategoryManagementModal')">
+                            <i class="fas fa-cog"></i> Manage Categories
+                        </button>
+                    </div>
+                </div>
+                <div class="package-categories">
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Compliance Packages</h4>
+                                <p>Comprehensive compliance reporting packages for regulatory requirements</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">6</span>
+                                <span class="label">Packages</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Generated:</span>
+                                <span class="value">2024-03-25</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">Monthly</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-04-25</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewPackageCategory('compliance')">View Packages</button>
+                            <button class="btn btn-sm btn-secondary" onclick="managePackageCategory('compliance')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Financial Packages</h4>
+                                <p>Financial reporting packages for board and regulatory submissions</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">4</span>
+                                <span class="label">Packages</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Generated:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">Quarterly</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-06-20</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewPackageCategory('financial')">View Packages</button>
+                            <button class="btn btn-sm btn-secondary" onclick="managePackageCategory('financial')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Risk Packages</h4>
+                                <p>Risk assessment and management reporting packages</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">3</span>
+                                <span class="label">Packages</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Generated:</span>
+                                <span class="value">2024-03-22</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">Monthly</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-04-22</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewPackageCategory('risk')">View Packages</button>
+                            <button class="btn btn-sm btn-secondary" onclick="managePackageCategory('risk')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Operational Packages</h4>
+                                <p>Operational performance and system health reporting packages</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">2</span>
+                                <span class="label">Packages</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Generated:</span>
+                                <span class="value">2024-03-18</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Frequency:</span>
+                                <span class="value">Monthly</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-04-18</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewPackageCategory('operational')">View Packages</button>
+                            <button class="btn btn-sm btn-secondary" onclick="managePackageCategory('operational')">Manage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Packages -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Recent Packages</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('recentPackagesModal')">
+                            <i class="fas fa-history"></i> View All
+                        </button>
+                    </div>
+                </div>
+                <div class="recent-packages-list">
+                    <div class="package-card">
+                        <div class="package-header">
+                            <div class="package-info">
+                                <h4>Monthly Compliance Package</h4>
+                                <p>Comprehensive compliance reporting package for March 2024</p>
+                            </div>
+                            <div class="package-status">
+                                <span class="status-badge completed">Completed</span>
+                            </div>
+                        </div>
+                        <div class="package-details">
+                            <div class="detail-item">
+                                <span class="label">Package ID:</span>
+                                <span class="value">PKG-COMP-2024-03</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Generated:</span>
+                                <span class="value">2024-03-25</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Reports:</span>
+                                <span class="value">12</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Size:</span>
+                                <span class="value">15.7 MB</span>
+                            </div>
+                        </div>
+                        <div class="package-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewPackage('PKG-COMP-2024-03')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadPackage('PKG-COMP-2024-03')">Download</button>
+                            <button class="btn btn-sm btn-warning" onclick="editPackage('PKG-COMP-2024-03')">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="package-card">
+                        <div class="package-header">
+                            <div class="package-info">
+                                <h4>Quarterly Financial Package</h4>
+                                <p>Q1 2024 financial reporting package for board submission</p>
+                            </div>
+                            <div class="package-status">
+                                <span class="status-badge completed">Completed</span>
+                            </div>
+                        </div>
+                        <div class="package-details">
+                            <div class="detail-item">
+                                <span class="label">Package ID:</span>
+                                <span class="value">PKG-FIN-2024-Q1</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Generated:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Reports:</span>
+                                <span class="value">8</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Size:</span>
+                                <span class="value">22.3 MB</span>
+                            </div>
+                        </div>
+                        <div class="package-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewPackage('PKG-FIN-2024-Q1')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadPackage('PKG-FIN-2024-Q1')">Download</button>
+                            <button class="btn btn-sm btn-warning" onclick="editPackage('PKG-FIN-2024-Q1')">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="package-card">
+                        <div class="package-header">
+                            <div class="package-info">
+                                <h4>Risk Assessment Package</h4>
+                                <p>Monthly risk assessment and mitigation strategy package</p>
+                            </div>
+                            <div class="package-status">
+                                <span class="status-badge in-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <div class="package-details">
+                            <div class="detail-item">
+                                <span class="label">Package ID:</span>
+                                <span class="value">PKG-RISK-2024-03</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Started:</span>
+                                <span class="value">2024-03-22</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Progress:</span>
+                                <span class="value">65%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">ETA:</span>
+                                <span class="value">2024-03-30</span>
+                            </div>
+                        </div>
+                        <div class="package-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewPackage('PKG-RISK-2024-03')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadPackage('PKG-RISK-2024-03')">Download</button>
+                            <button class="btn btn-sm btn-warning" onclick="editPackage('PKG-RISK-2024-03')">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Package Templates -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Package Templates</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('packageTemplatesModal')">
+                            <i class="fas fa-file-alt"></i> Manage Templates
+                        </button>
+                    </div>
+                </div>
+                <div class="package-templates-list">
+                    <div class="template-card">
+                        <div class="template-header">
+                            <div class="template-info">
+                                <h4>Executive Compliance Package</h4>
+                                <p>Comprehensive compliance package for executive and board review</p>
+                            </div>
+                            <div class="template-usage">
+                                <span class="usage-count">15</span>
+                                <span class="usage-label">Uses</span>
+                            </div>
+                        </div>
+                        <div class="template-details">
+                            <div class="detail-item">
+                                <span class="label">Template ID:</span>
+                                <span class="value">TMP-EXEC-COMP-001</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-15</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Reports:</span>
+                                <span class="value">12</span>
+                            </div>
+                        </div>
+                        <div class="template-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewPackageTemplate('TMP-EXEC-COMP-001')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editPackageTemplate('TMP-EXEC-COMP-001')">Edit</button>
+                            <button class="btn btn-sm btn-warning" onclick="usePackageTemplate('TMP-EXEC-COMP-001')">Use</button>
+                        </div>
+                    </div>
+
+                    <div class="template-card">
+                        <div class="template-header">
+                            <div class="template-info">
+                                <h4>Regulatory Submission Package</h4>
+                                <p>Package for regulatory submissions and compliance reporting</p>
+                            </div>
+                            <div class="template-usage">
+                                <span class="usage-count">8</span>
+                                <span class="usage-label">Uses</span>
+                            </div>
+                        </div>
+                        <div class="template-details">
+                            <div class="detail-item">
+                                <span class="label">Template ID:</span>
+                                <span class="value">TMP-REG-SUB-002</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-18</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Reports:</span>
+                                <span class="value">18</span>
+                            </div>
+                        </div>
+                        <div class="template-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewPackageTemplate('TMP-REG-SUB-002')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editPackageTemplate('TMP-REG-SUB-002')">Edit</button>
+                            <button class="btn btn-sm btn-warning" onclick="usePackageTemplate('TMP-REG-SUB-002')">Use</button>
+                        </div>
+                    </div>
+
+                    <div class="template-card">
+                        <div class="template-header">
+                            <div class="template-info">
+                                <h4>Audit Preparation Package</h4>
+                                <p>Comprehensive package for audit preparation and documentation</p>
+                            </div>
+                            <div class="template-usage">
+                                <span class="usage-count">6</span>
+                                <span class="usage-label">Uses</span>
+                            </div>
+                        </div>
+                        <div class="template-details">
+                            <div class="detail-item">
+                                <span class="label">Template ID:</span>
+                                <span class="value">TMP-AUDIT-PREP-003</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Reports:</span>
+                                <span class="value">25</span>
+                            </div>
+                        </div>
+                        <div class="template-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewPackageTemplate('TMP-AUDIT-PREP-003')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editPackageTemplate('TMP-AUDIT-PREP-003')">Edit</button>
+                            <button class="btn btn-sm btn-warning" onclick="usePackageTemplate('TMP-AUDIT-PREP-003')">Use</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="newPackageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Report Package</h3>
+                <button class="close" onclick="closeModal('newPackageModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newPackageForm">
+                    <div class="form-group">
+                        <label for="packageName">Package Name</label>
+                        <input type="text" id="packageName" placeholder="Enter package name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="packageCategory">Category</label>
+                        <select id="packageCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="compliance">Compliance</option>
+                            <option value="financial">Financial</option>
+                            <option value="risk">Risk</option>
+                            <option value="operational">Operational</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="packageDescription">Description</label>
+                        <textarea id="packageDescription" placeholder="Enter package description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="packageTemplate">Template</label>
+                        <select id="packageTemplate" required>
+                            <option value="">Select Template</option>
+                            <option value="TMP-EXEC-COMP-001">Executive Compliance Package</option>
+                            <option value="TMP-REG-SUB-002">Regulatory Submission Package</option>
+                            <option value="TMP-AUDIT-PREP-003">Audit Preparation Package</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="packageFrequency">Frequency</label>
+                        <select id="packageFrequency" required>
+                            <option value="">Select Frequency</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="quarterly">Quarterly</option>
+                            <option value="annually">Annually</option>
+                            <option value="on-demand">On Demand</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="packageAssignedTo">Assigned To</label>
+                        <select id="packageAssignedTo" required>
+                            <option value="">Select Assignee</option>
+                            <option value="compliance-officer">Compliance Officer</option>
+                            <option value="risk-manager">Risk Manager</option>
+                            <option value="financial-analyst">Financial Analyst</option>
+                            <option value="board-secretary">Board Secretary</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newPackageModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createPackage()">Create Package</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="packageCategoryManagementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Package Categories</h3>
+                <button class="close" onclick="closeModal('packageCategoryManagementModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="package-category-management">
+                    <div class="category-list">
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Compliance Packages</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editPackageCategory('compliance')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewPackageCategoryStats('compliance')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Packages: 6</span>
+                                <span>Frequency: Monthly</span>
+                                <span>Last Generated: 2024-03-25</span>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Financial Packages</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editPackageCategory('financial')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewPackageCategoryStats('financial')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Packages: 4</span>
+                                <span>Frequency: Quarterly</span>
+                                <span>Last Generated: 2024-03-20</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('packageCategoryManagementModal')">Close</button>
+                <button class="btn btn-primary" onclick="createNewPackageCategory()">Create New Category</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../theme.js"></script>
+    <script src="../expandable-sidebar.js"></script>
+    <script>
+        // Package Reporting specific functions
+        function viewPackageCategory(categoryId) {
+            const categoryData = {
+                'compliance': {
+                    name: "Compliance Packages",
+                    count: 6,
+                    description: "Comprehensive compliance reporting packages for regulatory requirements"
+                },
+                'financial': {
+                    name: "Financial Packages",
+                    count: 4,
+                    description: "Financial reporting packages for board and regulatory submissions"
+                },
+                'risk': {
+                    name: "Risk Packages",
+                    count: 3,
+                    description: "Risk assessment and management reporting packages"
+                },
+                'operational': {
+                    name: "Operational Packages",
+                    count: 2,
+                    description: "Operational performance and system health reporting packages"
+                }
+            };
+
+            const category = categoryData[categoryId];
+            if (category) {
+                alert(`Category: ${category.name}\n\nDescription: ${category.description}\n\nTotal Packages: ${category.count}\n\nThis would open a detailed view of all report packages in this category.`);
+            }
+        }
+
+        function managePackageCategory(categoryId) {
+            alert(`Managing package category ${categoryId} - This would open the category management interface.`);
+        }
+
+        function viewPackage(packageId) {
+            alert(`Viewing package ${packageId} - This would show detailed package information including all included reports and their status.`);
+        }
+
+        function downloadPackage(packageId) {
+            alert(`Downloading package ${packageId} - This would generate and download a comprehensive package containing all reports.`);
+        }
+
+        function editPackage(packageId) {
+            alert(`Editing package ${packageId} - This would open the package editor interface.`);
+        }
+
+        function viewPackageTemplate(templateId) {
+            alert(`Viewing package template ${templateId} - This would show the template structure and included reports.`);
+        }
+
+        function editPackageTemplate(templateId) {
+            alert(`Editing package template ${templateId} - This would open the template editor interface.`);
+        }
+
+        function usePackageTemplate(templateId) {
+            alert(`Using package template ${templateId} - This would create a new package based on this template.`);
+        }
+
+        function createPackage() {
+            const form = document.getElementById('newPackageForm');
+            const formData = new FormData(form);
+            
+            alert('Report package created successfully!');
+            closeModal('newPackageModal');
+            form.reset();
+        }
+
+        function generateCustomPackage() {
+            alert('Generating custom package... This would open the custom package builder interface.');
+        }
+
+        function editPackageCategory(categoryId) {
+            alert(`Editing package category ${categoryId} - This would open the category configuration interface.`);
+        }
+
+        function viewPackageCategoryStats(categoryId) {
+            alert(`Viewing statistics for package category ${categoryId} - This would show detailed analytics including package counts, generation times, and usage patterns.`);
+        }
+
+        function createNewPackageCategory() {
+            alert('Creating new package category... This would open the category creation wizard.');
+        }
+    </script>
+</body>
+</html>
+
+
+

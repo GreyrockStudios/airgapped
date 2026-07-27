@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Collection Procedures | CIS Control 8 | Air-Gapped AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <style>
+        .policy-container { max-width: 800px; margin: 0 auto; padding: 2rem; background: var(--background-primary); color: var(--text-primary); }
+        .policy-header { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid var(--primary-color); }
+        .policy-title { font-size: 2.5rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem; }
+        .policy-subtitle { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 1rem; }
+        .policy-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .meta-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); }
+        .meta-item i { color: var(--primary-color); }
+        .policy-section { margin-bottom: 2.5rem; }
+        .section-title { font-size: 1.5rem; font-weight: 600; color: var(--primary-color); margin-bottom: 1rem; border-left: 4px solid var(--primary-color); padding-left: 1rem; }
+        .section-content { line-height: 1.6; color: var(--text-primary); }
+        .section-content p { margin-bottom: 1rem; }
+        .section-content ul, .section-content ol { margin-bottom: 1rem; padding-left: 2rem; }
+        .section-content li { margin-bottom: 0.5rem; }
+        .highlight-box { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+        .highlight-box h4 { color: var(--primary-color); margin-bottom: 1rem; }
+        .cis-control-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+        .cis-tag { background: var(--primary-color); color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .procedure-step { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+        .step-number { display: inline-block; background: var(--primary-color); color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; font-weight: 600; margin-right: 1rem; }
+        .step-title { font-weight: 600; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .collection-workflow { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; text-align: center; }
+        .workflow-step { display: inline-block; background: var(--primary-color); color: white; padding: 0.75rem 1.5rem; border-radius: 6px; margin: 0.5rem; font-weight: 500; }
+        .workflow-arrow { color: var(--primary-color); font-size: 1.5rem; margin: 0 0.5rem; }
+        .log-sources { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .log-sources th, .log-sources td { border: 1px solid var(--border-color); padding: 0.75rem; text-align: left; }
+        .log-sources th { background: var(--background-secondary); font-weight: 600; color: var(--primary-color); }
+        .source-type { padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .type-system { background: var(--info-color); color: white; }
+        .type-application { background: var(--success-color); color: white; }
+        .type-network { background: var(--warning-color); color: white; }
+        .type-security { background: var(--danger-color); color: white; }
+    </style>
+</head>
+<body>
+    <div class="policy-container">
+        <!-- Policy Header -->
+        <div class="policy-header">
+            <h1 class="policy-title">Log Collection Procedures</h1>
+            <p class="policy-subtitle">Step-by-step procedures for comprehensive log collection and aggregation</p>
+            <div class="policy-meta">
+                <div class="meta-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Version 1.4</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Last Updated: March 30, 2024</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-user"></i>
+                    <span>Author: Security Team</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CIS Control 8</span>
+                </div>
+            </div>
+            <div class="cis-control-tags">
+                <span class="cis-tag">8.1</span>
+                <span class="cis-tag">8.2</span>
+                <span class="cis-tag">8.3</span>
+                <span class="cis-tag">8.4</span>
+                <span class="cis-tag">8.5</span>
+                <span class="cis-tag">8.6</span>
+                <span class="cis-tag">8.7</span>
+                <span class="cis-tag">8.8</span>
+            </div>
+        </div>
+
+        <!-- Purpose -->
+        <div class="policy-section">
+            <h2 class="section-title">Purpose</h2>
+            <div class="section-content">
+                <p>These procedures provide detailed step-by-step instructions for implementing comprehensive log collection and aggregation across all enterprise systems and applications. The procedures ensure consistent application of audit log management policies and compliance with security requirements.</p>
+                <p>These procedures support CIS Control 8 requirements including audit log management process establishment, log collection, storage adequacy, time synchronization, log reviews, detailed logging, log protection, and access limitations.</p>
+            </div>
+        </div>
+
+        <!-- Scope -->
+        <div class="policy-section">
+            <h2 class="section-title">Scope</h2>
+            <div class="section-content">
+                <p>These procedures apply to all log collection activities within the organization, including:</p>
+                <ul>
+                    <li>System and application log collection</li>
+                    <li>Security event log aggregation</li>
+                    <li>Network and infrastructure log collection</li>
+                    <li>Database and data access log collection</li>
+                    <li>Cloud service and API log collection</li>
+                    <li>Third-party system integration log collection</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Log Collection Workflow -->
+        <div class="policy-section">
+            <h2 class="section-title">Log Collection Workflow</h2>
+            <div class="section-content">
+                <div class="collection-workflow">
+                    <div class="workflow-step">Source Identification</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">Collection Setup</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">Data Aggregation</div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">Storage & Analysis</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Source Identification Procedures -->
+        <div class="policy-section">
+            <h2 class="section-title">Source Identification Procedures</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        System Inventory
+                    </div>
+                    <p>Identify and inventory all systems requiring log collection:</p>
+                    <ul>
+                        <li>Conduct comprehensive system inventory and discovery</li>
+                        <li>Identify operating systems and software versions</li>
+                        <li>Document system configurations and log locations</li>
+                        <li>Validate system inventory with system administrators</li>
+                        <li>Update system inventory with log collection requirements</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Application Discovery
+                    </div>
+                    <p>Discover and catalog all applications requiring log collection:</p>
+                    <ul>
+                        <li>Identify web applications and services</li>
+                        <li>Discover database systems and services</li>
+                        <li>Identify cloud services and infrastructure</li>
+                        <li>Document application log formats and locations</li>
+                        <li>Validate application discovery with application owners</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Log Source Classification
+                    </div>
+                    <p>Classify log sources based on criticality and requirements:</p>
+                    <ul>
+                        <li>Classify log sources by business criticality</li>
+                        <li>Assess log source security and compliance requirements</li>
+                        <li>Determine log collection frequency and priority</li>
+                        <li>Document log source classification and requirements</li>
+                        <li>Update log source inventory with classification data</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Log Source Validation
+                    </div>
+                    <p>Validate log source identification and classification:</p>
+                    <ul>
+                        <li>Verify log source identification accuracy and completeness</li>
+                        <li>Validate log source classification and requirements</li>
+                        <li>Confirm log source accessibility and permissions</li>
+                        <li>Document validation results and findings</li>
+                        <li>Update log source inventory with validation data</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Collection Setup Procedures -->
+        <div class="policy-section">
+            <h2 class="section-title">Collection Setup Procedures</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Collection Architecture Design
+                    </div>
+                    <p>Design log collection architecture and infrastructure:</p>
+                    <ul>
+                        <li>Design centralized log collection architecture</li>
+                        <li>Plan log collection infrastructure and capacity</li>
+                        <li>Design log collection security and access controls</li>
+                        <li>Document collection architecture and design</li>
+                        <li>Validate collection architecture with stakeholders</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Collection Tool Configuration
+                    </div>
+                    <p>Configure log collection tools and agents:</p>
+                    <ul>
+                        <li>Install and configure log collection agents</li>
+                        <li>Configure log collection policies and rules</li>
+                        <li>Set up log collection scheduling and automation</li>
+                        <li>Configure log collection monitoring and alerting</li>
+                        <li>Document collection tool configurations</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Network Configuration
+                    </div>
+                    <p>Configure network infrastructure for log collection:</p>
+                    <ul>
+                        <li>Configure network connectivity and routing</li>
+                        <li>Set up secure communication channels</li>
+                        <li>Configure network monitoring and logging</li>
+                        <li>Implement network security controls</li>
+                        <li>Document network configuration and settings</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Security Configuration
+                    </div>
+                    <p>Configure security controls for log collection:</p>
+                    <ul>
+                        <li>Implement authentication and authorization</li>
+                        <li>Configure encryption and secure transmission</li>
+                        <li>Set up access control and monitoring</li>
+                        <li>Implement security logging and audit trails</li>
+                        <li>Document security configuration and controls</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Aggregation Procedures -->
+        <div class="policy-section">
+            <h2 class="section-title">Data Aggregation Procedures</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Log Parsing and Normalization
+                    </div>
+                    <p>Parse and normalize log data for consistent processing:</p>
+                    <ul>
+                        <li>Configure log parsing rules and patterns</li>
+                        <li>Implement log normalization and standardization</li>
+                        <li>Set up log data validation and verification</li>
+                        <li>Configure log data enrichment and correlation</li>
+                        <li>Document log parsing and normalization processes</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Data Correlation and Enrichment
+                    </div>
+                    <p>Correlate and enrich log data for comprehensive analysis:</p>
+                    <ul>
+                        <li>Implement log data correlation rules and algorithms</li>
+                        <li>Set up data enrichment with external sources</li>
+                        <li>Configure data correlation and pattern matching</li>
+                        <li>Implement data quality monitoring and validation</li>
+                        <li>Document data correlation and enrichment processes</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Real-time Processing
+                    </div>
+                    <p>Implement real-time log processing and analysis:</p>
+                    <ul>
+                        <li>Configure real-time log processing pipelines</li>
+                        <li>Set up real-time analysis and correlation</li>
+                        <li>Implement real-time alerting and notification</li>
+                        <li>Configure real-time monitoring and dashboards</li>
+                        <li>Document real-time processing configurations</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Batch Processing
+                    </div>
+                    <p>Implement batch log processing for historical analysis:</p>
+                    <ul>
+                        <li>Configure batch processing schedules and workflows</li>
+                        <li>Set up batch analysis and reporting</li>
+                        <li>Implement batch data archival and retention</li>
+                        <li>Configure batch monitoring and validation</li>
+                        <li>Document batch processing configurations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Storage and Analysis Procedures -->
+        <div class="policy-section">
+            <h2 class="section-title">Storage and Analysis Procedures</h2>
+            <div class="section-content">
+                
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Storage Configuration
+                    </div>
+                    <p>Configure log storage and retention systems:</p>
+                    <ul>
+                        <li>Configure log storage infrastructure and capacity</li>
+                        <li>Set up log retention policies and schedules</li>
+                        <li>Implement log archival and backup procedures</li>
+                        <li>Configure storage monitoring and management</li>
+                        <li>Document storage configuration and policies</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        Analysis Setup
+                    </div>
+                    <p>Set up log analysis and monitoring systems:</p>
+                    <ul>
+                        <li>Configure log analysis tools and dashboards</li>
+                        <li>Set up automated analysis and correlation</li>
+                        <li>Implement analysis alerting and notification</li>
+                        <li>Configure analysis reporting and documentation</li>
+                        <li>Document analysis setup and configurations</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Monitoring and Alerting
+                    </div>
+                    <p>Implement monitoring and alerting for log collection:</p>
+                    <ul>
+                        <li>Configure log collection monitoring and health checks</li>
+                        <li>Set up performance monitoring and optimization</li>
+                        <li>Implement alerting for collection failures and issues</li>
+                        <li>Configure monitoring dashboards and reports</li>
+                        <li>Document monitoring and alerting configurations</li>
+                    </ul>
+                </div>
+
+                <div class="procedure-step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Validation and Testing
+                    </div>
+                    <p>Validate and test log collection systems:</p>
+                    <ul>
+                        <li>Conduct log collection validation and testing</li>
+                        <li>Test log processing and analysis functionality</li>
+                        <li>Validate log storage and retention procedures</li>
+                        <li>Test monitoring and alerting systems</li>
+                        <li>Document validation and testing results</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Log Sources -->
+        <div class="policy-section">
+            <h2 class="section-title">Log Sources</h2>
+            <div class="section-content">
+                <p>Comprehensive log collection must be implemented from all relevant sources:</p>
+                
+                <table class="log-sources">
+                    <thead>
+                        <tr>
+                            <th>Source Type</th>
+                            <th>Description</th>
+                            <th>Collection Method</th>
+                            <th>Frequency</th>
+                            <th>Retention</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="source-type type-system">System Logs</span></td>
+                            <td>Operating system events and activities</td>
+                            <td>Agent-based</td>
+                            <td>Real-time</td>
+                            <td>1 year</td>
+                        </tr>
+                        <tr>
+                            <td><span class="source-type type-application">Application Logs</span></td>
+                            <td>Application events and error logs</td>
+                            <td>File-based</td>
+                            <td>Real-time</td>
+                            <td>2 years</td>
+                        </tr>
+                        <tr>
+                            <td><span class="source-type type-network">Network Logs</span></td>
+                            <td>Network device and firewall logs</td>
+                            <td>SNMP/Syslog</td>
+                            <td>Real-time</td>
+                            <td>6 months</td>
+                        </tr>
+                        <tr>
+                            <td><span class="source-type type-security">Security Logs</span></td>
+                            <td>Security events and authentication logs</td>
+                            <td>Agent-based</td>
+                            <td>Real-time</td>
+                            <td>7 years</td>
+                        </tr>
+                        <tr>
+                            <td><span class="source-type type-application">Database Logs</span></td>
+                            <td>Database transactions and access logs</td>
+                            <td>API-based</td>
+                            <td>Real-time</td>
+                            <td>3 years</td>
+                        </tr>
+                        <tr>
+                            <td><span class="source-type type-system">Cloud Logs</span></td>
+                            <td>Cloud service and API logs</td>
+                            <td>API-based</td>
+                            <td>Real-time</td>
+                            <td>1 year</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tools and Technologies -->
+        <div class="policy-section">
+            <h2 class="section-title">Tools and Technologies</h2>
+            <div class="section-content">
+                <h3>Log Collection Tools</h3>
+                <ul>
+                    <li>ELK Stack (Elasticsearch, Logstash, Kibana)</li>
+                    <li>Splunk Enterprise and Universal Forwarder</li>
+                    <li>IBM QRadar and QRadar Log Manager</li>
+                    <li>ArcSight ESM and Logger</li>
+                    <li>Microsoft Sentinel and Azure Monitor</li>
+                </ul>
+
+                <h3>Log Collection Agents</h3>
+                <ul>
+                    <li>Fluentd and Fluent Bit</li>
+                    <li>Logstash and Beats</li>
+                    <li>NXLog and WinLogBeat</li>
+                    <li>Rsyslog and Syslog-ng</li>
+                    <li>Custom log collection agents</li>
+                </ul>
+
+                <h3>Log Analysis Tools</h3>
+                <ul>
+                    <li>SIEM platforms (Splunk, QRadar, ArcSight)</li>
+                    <li>Log analysis tools (ELK, Graylog)</li>
+                    <li>Security analytics platforms</li>
+                    <li>Machine learning and AI tools</li>
+                    <li>Custom analysis and correlation tools</li>
+                </ul>
+
+                <h3>Storage and Database Technologies</h3>
+                <ul>
+                    <li>Elasticsearch and OpenSearch</li>
+                    <li>Apache Kafka and Apache Pulsar</li>
+                    <li>Hadoop and Apache Spark</li>
+                    <li>Time-series databases (InfluxDB, TimescaleDB)</li>
+                    <li>Cloud storage services (AWS S3, Azure Blob)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Roles and Responsibilities -->
+        <div class="policy-section">
+            <h2 class="section-title">Roles and Responsibilities</h2>
+            <div class="section-content">
+                <h3>Log Management Team</h3>
+                <ul>
+                    <li>Implement and maintain log collection systems</li>
+                    <li>Configure log collection tools and agents</li>
+                    <li>Monitor log collection performance and health</li>
+                    <li>Provide log collection training and support</li>
+                    <li>Monitor log collection compliance</li>
+                </ul>
+
+                <h3>System Administrators</h3>
+                <ul>
+                    <li>Configure log collection on assigned systems</li>
+                    <li>Maintain log collection agents and tools</li>
+                    <li>Monitor log collection performance and issues</li>
+                    <li>Participate in log collection troubleshooting</li>
+                    <li>Maintain system security posture</li>
+                </ul>
+
+                <h3>Security Team</h3>
+                <ul>
+                    <li>Review and approve log collection procedures</li>
+                    <li>Conduct log collection security assessments</li>
+                    <li>Monitor log collection compliance</li>
+                    <li>Investigate log collection security incidents</li>
+                    <li>Provide security guidance and recommendations</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Review and Updates -->
+        <div class="policy-section">
+            <h2 class="section-title">Review and Updates</h2>
+            <div class="section-content">
+                <p>These procedures will be reviewed and updated:</p>
+                <ul>
+                    <li>Annually as part of the audit log management policy review</li>
+                    <li>When new log collection tools or technologies are introduced</li>
+                    <li>Following significant security incidents</li>
+                    <li>When regulatory requirements change</li>
+                    <li>Based on lessons learned from log collection</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- References -->
+        <div class="policy-section">
+            <h2 class="section-title">References</h2>
+            <div class="section-content">
+                <ul>
+                    <li>Audit Log Management Policy v1.7</li>
+                    <li>CIS Controls v8 - Control 8: Audit Log Management</li>
+                    <li>NIST SP 800-53: Security and Privacy Controls for Federal Information Systems</li>
+                    <li>ISO/IEC 27001: Information Security Management Systems</li>
+                    <li>NIST SP 800-92: Guide to Computer Security Log Management</li>
+                    <li>Organizational Audit Log Management Policy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+

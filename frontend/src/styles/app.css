@@ -1,0 +1,300 @@
+/* ==========================================================================
+   AirGapped — Finance Platform Design System
+   
+   Design principles (derived from Bloomberg, Linear, Stripe, Grafana):
+   1. COCKPIT DENSITY — This is a data tool, not a marketing page.
+      4-8px base spacing. Compact type scale. Information over aesthetics.
+   2. DATA-INK MAXIMIZED — Every pixel carries signal. No decorative gradients.
+      No icon-in-chip patterns. No glassmorphism. No gradient text on numbers.
+   3. SEMANTIC COLOR RESTRAINT — Blue for primary actions. Green/red/amber
+      for status ONLY. Gray for everything else. Never use color as decoration.
+   4. SHARP GEOMETRY — 2-4px border radius. Hairline borders, not shadows.
+      Cards are flat surfaces separated by rules, not floating plates.
+   5. MONO FOR NUMBERS — Tabular figures in stat values. Proportional for text.
+   6. VARIED SECTION ANATOMY — No two sections share the same layout pattern.
+      KPI row → mini chart → detail table → activity feed — each different.
+   7. MOTION UNDER THRESHOLD — 80-150ms. No bounces. No scale animations.
+      State changes are instant. Hover = subtle. Never make users wait.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary — single accent, used sparingly */
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-subtle: #eff6ff;
+  
+  /* Semantic status — ONLY for status indicators */
+  --positive: #10b981;
+  --negative: #ef4444;
+  --warning: #f59e0b;
+  
+  /* Surfaces — layered neutrals with 4-6 luminance points apart */
+  --bg-0: #ffffff;     /* page background */
+  --bg-1: #f8fafc;     /* card background */
+  --bg-2: #f1f5f9;     /* subtle surface */
+  --bg-3: #e2e8f0;     /* hovered surface */
+  
+  /* Text hierarchy — weight creates hierarchy, not color */
+  --text-0: #0f172a;   /* primary text */
+  --text-1: #334155;   /* secondary text */
+  --text-2: #64748b;   /* tertiary/label text */
+  --text-3: #94a3b8;   /* placeholder/muted */
+  
+  /* Borders — hairline, not heavy */
+  --border-0: #e2e8f0; /* default border */
+  --border-1: #cbd5e1;  /* emphasized border */
+  
+  /* Radii — tight, not round */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  
+  /* Spacing — tight, data-dense */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+}
+
+.dark {
+  --bg-0: #0a0e1a;
+  --bg-1: #111827;
+  --bg-2: #1e293b;
+  --bg-3: #283548;
+  
+  --text-0: #f1f5f9;
+  --text-1: #cbd5e1;
+  --text-2: #94a3b8;
+  --text-3: #64748b;
+  
+  --border-0: #1e293b;
+  --border-1: #334155;
+}
+
+/* Base */
+html {
+  font-size: 14px; /* Compact base — 14px not 16px for data density */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-0);
+  background: var(--bg-0);
+  line-height: 1.5;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; /* Inter alternates */
+}
+
+/* Numbers use mono — tabular figures for alignment */
+.font-data {
+  font-family: 'JetBrains Mono', 'Inter', monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Scrollbar — minimal */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+/* Focus — sharp, not round */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  border-radius: var(--radius-sm);
+}
+
+/* Selection */
+::selection {
+  background: var(--primary-subtle);
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   Component tokens — NOT utility classes. These are structural.
+   ========================================================================== */
+
+/* Stat value — the main number in a KPI */
+.stat-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-0);
+}
+
+/* Stat label — tiny, uppercase, muted */
+.stat-label {
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-2);
+}
+
+/* Section header — compact, with bottom rule */
+.section-header {
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  color: var(--text-0);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-0);
+  margin-bottom: var(--space-3);
+}
+
+/* Hairline divider */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-0);
+  margin: 0;
+}
+
+/* Surface card — flat, not floating */
+.surface {
+  background: var(--bg-1);
+  border: 1px solid var(--border-0);
+  border-radius: var(--radius-lg); /* 6px max */
+}
+
+/* Status indicators — color = meaning, never decoration */
+.status-positive { color: var(--positive); }
+.status-negative { color: var(--negative); }
+.status-warning { color: var(--warning); }
+.status-neutral { color: var(--text-3); }
+
+/* Status dot — not badge, not pill */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.status-dot.positive { background: var(--positive); }
+.status-dot.negative { background: var(--negative); }
+.status-dot.warning { background: var(--warning); }
+.status-dot.neutral { background: var(--text-3); }
+
+/* Compact table — data-dense */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem; /* 13px */
+}
+.data-table th {
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-2);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--border-0);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-0);
+  color: var(--text-1);
+  vertical-align: middle;
+}
+.data-table tr:hover td {
+  background: var(--bg-2);
+}
+.data-table .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Sidebar — compact nav */
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  color: var(--text-2);
+  transition: all 80ms ease-out;
+  cursor: pointer;
+  text-decoration: none;
+}
+.sidebar-nav-item:hover {
+  color: var(--text-0);
+  background: var(--bg-2);
+}
+.sidebar-nav-item.active {
+  color: var(--primary);
+  background: var(--primary-subtle);
+  font-weight: 500;
+}
+
+/* Transitions — under perception threshold */
+* {
+  transition-property: background-color, border-color, color, opacity;
+  transition-duration: 80ms;
+  transition-timing-function: ease-out;
+}
+/* Exclude transforms from global — they get their own timing */
+.hover-lift {
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+}
+.hover-lift:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+/* Skeleton — subtle, not flashy */
+.skeleton {
+  background: var(--bg-2);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--bg-3), transparent);
+  animation: skeleton-sweep 1.5s ease infinite;
+}
+@keyframes skeleton-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Fade in — instant, not theatrical */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fadeIn 0.15s ease-out;
+}
+
+/* No decorative gradients on data surfaces */
+/* No rounded-2xl — max radius is 6px */
+/* No glassmorphism/backdrop-blur on data cards */
+/* No icon-in-chip patterns — use plain icons or status dots */
+/* No gradient text on numbers */
+/* Status colors ONLY for status — never as decoration */
+
+/* Dark mode overrides */
+.dark .surface {
+  background: var(--bg-1);
+  border-color: var(--border-0);
+}

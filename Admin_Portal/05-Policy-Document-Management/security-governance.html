@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Governance - Compliance Framework</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Security Governance</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <script src="../theme.js"></script>
+
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <div class="logo-text">
+                            <div class="logo-title">Air-Gapped AI</div>
+                            <div class="logo-subtitle">ADMIN PORTAL</div>
+                        </div>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../01-Main-Navigation/admin-portal.html" class="nav-link"><i class="fas fa-tachometer-alt nav-icon"></i><span>Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/alerts.html" class="nav-link"><i class="fas fa-bell nav-icon"></i><span>Alerts & Notifications</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/system-health.html" class="nav-link"><i class="fas fa-heartbeat nav-icon"></i><span>System Health</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Policy & Document Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/policy-management.html" class="nav-link"><i class="fas fa-file-alt nav-icon"></i><span>Policy Management</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/hr-policies.html" class="nav-link"><i class="fas fa-user-tie nav-icon"></i><span>HR Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/it-policies.html" class="nav-link"><i class="fas fa-laptop nav-icon"></i><span>IT Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/employment-policies.html" class="nav-link"><i class="fas fa-briefcase nav-icon"></i><span>Employment Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/lending-policies.html" class="nav-link"><i class="fas fa-hand-holding-usd nav-icon"></i><span>Lending Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/sop-management.html" class="nav-link"><i class="fas fa-clipboard-list nav-icon"></i><span>SOP Management</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/training-sops.html" class="nav-link"><i class="fas fa-graduation-cap nav-icon"></i><span>Training & SOPs</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/security-governance.html" class="nav-link active"><i class="fas fa-shield-alt nav-icon"></i><span>Security Governance</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../../index.html" class="nav-link"><i class="fas fa-external-link-alt nav-icon"></i><span>Exit Admin</span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+        <script src="../expandable-sidebar.js"></script>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="admin-portal.html">Dashboard</a>
+                <span>/</span>
+                <a href="compliance-dashboard.html">Compliance</a>
+                <span>/</span>
+                <span>Security Governance</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Security Governance</h2>
+                    <p>Security Governance Framework and Oversight Mechanisms</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('newSecurityPolicyModal')">
+                        <i class="fas fa-plus"></i> New Security Policy
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateSecurityGovernanceReport()">
+                        <i class="fas fa-file-pdf"></i> Governance Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Security Overview -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>156</h3>
+                        <p>Security Policies</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>98.2%</h3>
+                        <p>Governance Compliance</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>8</h3>
+                        <p>Security Incidents</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>24</h3>
+                        <p>Security Officers</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Governance Framework -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Security Governance Framework</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('governanceFrameworkModal')">
+                            <i class="fas fa-cog"></i> Manage Framework
+                        </button>
+                    </div>
+                </div>
+                <div class="governance-framework">
+                    <div class="framework-card">
+                        <div class="framework-header">
+                            <div class="framework-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div class="framework-info">
+                                <h4>Executive Security Committee</h4>
+                                <p>Board-level oversight and strategic security direction</p>
+                            </div>
+                            <div class="framework-status">
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="framework-details">
+                            <div class="detail-item">
+                                <span class="label">Chair:</span>
+                                <span class="value">Chief Security Officer</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Members:</span>
+                                <span class="value">8 Board Members</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Meeting Frequency:</span>
+                                <span class="value">Monthly</span>
+                            </div>
+                        </div>
+                        <div class="framework-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewSecurityCommittee('executive')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageSecurityCommittee('executive')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="framework-card">
+                        <div class="framework-header">
+                            <div class="framework-icon">
+                                <i class="fas fa-users-cog"></i>
+                            </div>
+                            <div class="framework-info">
+                                <h4>Security Operations Center</h4>
+                                <p>24/7 security monitoring and incident response</p>
+                            </div>
+                            <div class="framework-status">
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="framework-details">
+                            <div class="detail-item">
+                                <span class="label">Manager:</span>
+                                <span class="value">SOC Manager</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Analysts:</span>
+                                <span class="value">12 Security Analysts</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Coverage:</span>
+                                <span class="value">24/7/365</span>
+                            </div>
+                        </div>
+                        <div class="framework-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewSecurityCommittee('soc')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageSecurityCommittee('soc')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="framework-card">
+                        <div class="framework-header">
+                            <div class="framework-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div class="framework-info">
+                                <h4>Security Compliance Team</h4>
+                                <p>Policy compliance monitoring and audit management</p>
+                            </div>
+                            <div class="framework-status">
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="framework-details">
+                            <div class="detail-item">
+                                <span class="label">Lead:</span>
+                                <span class="value">Compliance Officer</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Specialists:</span>
+                                <span class="value">6 Compliance Specialists</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Audit Schedule:</span>
+                                <span class="value">Quarterly</span>
+                            </div>
+                        </div>
+                        <div class="framework-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewSecurityCommittee('compliance')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageSecurityCommittee('compliance')">Manage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Policies -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Security Policies</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('securityPolicyManagementModal')">
+                            <i class="fas fa-tasks"></i> Manage Policies
+                        </button>
+                    </div>
+                </div>
+                <div class="security-policies-list">
+                    <div class="policy-card">
+                        <div class="policy-header">
+                            <div class="policy-info">
+                                <h4>Information Security Policy</h4>
+                                <p>Comprehensive policy governing information security practices and procedures</p>
+                            </div>
+                            <div class="policy-status">
+                                <span class="status-badge approved">Approved</span>
+                            </div>
+                        </div>
+                        <div class="policy-details">
+                            <div class="detail-item">
+                                <span class="label">Policy ID:</span>
+                                <span class="value">SEC-IS-001</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Version:</span>
+                                <span class="value">v3.2</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Review:</span>
+                                <span class="value">2024-03-15</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-15</span>
+                            </div>
+                        </div>
+                        <div class="policy-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewSecurityPolicy('SEC-IS-001')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editSecurityPolicy('SEC-IS-001')">Edit</button>
+                            <button class="btn btn-sm btn-warning" onclick="reviewSecurityPolicy('SEC-IS-001')">Review</button>
+                        </div>
+                    </div>
+
+                    <div class="policy-card">
+                        <div class="policy-header">
+                            <div class="policy-info">
+                                <h4>Access Control Policy</h4>
+                                <p>Policy defining user access controls and authentication requirements</p>
+                            </div>
+                            <div class="policy-status">
+                                <span class="status-badge approved">Approved</span>
+                            </div>
+                        </div>
+                        <div class="policy-details">
+                            <div class="detail-item">
+                                <span class="label">Policy ID:</span>
+                                <span class="value">SEC-AC-002</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Version:</span>
+                                <span class="value">v2.8</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Review:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-06-20</span>
+                            </div>
+                        </div>
+                        <div class="policy-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewSecurityPolicy('SEC-AC-002')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editSecurityPolicy('SEC-AC-002')">Edit</button>
+                            <button class="btn btn-sm btn-warning" onclick="reviewSecurityPolicy('SEC-AC-002')">Review</button>
+                        </div>
+                    </div>
+
+                    <div class="policy-card">
+                        <div class="policy-header">
+                            <div class="policy-info">
+                                <h4>Incident Response Policy</h4>
+                                <p>Policy outlining security incident response procedures and escalation</p>
+                            </div>
+                            <div class="policy-status">
+                                <span class="status-badge pending">Pending Review</span>
+                            </div>
+                        </div>
+                        <div class="policy-details">
+                            <div class="detail-item">
+                                <span class="label">Policy ID:</span>
+                                <span class="value">SEC-IR-003</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Version:</span>
+                                <span class="value">v1.5</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Review:</span>
+                                <span class="value">2024-02-28</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Review:</span>
+                                <span class="value">2024-05-28</span>
+                            </div>
+                        </div>
+                        <div class="policy-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewSecurityPolicy('SEC-IR-003')">View</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editSecurityPolicy('SEC-IR-003')">Edit</button>
+                            <button class="btn btn-sm btn-warning" onclick="reviewSecurityPolicy('SEC-IR-003')">Review</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Risk Assessment -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Security Risk Assessment</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('securityRiskAssessmentModal')">
+                            <i class="fas fa-chart-line"></i> New Assessment
+                        </button>
+                    </div>
+                </div>
+                <div class="security-risk-assessment">
+                    <div class="risk-matrix">
+                        <div class="risk-level high">
+                            <div class="risk-header">
+                                <h4>High Risk</h4>
+                                <span class="risk-count">3</span>
+                            </div>
+                            <div class="risk-items">
+                                <div class="risk-item">
+                                    <span class="risk-title">Data Breach Vulnerability</span>
+                                    <span class="risk-score">8.5</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span class="risk-title">Insider Threat</span>
+                                    <span class="risk-score">7.8</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span class="risk-title">Third-Party Risk</span>
+                                    <span class="risk-score">7.2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="risk-level medium">
+                            <div class="risk-header">
+                                <h4>Medium Risk</h4>
+                                <span class="risk-count">12</span>
+                            </div>
+                            <div class="risk-items">
+                                <div class="risk-item">
+                                    <span class="risk-title">Network Security</span>
+                                    <span class="risk-score">5.8</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span class="risk-title">Endpoint Security</span>
+                                    <span class="risk-score">5.2</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span class="risk-title">Cloud Security</span>
+                                    <span class="risk-score">4.9</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="risk-level low">
+                            <div class="risk-header">
+                                <h4>Low Risk</h4>
+                                <span class="risk-count">8</span>
+                            </div>
+                            <div class="risk-items">
+                                <div class="risk-item">
+                                    <span class="risk-title">Physical Security</span>
+                                    <span class="risk-score">2.1</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span class="risk-title">Backup Security</span>
+                                    <span class="risk-score">1.8</span>
+                                </div>
+                                <div class="risk-item">
+                                    <span class="risk-title">Training Compliance</span>
+                                    <span class="risk-score">1.5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Metrics -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Security Metrics</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('securityMetricsModal')">
+                            <i class="fas fa-chart-bar"></i> View Analytics
+                        </button>
+                    </div>
+                </div>
+                <div class="security-metrics">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Security Incidents</h4>
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="metric-value">8</div>
+                            <div class="metric-trend positive">-25% vs last month</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Policy Violations</h4>
+                                <i class="fas fa-ban"></i>
+                            </div>
+                            <div class="metric-value">23</div>
+                            <div class="metric-trend negative">+12% vs last month</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Security Training</h4>
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="metric-value">94%</div>
+                            <div class="metric-trend positive">+3% vs last month</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Vulnerability Remediation</h4>
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="metric-value">87%</div>
+                            <div class="metric-trend positive">+8% vs last month</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="newSecurityPolicyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Security Policy</h3>
+                <button class="close" onclick="closeModal('newSecurityPolicyModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newSecurityPolicyForm">
+                    <div class="form-group">
+                        <label for="securityPolicyName">Policy Name</label>
+                        <input type="text" id="securityPolicyName" placeholder="Enter policy name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="securityPolicyCategory">Category</label>
+                        <select id="securityPolicyCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="information-security">Information Security</option>
+                            <option value="access-control">Access Control</option>
+                            <option value="incident-response">Incident Response</option>
+                            <option value="risk-management">Risk Management</option>
+                            <option value="compliance">Compliance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="securityPolicyDescription">Description</label>
+                        <textarea id="securityPolicyDescription" placeholder="Enter policy description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="securityPolicyContent">Policy Content</label>
+                        <textarea id="securityPolicyContent" placeholder="Enter policy content" rows="5"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="securityReviewDate">Review Date</label>
+                        <input type="date" id="securityReviewDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="securityAssignedTo">Assigned To</label>
+                        <select id="securityAssignedTo" required>
+                            <option value="">Select Assignee</option>
+                            <option value="cso">Chief Security Officer</option>
+                            <option value="security-manager">Security Manager</option>
+                            <option value="compliance-officer">Compliance Officer</option>
+                            <option value="soc-manager">SOC Manager</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newSecurityPolicyModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createSecurityPolicy()">Create Policy</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="governanceFrameworkModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Security Governance Framework</h3>
+                <button class="close" onclick="closeModal('governanceFrameworkModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="governance-management">
+                    <div class="framework-list">
+                        <div class="framework-item">
+                            <div class="framework-header">
+                                <h4>Executive Security Committee</h4>
+                                <div class="framework-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editGovernanceFramework('executive')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewGovernanceFrameworkStats('executive')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="framework-meta">
+                                <span>Members: 8</span>
+                                <span>Meetings: Monthly</span>
+                                <span>Status: Active</span>
+                            </div>
+                        </div>
+                        <div class="framework-item">
+                            <div class="framework-header">
+                                <h4>Security Operations Center</h4>
+                                <div class="framework-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editGovernanceFramework('soc')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewGovernanceFrameworkStats('soc')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="framework-meta">
+                                <span>Analysts: 12</span>
+                                <span>Coverage: 24/7</span>
+                                <span>Status: Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('governanceFrameworkModal')">Close</button>
+                <button class="btn btn-primary" onclick="createNewGovernanceFramework()">Create New Framework</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-portal-scripts.js"></script>
+    <script>
+        // Security Governance specific functions
+        function viewSecurityCommittee(committeeType) {
+            const committeeData = {
+                'executive': {
+                    name: "Executive Security Committee",
+                    description: "Board-level oversight and strategic security direction",
+                    members: 8,
+                    frequency: "Monthly"
+                },
+                'soc': {
+                    name: "Security Operations Center",
+                    description: "24/7 security monitoring and incident response",
+                    members: 12,
+                    frequency: "24/7/365"
+                },
+                'compliance': {
+                    name: "Security Compliance Team",
+                    description: "Policy compliance monitoring and audit management",
+                    members: 6,
+                    frequency: "Quarterly"
+                }
+            };
+
+            const committee = committeeData[committeeType];
+            if (committee) {
+                alert(`Committee: ${committee.name}\n\nDescription: ${committee.description}\n\nMembers: ${committee.members}\n\nFrequency: ${committee.frequency}\n\nThis would open a detailed view of the security committee.`);
+            }
+        }
+
+        function manageSecurityCommittee(committeeType) {
+            alert(`Managing security committee ${committeeType} - This would open the committee management interface.`);
+        }
+
+        function viewSecurityPolicy(policyId) {
+            alert(`Viewing security policy ${policyId} - This would show detailed policy information including content, history, and compliance status.`);
+        }
+
+        function editSecurityPolicy(policyId) {
+            alert(`Editing security policy ${policyId} - This would open the policy editor interface.`);
+        }
+
+        function reviewSecurityPolicy(policyId) {
+            alert(`Reviewing security policy ${policyId} - This would open the policy review workflow.`);
+        }
+
+        function createSecurityPolicy() {
+            const form = document.getElementById('newSecurityPolicyForm');
+            const formData = new FormData(form);
+            
+            alert('Security policy created successfully!');
+            closeModal('newSecurityPolicyModal');
+            form.reset();
+        }
+
+        function generateSecurityGovernanceReport() {
+            alert('Generating security governance report... This would create a comprehensive PDF report of security governance metrics, policies, and compliance status.');
+        }
+
+        function editGovernanceFramework(frameworkType) {
+            alert(`Editing governance framework ${frameworkType} - This would open the framework configuration interface.`);
+        }
+
+        function viewGovernanceFrameworkStats(frameworkType) {
+            alert(`Viewing statistics for governance framework ${frameworkType} - This would show detailed analytics including performance metrics and effectiveness indicators.`);
+        }
+
+        function createNewGovernanceFramework() {
+            alert('Creating new governance framework... This would open the framework creation wizard.');
+        }
+    </script>
+</body>
+</html>
+
+
+

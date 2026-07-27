@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINTRAC Compliance | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../admin-portal-styles.css">
+    
+    <style>
+        .compliance-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .compliance-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .compliance-description {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .compliance-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .compliance-modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .module-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .module-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .module-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+        
+        .module-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .module-status {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: auto;
+        }
+        
+        .module-status.implemented { background: var(--success-color); }
+        .module-status.partial { background: var(--warning-color); }
+        .module-status.not-implemented { background: var(--danger-color); }
+        
+        .module-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        
+        .module-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-module {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-secondary { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        
+        .compliance-overview {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .overview-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background: var(--background-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .recent-activities {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--background-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 0.875rem;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .activity-time {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - FINTRAC Compliance</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">FINTRAC COMPLIANCE</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="compliance-dashboard.html" class="nav-link">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="fas fa-university nav-icon"></i>
+                                <span>FINTRAC Compliance</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fsra-compliance.html" class="nav-link">
+                                <i class="fas fa-building nav-icon"></i>
+                                <span>FSRA Compliance</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">FINTRAC Compliance</span>
+                    </div>
+                </nav>
+
+                <!-- Compliance Header -->
+                <div class="compliance-header">
+                    <h1 class="compliance-title">FINTRAC Compliance Management</h1>
+                    <p class="compliance-description">Financial Transactions and Reports Analysis Centre of Canada - Anti-Money Laundering and Anti-Terrorist Financing compliance for mortgage administrators, brokers, and lenders.</p>
+                    <span class="compliance-badge">Proceeds of Crime (Money Laundering) and Terrorist Financing Act</span>
+                </div>
+
+                <!-- Page Actions -->
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('assessmentModal')">
+                        <i class="fas fa-clipboard-check"></i>
+                        Run Compliance Assessment
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('reportModal')">
+                        <i class="fas fa-file-export"></i>
+                        Generate FINTRAC Report
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('trainingModal')">
+                        <i class="fas fa-graduation-cap"></i>
+                        Training Program
+                    </button>
+                </div>
+
+                <!-- Compliance Overview -->
+                <div class="compliance-overview">
+                    <h2>Compliance Overview</h2>
+                    <div class="overview-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">87%</div>
+                            <div class="stat-label">Overall Compliance</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">156</div>
+                            <div class="stat-label">Suspicious Transactions</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">23</div>
+                            <div class="stat-label">Large Cash Reports</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">5</div>
+                            <div class="stat-label">PEP Identifications</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compliance Modules -->
+                <div class="compliance-modules">
+                    <!-- Compliance Program -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Compliance Program</div>
+                                <div class="module-status implemented"></div>
+                            </div>
+                        </div>
+                        <div class="module-description">Implement and maintain a comprehensive compliance program including policies, procedures, and risk assessment.</div>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="viewModuleDetails('compliance-program')">View Details</button>
+                            <button class="btn-module btn-secondary" onclick="runModuleAssessment('compliance-program')">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Client Verification -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Client Identity Verification</div>
+                                <div class="module-status implemented"></div>
+                            </div>
+                        </div>
+                        <div class="module-description">Verify identity of persons and entities for mortgage administrators, brokers, and lenders.</div>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="viewModuleDetails('client-verification')">View Details</button>
+                            <button class="btn-module btn-secondary" onclick="runModuleAssessment('client-verification')">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Business Relationships -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Business Relationships</div>
+                                <div class="module-status implemented"></div>
+                            </div>
+                        </div>
+                        <div class="module-description">Manage business relationships and ongoing monitoring requirements.</div>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="viewModuleDetails('business-relationships')">View Details</button>
+                            <button class="btn-module btn-secondary" onclick="runModuleAssessment('business-relationships')">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Beneficial Ownership -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Beneficial Ownership</div>
+                                <div class="module-status partial"></div>
+                            </div>
+                        </div>
+                        <div class="module-description">Obtain and confirm beneficial ownership information for entities.</div>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="viewModuleDetails('beneficial-ownership')">View Details</button>
+                            <button class="btn-module btn-secondary" onclick="runModuleAssessment('beneficial-ownership')">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- PEP Screening -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">PEP Screening</div>
+                                <div class="module-status implemented"></div>
+                            </div>
+                        </div>
+                        <div class="module-description">Screen for Politically Exposed Persons and heads of international organizations.</div>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="viewModuleDetails('pep-screening')">View Details</button>
+                            <button class="btn-module btn-secondary" onclick="runModuleAssessment('pep-screening')">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Suspicious Transaction Reports -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Suspicious Transaction Reports</div>
+                                <div class="module-status implemented"></div>
+                            </div>
+                        </div>
+                        <div class="module-description">Submit Suspicious Transaction Reports (STR) to FINTRAC.</div>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="viewModuleDetails('suspicious-reports')">View Details</button>
+                            <button class="btn-module btn-secondary" onclick="runModuleAssessment('suspicious-reports')">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Large Cash Reports -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Large Cash Reports</div>
+                                <div class="module-status implemented"></div>
+                            </div>
+                        </div>
+                        <div class="module-description">Submit Large Cash Transaction Reports (LCTR) to FINTRAC.</div>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="viewModuleDetails('large-cash-reports')">View Details</button>
+                            <button class="btn-module btn-secondary" onclick="runModuleAssessment('large-cash-reports')">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Virtual Currency Reports -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Virtual Currency Reports</div>
+                                <div class="module-status partial"></div>
+                            </div>
+                        </div>
+                        <div class="module-description">Submit Large Virtual Currency Transaction Reports to FINTRAC.</div>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="viewModuleDetails('virtual-currency-reports')">View Details</button>
+                            <button class="btn-module btn-secondary" onclick="runModuleAssessment('virtual-currency-reports')">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Record Keeping -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-archive"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Record Keeping</div>
+                                <div class="module-status implemented"></div>
+                            </div>
+                        </div>
+                        <div class="module-description">Maintain records related to transactions and client identification.</div>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="viewModuleDetails('record-keeping')">View Details</button>
+                            <button class="btn-module btn-secondary" onclick="runModuleAssessment('record-keeping')">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Ministerial Directives -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Ministerial Directives</div>
+                                <div class="module-status implemented"></div>
+                            </div>
+                        </div>
+                        <div class="module-description">Apply ministerial directives and transaction restrictions.</div>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="viewModuleDetails('ministerial-directives')">View Details</button>
+                            <button class="btn-module btn-secondary" onclick="runModuleAssessment('ministerial-directives')">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Assessment Preparation -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Assessment Preparation</div>
+                                <div class="module-status partial"></div>
+                            </div>
+                        </div>
+                        <div class="module-description">Prepare for FINTRAC compliance examinations and assessments.</div>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="viewModuleDetails('assessment-preparation')">View Details</button>
+                            <button class="btn-module btn-secondary" onclick="runModuleAssessment('assessment-preparation')">Assess</button>
+                        </div>
+                    </div>
+
+                    <!-- Penalties Management -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Penalties Management</div>
+                                <div class="module-status not-implemented"></div>
+                            </div>
+                        </div>
+                        <div class="module-description">Track and manage administrative monetary penalties.</div>
+                        <div class="module-actions">
+                            <button class="btn-module btn-primary" onclick="viewModuleDetails('penalties-management')">View Details</button>
+                            <button class="btn-module btn-secondary" onclick="runModuleAssessment('penalties-management')">Assess</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="recent-activities">
+                    <h2>Recent Activities</h2>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Suspicious Transaction Report Submitted</div>
+                            <div class="activity-time">2 hours ago - Transaction ID: STR-2024-001</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Client Identity Verification Completed</div>
+                            <div class="activity-time">4 hours ago - Client ID: CLI-2024-089</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">PEP Screening Alert Generated</div>
+                            <div class="activity-time">6 hours ago - Alert ID: PEP-2024-003</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Large Cash Transaction Report Filed</div>
+                            <div class="activity-time">1 day ago - Report ID: LCTR-2024-015</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Compliance Training Completed</div>
+                            <div class="activity-time">2 days ago - 15 employees trained</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Module Functions
+        function viewModuleDetails(moduleId) {
+            showNotification(`Opening details for ${moduleId.replace('-', ' ')} module`, 'info');
+        }
+
+        function runModuleAssessment(moduleId) {
+            showNotification(`Running assessment for ${moduleId.replace('-', ' ')} module`, 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+

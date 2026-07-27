@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AirGapped — Ground-Up Rebuild Plan</title>
+<style>
+@page :first { size: A4; margin: 0; }
+@page { size: A4; margin: 1.8cm 1.5cm 2cm 1.5cm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Helvetica, Arial, sans-serif; color: #1e293b; line-height: 1.5; font-size: 9pt; orphans: 3; widows: 3; }
+
+.cover { width: 210mm; height: 297mm; background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 35%, #1e40af 70%, #2563eb 100%); display: flex; align-items: center; justify-content: center; padding: 3cm; color: white; }
+.cover-inner { text-align: center; width: 100%; }
+.cover-icon { font-size: 52pt; margin-bottom: 0.5cm; }
+.cover-title { font-size: 40pt; font-weight: 900; color: white; margin: 0; letter-spacing: -1px; }
+.cover-subtitle { font-size: 14pt; font-weight: 300; color: #93c5fd; margin: 0.4cm 0; letter-spacing: 3px; text-transform: uppercase; }
+.cover-divider { width: 7cm; height: 3px; background: #60a5fa; margin: 1cm auto; border-radius: 2px; }
+.cover-plan { font-size: 18pt; font-weight: 600; color: white; margin: 0.3cm 0; }
+.cover-desc { font-size: 10pt; color: #bfdbfe; line-height: 1.6; max-width: 14cm; margin: 0.4cm auto; }
+.cover-date { font-size: 12pt; color: #93c5fd; margin: 0.8cm 0 0.2cm 0; }
+.cover-confidential { font-size: 8pt; color: #f87171; letter-spacing: 4px; text-transform: uppercase; margin-top: 1.2cm; padding: 0.2cm 0.8cm; border: 2px solid #f87171; display: inline-block; }
+
+h1 { font-size: 15pt; font-weight: 800; color: #1e40af; margin-top: 0.3cm; margin-bottom: 0.15cm; padding-bottom: 0.1cm; border-bottom: 2px solid #2563eb; }
+h2 { font-size: 12pt; font-weight: 700; color: #1e40af; margin-top: 0.35cm; margin-bottom: 0.1cm; padding-bottom: 0.06cm; border-bottom: 1px solid #bfdbfe; }
+h3 { font-size: 10.5pt; font-weight: 600; color: #1e40af; margin-top: 0.25cm; margin-bottom: 0.06cm; }
+h4 { font-size: 9.5pt; font-weight: 600; color: #334155; margin-top: 0.2cm; }
+p { margin-bottom: 0.1cm; }
+strong { color: #1e40af; font-weight: 700; }
+ul, ol { margin-left: 0.35cm; margin-bottom: 0.1cm; margin-top: 0.02cm; }
+li { margin-bottom: 0.01cm; }
+table { width: 100%; border-collapse: collapse; margin: 0.15cm 0; font-size: 8pt; }
+th { background: #1e40af; color: white; padding: 0.08cm 0.15cm; text-align: left; font-weight: 600; }
+td { padding: 0.06cm 0.15cm; border-bottom: 1px solid #e2e8f0; }
+tr:nth-child(even) { background: #f8fafc; }
+pre { background: #f1f5f9; color: #1e293b; padding: 0.12cm; border-radius: 3px; border: 1px solid #cbd5e1; font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 6.5pt; line-height: 1.25; white-space: pre-wrap; word-wrap: break-word; margin: 0.08cm 0; }
+code { font-family: 'SF Mono', 'Menlo', monospace; font-size: 8pt; background: #eff6ff; color: #1e40af; padding: 0.02cm 0.06cm; border-radius: 2px; }
+pre code { background: none; color: #1e293b; padding: 0; }
+blockquote { border-left: 3px solid #2563eb; background: #eff6ff; padding: 0.06cm 0.12cm; margin: 0.08cm 0; border-radius: 0 3px 3px 0; }
+hr { border: none; height: 1px; background: linear-gradient(to right, #2563eb, #93c5fd, transparent); margin: 0.25cm 0; }
+</style>
+</head>
+<body>
+<div class="cover">
+    <div class="cover-inner">
+        <div class="cover-icon">&#x1F512;</div>
+        <h1 class="cover-title">AirGapped</h1>
+        <p class="cover-subtitle">Secure Air-Gapped Knowledge Platform</p>
+        <div class="cover-divider"></div>
+        <p class="cover-plan">Ground-Up Rebuild Plan</p>
+        <p class="cover-desc">
+            A secure, self-hosted platform where businesses load their information 
+            and employees access it through AI-powered chat. Role-based permissions 
+            control who sees what. Six intelligent agents work in the background. 
+            Everything runs on-premise. Zero cloud dependency.
+        </p>
+        <p class="cover-date">July 2025</p>
+        <p class="cover-confidential">CONFIDENTIAL</p>
+    </div>
+</div>
+<h2 id="what-this-is">What This Is</h2>
+<p>A <strong>secure, air-gapped internal knowledge platform</strong>. Businesses load their information — policies, procedures, financial records, client data, compliance docs — and employees access it through AI-powered chat. RAG lets the AI understand and retrieve from company data. Role-based permissions control who sees what. Everything runs on-premise. No data leaves the network.</p>
+<h2 id="design-reference">Design Reference</h2>
+<p>The <code>Admin_Portal/</code> folder contains <strong>106 HTML mockup pages</strong> and <strong>3 CSS files</strong> that define the exact look and feel. The rebuild must match these mockups pixel-for-pixel. These pages are the design spec — not the implementation.</p>
+<p>Key mockup pages to reference:
+- <code>Admin_Portal/01-Main-Navigation/admin-portal.html</code> — Main dashboard
+- <code>Admin_Portal/01-Main-Navigation/alerts.html</code> — Alert system
+- <code>Admin_Portal/02-User-Access-Management/iam.html</code> — IAM
+- <code>Admin_Portal/02-User-Access-Management/team-management.html</code> — Teams
+- <code>Admin_Portal/03-AI-System-Management/ai-models.html</code> — AI config
+- <code>Admin_Portal/04-Compliance-Governance/compliance-dashboard.html</code> — Compliance</p>
+<p>Stylesheets:
+- <code>styles.css</code> (2991 lines) — Global design system
+- <code>Admin_Portal/admin-portal-styles.css</code> (1903 lines) — Admin-specific
+- <code>Admin_Portal/expandable-sidebar-styles.css</code> (267 lines) — Navigation</p>
+<h2 id="technology-stack-keeping-core-modernizing-where-needed">Technology Stack (Keeping Core, Modernizing Where Needed)</h2>
+<h3 id="keep">Keep</h3>
+<ul>
+<li><strong>Django</strong> (backend framework)</li>
+<li><strong>PostgreSQL</strong> (database)</li>
+<li><strong>React</strong> (frontend framework)</li>
+<li><strong>Docker</strong> (deployment)</li>
+<li><strong>RAG service concept</strong> (document ingestion, vector search, context injection)</li>
+</ul>
+<h3 id="change">Change</h3>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>From</th>
+<th>To</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend build</td>
+<td>Create React App</td>
+<td><strong>Vite</strong></td>
+<td>CRA is dead, Vite is 10x faster</td>
+</tr>
+<tr>
+<td>Frontend language</td>
+<td>JavaScript</td>
+<td><strong>TypeScript</strong></td>
+<td>Type safety, fewer bugs, better DX</td>
+</tr>
+<tr>
+<td>State management</td>
+<td>useState soup</td>
+<td><strong>Zustand</strong></td>
+<td>Lightweight, no boilerplate</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>Inline styles + CRA CSS</td>
+<td><strong>Tailwind + mockup CSS</strong></td>
+<td>Match mockups exactly</td>
+</tr>
+<tr>
+<td>WebSocket layer</td>
+<td>Django Channels + Redis</td>
+<td><strong>Django Channels + Redis</strong> (keep)</td>
+<td>Works fine, just needs prod config</td>
+</tr>
+<tr>
+<td>AI models</td>
+<td>DialoGPT/GPT-2 toys</td>
+<td><strong>Ollama + local models</strong></td>
+<td>Air-gapped means local LLMs</td>
+</tr>
+<tr>
+<td>API style</td>
+<td>REST</td>
+<td><strong>REST + WebSocket</strong> (keep)</td>
+<td>REST is fine for CRUD, WS for chat</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>JWT + allauth</td>
+<td><strong>JWT + allauth</strong> (keep)</td>
+<td>Solid, just needs session management fix</td>
+</tr>
+<tr>
+<td>Prod server</td>
+<td>gunicorn (WSGI only)</td>
+<td><strong>Daphne</strong> (ASGI)</td>
+<td>Must serve WebSockets in prod</td>
+</tr>
+<tr>
+<td>React chat UI</td>
+<td>4400-line Dashboard monolith</td>
+<td><strong>Component architecture</strong></td>
+<td>Maintainable</td>
+</tr>
+</tbody>
+</table>
+<h2 id="project-structure">Project Structure</h2>
+<pre><code>airgapped/
+├── docker-compose.yml
+├── docker-compose.prod.yml
+├── .env.example
+├── Makefile
+├── nginx/
+│   └── nginx.conf
+├── backend/
+│   ├── Dockerfile
+│   ├── Dockerfile.prod
+│   ├── requirements.txt
+│   ├── manage.py
+│   └── ai_platform/
+│       ├── settings.py
+│       ├── urls.py
+│       ├── asgi.py
+│       └── apps/
+│           ├── accounts/        # Auth, users, roles, teams, policies
+│           ├── chat/            # Chat sessions, messages, WebSocket
+│           ├── projects/        # Projects, collaboration
+│           ├── files/           # File upload, document ingestion
+│           ├── dashboard/       # Dashboard stats
+│       ├── knowledge/      # Knowledge base, categories, RBAC queries
+│       ├── admin_portal/   # Admin portal API endpoints
+│       └── modules/        # Module registry and plugin API
+│           ├── __init__.py
+│           ├── registry.py  # Module registration, loading, hooks
+│           └── plugin_api.py # Base classes and decorators for modules
+├── frontend/
+│   ├── Dockerfile
+│   ├── package.json
+│   ├── vite.config.ts
+│   ├── tsconfig.json
+│   ├── tailwind.config.js
+│   ├── index.html
+│   └── src/
+│       ├── main.tsx
+│       ├── App.tsx
+│       ├── api/                 # API client
+│       ├── contexts/             # Auth, Theme, Chat contexts
+│       ├── hooks/                # Custom hooks
+│       ├── stores/               # Zustand stores
+│       ├── types/                # TypeScript types
+│       ├── components/           # Shared UI components
+│       │   ├── layout/           # Sidebar, Header, InactivityWarning
+│       │   ├── chat/             # ChatInput, MessageList, SessionSidebar
+│       │   ├── admin/            # Admin-specific components
+│       │   └── common/           # Button, Modal, Table, etc.
+│       ├── pages/
+│       │   ├── Login.tsx
+│       │   ├── Dashboard.tsx     # Main chat + overview
+│       │   ├── Projects.tsx
+│       │   ├── Files.tsx
+│       │   ├── Profile.tsx
+│       │   └── admin/           # All admin pages
+│       └── styles/
+│           ├── mockup/           # Extracted CSS from mockups
+│           └── app.css           # App-specific overrides
+├── ai_service/                  # AI gateway: Ollama proxy + agent runtime
+│   ├── ollama_proxy.py          # Simple chat proxy to Ollama
+│   ├── agent_orchestrator.py    # Manages agent instances, queues, tool calls
+│   ├── agents/                  # Agent implementations
+│   │   ├── ingestion.py         # Knowledge ingestion agent
+│   │   ├── access_control.py    # RBAC enforcement agent
+│   │   ├── proactive.py         # Background monitoring agent
+│   │   ├── compliance.py        # Compliance checking agent
+│   │   ├── research.py          # Multi-step research agent
+│   │   └── translation.py      # English → French Canadian document translation
+│   ├── tools/                   # Agent tool definitions
+│   │   ├── kb_search.py         # Knowledge base search
+│   │   ├── rbac_check.py        # Permission verification
+│   │   ├── notifications.py     # Alert/notification sender
+│   │   ├── document_update.py   # Document CRUD for agents
+│   │   ├── compliance_check.py  # Regulation/compliance checker
+│   │   ├── document_parse.py    # Parse DOCX/PDF/HTML/MD/PPTX structure
+│   │   ├── document_reconstruct.py # Rebuild documents preserving structure
+│   │   └── glossary.py           # Per-tenant translation glossary
+│   ├── memory/                  # Agent context management
+│   │   ├── tenant_context.py    # Per-tenant policy knowledge
+│   │   └── conversation.py      # Conversation history
+│   └── scheduler.py             # Background task scheduler
+├── rag_service/                 # RAG pipeline (ingest, embed, retrieve)
+├── modules/                     # Installable vertical modules
+│   ├── airgapped-compliance/    # Base compliance framework (lifecycle, audit, reviews)
+│   ├── airgapped-financial/     # FINTRAC, FSRA, AML/ATF (extends compliance)
+│   ├── airgapped-healthcare/    # HIPAA, PIPEDA health, clinical (extends compliance)
+│   ├── airgapped-defense/       # ITAR, classification, OPSEC (extends compliance)
+│   ├── airgapped-legal/         # Law society, conflict check, trust (extends compliance)
+│   └── airgapped-mcp/           # MCP relay for external tool integration
+└── Admin_Portal/                # PRESERVED — design reference (do not modify)
+</code></pre>
+<h2 id="phased-build-plan">Phased Build Plan</h2>
+<h3 id="phase-1-foundation">Phase 1: Foundation</h3>
+<p><strong>Goal:</strong> App boots, users can register/login, see the dashboard layout.</p>
+<ul>
+<li>[ ] Initialize new Vite + React + TypeScript project</li>
+<li>[ ] Extract CSS design system from mockups into <code>styles/mockup/</code></li>
+<li>[ ] Set up Django backend with clean settings (env-based config, no hardcoded secrets)</li>
+<li>[ ] Migrate User, Role, Policy, Team models (keep what works from original)</li>
+<li>[ ] Build auth flow: register → login → JWT tokens → session management</li>
+<li>[ ] Build layout shell: sidebar, header, theme toggle (pixel-matched to mockups)</li>
+<li>[ ] Build login page (pixel-matched to mockup)</li>
+<li>[ ] Docker Compose: db + backend + frontend (dev mode with hot reload)</li>
+<li>[ ] Fix prod Dockerfile: use Daphne (ASGI) instead of Gunicorn (WSGI-only)</li>
+<li>[ ] <strong>Module plugin API:</strong> Design and implement the module registry (register_admin_section, register_knowledge_category, register_agent_tool, register_compliance_rule, register_chat_command, register_dashboard_widget, register_translation_glossary, register_mcp_endpoint, register_document_template, register_rbac_policy)</li>
+<li>[ ] <strong>Module loading:</strong> Core discovers and loads installed modules at startup, no core code changes needed to add a module</li>
+</ul>
+<h3 id="phase-2-chat-core">Phase 2: Chat Core</h3>
+<p><strong>Goal:</strong> Users can chat with AI, see responses in real-time.</p>
+<ul>
+<li>[ ] Build Chat page (extract from Dashboard.js monolith into proper components)</li>
+<li><code>ChatSessionList</code> — sidebar with session history</li>
+<li><code>ChatMessageList</code> — message display area</li>
+<li><code>ChatInput</code> — input bar with commands</li>
+<li><code>ChatFilters</code> — content type filters</li>
+<li>[ ] Wire Django Channels WebSocket for real-time messaging</li>
+<li>[ ] Build AI service as Ollama proxy (not running models inside Python)</li>
+<li>[ ] Connect chat to RAG service for context injection</li>
+<li>[ ] Build session management: create, rename, delete, share</li>
+<li>[ ] Add content type tagging to chat sessions</li>
+</ul>
+<h3 id="phase-3-knowledge-base-agent-runtime">Phase 3: Knowledge Base + Agent Runtime</h3>
+<p><strong>Goal:</strong> Admins can upload documents, the AI uses them in responses, and agents work in the background.</p>
+<ul>
+<li>[ ] Build file upload + document ingestion pipeline</li>
+<li>[ ] Build knowledge base management UI (categories, permissions per category)</li>
+<li>[ ] Wire RAG service: ingest → chunk → embed → store → retrieve → inject into chat</li>
+<li>[ ] Build RBAC query layer: "Can this user see documents in the 'Financial' category?"</li>
+<li>[ ] Add document viewer (PDF, DOCX, TXT, images)</li>
+<li>[ ] Add project management (files attached to projects)</li>
+<li>[ ] <strong>Agent runtime foundation:</strong></li>
+<li>[ ] Agent orchestrator — manages instances, queues tasks</li>
+<li>[ ] Ollama function calling setup — define tools the agents can use</li>
+<li>[ ] Agent memory — per-tenant context (policies, RBAC rules)</li>
+<li>[ ] <strong>Knowledge Ingestion Agent:</strong></li>
+<li>[ ] On document upload: auto-categorize, extract entities, suggest RBAC tags</li>
+<li>[ ] Admin reviews and approves/disapproves agent suggestions</li>
+<li>[ ] Auto-generate summaries and cross-references</li>
+<li>[ ] <strong>Access Control Agent:</strong></li>
+<li>[ ] Query intent classification (what is the user really asking?)</li>
+<li>[ ] Context-aware RBAC enforcement (not just category-level, but reasoning-level)</li>
+<li>[ ] Verify cited sources are accessible before including in response</li>
+<li>[ ] <strong>Research Agent:</strong></li>
+<li>[ ] Multi-step research: search across categories, cross-reference, synthesize</li>
+<li>[ ] Citation with source verification</li>
+<li>[ ] Fallback: "I found information but you don't have access to some sources"</li>
+<li>[ ] <strong>Translation Agent:</strong></li>
+<li>[ ] Document format detection (DOCX, PDF, HTML, MD, PPTX)</li>
+<li>[ ] Structural parsing: extract text while preserving tables, images, code blocks, formatting</li>
+<li>[ ] English → French Canadian translation via Ollama (proper QC terminology)</li>
+<li>[ ] Document reconstruction: reassemble with identical structure</li>
+<li>[ ] Non-translatable detection: code blocks, variables, proper nouns, images stay untouched</li>
+<li>[ ] Uncertain translation flagging for human review</li>
+<li>[ ] Per-tenant translation glossary (company-specific terms)</li>
+<li>[ ] Translation queue UI in admin portal (review, approve, reject translations)</li>
+</ul>
+<h3 id="phase-4-admin-portal">Phase 4: Admin Portal</h3>
+<p><strong>Goal:</strong> Full admin interface matching the 106 mockup pages.</p>
+<ul>
+<li>[ ] Build admin route structure matching mockup navigation</li>
+<li>[ ] <strong>02 — User Access Management</strong></li>
+<li>IAM page (users, groups, bulk actions)</li>
+<li>RBAC page (roles, policies, role-policy binding)</li>
+<li>Team Management (teams, members, roles, team chat)</li>
+<li>Super Admin dashboard</li>
+<li>[ ] <strong>03 — AI System Management</strong></li>
+<li>AI Models (configure, monitor, health)</li>
+<li>AI Analytics (usage, performance, cost)</li>
+<li>AI Policies (rate limits, content filters)</li>
+<li>System Settings</li>
+<li>[ ] <strong>04 — Compliance &amp; Governance</strong></li>
+<li>Compliance Dashboard</li>
+<li>FINTRAC modules (18 pages)</li>
+<li>FSRA modules (8 pages)</li>
+<li>CIS Controls v8 (18 controls)</li>
+<li>ISO 27001</li>
+<li>Policy lifecycle (create, version, assign, review)</li>
+<li>[ ] <strong>05 — Policy Document Management</strong></li>
+<li>Policy CRUD, SOPs, version control, template generator</li>
+<li>[ ] <strong>06 — Reporting &amp; Analytics</strong></li>
+<li>Board reports, custom reports, package reporting</li>
+<li>[ ] <strong>07 — Data Risk Management</strong></li>
+<li>Data sovereignty controls, third-party risk</li>
+<li>[ ] <strong>08 — Billing &amp; Usage</strong></li>
+<li>Usage tracking, billing dashboard</li>
+<li>[ ] <strong>11 — Customer Management</strong></li>
+<li>Customer onboarding, profiles, analytics, support</li>
+<li>[ ] <strong>01 — Main Navigation</strong></li>
+<li>Alert system, System health</li>
+<li>[ ] <strong>Agent management UI:</strong></li>
+<li>Agent activity dashboard (what agents are running, what they've done)</li>
+<li>Ingestion review queue (approve/reject agent suggestions)</li>
+<li>Agent configuration (which agents are active, scheduling)</li>
+<li>Proactive alert inbox (notifications from background agents)</li>
+</ul>
+<h3 id="phase-5-proactive-compliance-agents">Phase 5: Proactive + Compliance Agents</h3>
+<p><strong>Goal:</strong> Agents actively monitor and maintain the knowledge base.</p>
+<ul>
+<li>[ ] <strong>Proactive Agent:</strong></li>
+<li>[ ] Monitor knowledge base for contradictions between documents</li>
+<li>[ ] Flag outdated policies (e.g., "HR policy references 2023 regulations, current is 2025")</li>
+<li>[ ] Notify relevant users when documents in their categories change</li>
+<li>[ ] Suggest document updates based on cross-references</li>
+<li>[ ] <strong>Compliance Agent:</strong></li>
+<li>[ ] Schedule periodic compliance checks</li>
+<li>[ ] For regulated industries: flag overdue reviews, outdated references, missing procedures</li>
+<li>[ ] Generate compliance status reports</li>
+<li>[ ] Track remediation progress</li>
+<li>[ ] <strong>Agent scheduler:</strong></li>
+<li>[ ] Cron-like scheduling for background agents</li>
+<li>[ ] Event-driven triggers (document uploaded, policy changed, user role changed)</li>
+<li>[ ] Agent activity log (audit trail of all agent actions)</li>
+</ul>
+<h3 id="phase-6-hardening-deploy">Phase 6: Hardening + Deploy</h3>
+<p><strong>Goal:</strong> Production-ready, air-gapped deployment.</p>
+<ul>
+<li>[ ] Security audit: remove all hardcoded secrets, add .env everywhere</li>
+<li>[ ] Rate limiting on all API endpoints (Django REST framework throttling)</li>
+<li>[ ] Audit logging (who accessed what, when)</li>
+<li>[ ] Data encryption at rest (PostgreSQL TDE or disk-level)</li>
+<li>[ ] HTTPS everywhere (self-signed certs for air-gapped)</li>
+<li>[ ] Build air-gapped deployment script (offline Docker image bundle)</li>
+<li>[ ] Ollama model bundle script (download models, package for offline install)</li>
+<li>[ ] Production Docker Compose with Daphne + Nginx + PostgreSQL</li>
+<li>[ ] Backup/restore scripts</li>
+<li>[ ] Health check endpoints</li>
+<li>[ ] Monitoring dashboard</li>
+</ul>
+<h2 id="architecture-decisions">Architecture Decisions</h2>
+<h3 id="agentic-ai-layer-new-core-differentiator">Agentic AI Layer (New — Core Differentiator)</h3>
+<p>The original architecture treated AI as a simple request-response chatbot. Since this project was abandoned, agentic AI has become viable. The platform now has an <strong>agent runtime</strong> at its core — the AI doesn't just answer questions, it actively works in the background.</p>
+<p><strong>Five Agent Roles:</strong></p>
+<ol>
+<li>
+<p><strong>Knowledge Ingestion Agent</strong> — When documents are uploaded, automatically categorizes, extracts entities, determines sensitivity, suggests RBAC tags, generates summaries, creates cross-references. Admins review and approve, the agent does the heavy lifting.</p>
+</li>
+<li>
+<p><strong>Access Control Agent</strong> — Context-aware RBAC enforcement. When a user asks a question, the agent reasons about the query intent, not just table lookups. "This user is in HR asking about client financials — redirect or flag." Prevents prompt-based jailbreaking of knowledge boundaries.</p>
+</li>
+<li>
+<p><strong>Proactive Agent</strong> — Runs in the background. Monitors knowledge base changes, cross-references new documents against existing ones, flags contradictions, notifies relevant people about policy updates, suggests document updates.</p>
+</li>
+<li>
+<p><strong>Compliance Agent</strong> — For regulated industries: "This policy hasn't been reviewed in 14 months and FINTRAC requires annual review." Flags outdated references, checks procedures against current regulations, generates compliance reports.</p>
+</li>
+<li>
+<p><strong>Research Agent</strong> — For complex questions, the agent searches multiple knowledge categories, cross-references policies, drafts summaries with citations, verifies the user can see all cited sources, delivers synthesized answers with links.</p>
+</li>
+<li>
+<p><strong>Translation Agent</strong> — Translates documents from English to French Canadian while preserving exact structure, formatting, tables, images, and code blocks. Not word-for-word — proper Quebec French terminology ("courriel" not "e-mail", QC legal terms, proper date formats). Handles DOCX, PDF, HTML, Markdown, and PowerPoint. Code blocks, variables, and proper nouns are left untranslated. Uncertain translations are flagged for human review. Maintains a per-tenant translation glossary (company-specific terms). This is a structural-preservation problem, not just a language problem — the output must be the exact same document in French Canadian.</p>
+</li>
+</ol>
+<p><strong>Agent Runtime Architecture:</strong>
+- <strong>Orchestrator</strong> — Manages agent instances, queues tasks, handles tool calls
+- <strong>Agent Memory</strong> — Per-tenant context: company policies, RBAC rules, interaction history, knowledge state
+- <strong>Agent Tools</strong> — KB search, RBAC queries, notifications, document updates, compliance checks
+- <strong>Agent Scheduler</strong> — Background tasks (compliance audits, knowledge organization, proactive alerts)
+- <strong>Model Provider</strong> — Ollama (local) for air-gapped, or API provider for non-air-gapped deployments</p>
+<p><strong>Implementation:</strong> The agent layer uses function calling (tool use) to interact with the platform. When a user asks a question, the orchestrator:
+1. Classifies the request (simple lookup vs. multi-step research)
+2. For simple queries: RAG retrieval with RBAC filtering → response
+3. For complex queries: spawns a Research Agent with tools (search_kb, check_permissions, cross_reference, cite_sources)
+4. For background tasks: schedules Proactive/Compliance agents to run on intervals or triggers
+5. For translations: spawns a Translation Agent that parses structure → translates text → reconstructs document</p>
+<p><strong>Document Translation Architecture:</strong>
+- <strong>DOCX</strong> → Parse with <code>python-docx</code>, translate paragraph-by-paragraph, preserve all formatting/tables/images
+- <strong>PDF</strong> → Parse with <code>pymupdf</code> for structure, reconstruct with <code>reportlab</code> or DOCX→PDF pipeline
+- <strong>HTML</strong> → Parse DOM, translate text nodes only, preserve all tags/attributes
+- <strong>Markdown</strong> → Parse AST, translate text only, preserve code blocks verbatim
+- <strong>PowerPoint</strong> → Parse with <code>python-pptx</code>, translate text boxes, preserve layout
+- The AI handles translation quality (French Canadian specifically); deterministic Python handles structural fidelity
+- Per-tenant translation glossary for company-specific terminology
+- Uncertain translations flagged for human review queue</p>
+<h3 id="ai-service-ollama-proxy-agent-runtime">AI Service: Ollama Proxy + Agent Runtime</h3>
+<p>The original ran PyTorch inside the AI service container — 8GB+ images, toy models, no path to production. The rebuild uses:</p>
+<p><strong>For simple chat:</strong> Ollama proxy (separate service, any model, air-gapped-friendly)
+- Runs as a separate service on the host
+- Supports any model (Llama 3, Mistral, GLM-5.1, etc.)
+- Can be bundled for air-gapped install
+- Doesn't require rebuilding Docker images to change models</p>
+<p><strong>For agentic tasks:</strong> Agent runtime that calls Ollama with tool definitions
+- The agent has access to platform tools (search, RBAC, notifications)
+- Uses function calling / tool use for multi-step reasoning
+- Maintains conversation context with tool results
+- Can run in background (scheduled tasks) or foreground (user-initiated)</p>
+<h3 id="rbac-agent-aware-row-level-security">RBAC: Agent-Aware Row-Level Security</h3>
+<p>The core value proposition. When a user asks "What's our policy on X?", the system:
+1. <strong>Access Control Agent</strong> classifies the query intent
+2. Checks the user's roles and permissions
+3. Filters knowledge base results to only documents they can see
+4. The Research Agent cross-references across categories the user has access to
+5. Injects only authorized context into the AI prompt
+6. Verifies all cited sources are accessible to the user before including them
+7. Returns the answer with appropriate citations</p>
+<p>This is the hard part and the differentiator. The mockup pages show the admin UI for managing this; we build the agent-aware enforcement layer.</p>
+<h3 id="knowledge-base-categories-not-hardcoded">Knowledge Base Categories (Not Hardcoded)</h3>
+<p>The FINTRAC/FSRA/CIS pages in the mockups aren't hardcoded features — they're examples of <strong>categories</strong> in the knowledge base. The platform lets admins create any category structure they want:
+- A bank might have: FINTRAC, FSRA, ISO 27001, HR Policies, IT Policies
+- A hospital might have: HIPAA, Clinical Protocols, HR, IT, Board Governance
+- A law firm might have: Client Matters, Conflict Check, Trust Accounting, Professional Conduct</p>
+<p>The category structure is configurable, not hardcoded. The Knowledge Ingestion Agent suggests categories and RBAC tags based on document content; admins approve.</p>
+<h3 id="modular-plugin-architecture">Modular Plugin Architecture</h3>
+<p>The platform is designed as a core with pluggable modules. Vertical-specific features (FINTRAC, HIPAA, defense compliance) are NOT built into the core — they're modules that install on top. Third-party integrations (MCP relay, external data sources) are also modules. This is a platform, not a monolith.</p>
+<p><strong>Core (always present):</strong>
+- Auth, users, roles, teams, policies
+- Knowledge base, categories, RBAC
+- Chat, RAG, AI proxy
+- Document management, file upload
+- Agent runtime (orchestrator, scheduler, tools)
+- Translation (EN→FR-CA)
+- Admin shell (navigation, layout, theme)</p>
+<p><strong>Modules (installable, optional):</strong>
+- <code>airgapped-financial</code> — FINTRAC, FSRA, banking compliance, AML/ATF workflows
+- <code>airgapped-healthcare</code> — HIPAA, PIPEDA health, clinical protocols, patient data handling
+- <code>airgapped-defense</code> — ITAR, security classification, controlled goods, OPSEC
+- <code>airgapped-legal</code> — Law society compliance, conflict check, trust accounting, professional conduct
+- <code>airgapped-mcp</code> — MCP (Model Context Protocol) relay for connecting external AI tools, data sources, and agent integrations
+- <code>airgapped-erp</code> — Connectors to ERP systems (SAP, Oracle, Dynamics)
+- <code>airgapped-crm</code> — Connectors to CRM systems (Salesforce, HubSpot)
+- Custom modules via plugin API</p>
+<p><strong>Module interface:</strong>
+- Each module registers: admin pages, knowledge categories, agent tools, document templates, RBAC policies, compliance checks, translation glossaries
+- Modules can add: routes, sidebar sections, agent behaviors, compliance rules, notification types
+- Modules can extend: user model (role types), knowledge base (category schemas), chat commands, dashboard widgets
+- The core loads modules at startup via a registry — no core code changes needed to add a module
+- Modules have their own: migrations, templates, static assets, agent tools, compliance rules
+- <strong>Module dependencies:</strong> <code>airgapped-financial</code> extends <code>airgapped-compliance</code>. <code>airgapped-healthcare</code> extends <code>airgapped-compliance</code>. The compliance module provides the framework (policy lifecycle, audit trails, review scheduling, reporting); vertical modules provide the specific rules (FINTRAC, HIPAA, ITAR, etc.). You can install compliance without any vertical, but verticals require compliance.</p>
+<p><strong>MCP Relay specifically:</strong>
+- The <code>airgapped-mcp</code> module adds a Model Context Protocol relay server
+- Allows AirGapped to connect to external AI tools and data sources within the air-gapped network
+- Other modules can register MCP endpoints (e.g., the financial module exposes FINTRAC lookup as an MCP tool)
+- Agents can use MCP tools alongside internal tools (search_kb, rbac_check, etc.)
+- In air-gapped mode: MCP connects to local tools on the network only
+- In connected mode: MCP can bridge to cloud APIs with admin approval</p>
+<p><strong>Module package structure (compliance module example):</strong></p>
+<pre><code>airgapped-compliance/
+├── __init__.py          # Registers module with core
+├── module.py            # ModuleConfig class (name, version, dependencies=[])
+├── models.py            # Policy, Review, Audit models
+├── admin_pages/         # React components for admin UI
+│   ├── dashboard/       # Compliance dashboard
+│   ├── policies/        # Policy lifecycle management
+│   ├── audits/          # Audit trail viewer
+│   └── reviews/        # Review scheduling
+├── agent_tools/         # Compliance agent tools
+│   ├── review_scheduler.py
+│   ├── audit_logger.py
+│   └── remediation_tracker.py
+├── compliance_rules/    # Base rule definitions
+├── knowledge_schemas/   # Category schemas for compliance docs
+├── templates/           # Document templates (policy, procedure, SOP)
+├── glossaries/          # French Canadian translation glossaries
+└── migrations/          # Database migrations
+</code></pre>
+<p><strong>Vertical module extending compliance (financial example):</strong></p>
+<pre><code>airgapped-financial/
+├── __init__.py          # Registers module, declares dependency on airgapped-compliance
+├── module.py            # ModuleConfig(name='financial', dependencies=['compliance'])
+├── models.py            # FINTRAC/FSRA-specific models
+├── admin_pages/         # React components for admin UI
+│   ├── fintrac/         # 18 FINTRAC pages
+│   ├── fsra/            # 8 FSRA pages
+│   └── cis/             # 18 CIS control pages
+├── agent_tools/         # Financial compliance agent tools
+│   ├── fintrac_check.py
+│   ├── fsra_audit.py
+│   └── aml_screening.py
+├── compliance_rules/    # FINTRAC/FSRA-specific compliance checks
+├── knowledge_schemas/   # Category schemas for financial docs
+├── templates/           # Financial document templates
+├── glossaries/          # French Canadian translation glossaries
+└── migrations/          # Database migrations
+</code></pre>
+<p><strong>Plugin API (what modules can hook into):</strong>
+- <code>register_admin_section(name, icon, path, component)</code> — Add sidebar section
+- <code>register_knowledge_category(schema)</code> — Add document category types
+- <code>register_agent_tool(name, tool_class)</code> — Add tools agents can use
+- <code>register_compliance_rule(rule_class)</code> — Add compliance checks
+- <code>register_chat_command(command, handler)</code> — Add /commands in chat
+- <code>register_dashboard_widget(component)</code> — Add dashboard cards
+- <code>register_translation_glossary(locale, terms)</code> — Add domain terminology
+- <code>register_mcp_endpoint(name, handler)</code> — Register MCP-accessible tool
+- <code>register_document_template(template)</code> — Add policy/SOP templates
+- <code>register_rbac_policy(policy_class)</code> — Add permission rules</p>
+<h3 id="mockup-fidelity">Mockup Fidelity</h3>
+<p>The HTML mockups define the UI. We extract their CSS and component structure into React components. The result must look and feel identical to the mockups when rendered. This is non-negotiable.</p>
+<h2 id="what-were-not-building-yet">What We're NOT Building (Yet)</h2>
+<ul>
+<li>Mobile app (web-only for now, responsive design)</li>
+<li>Multi-tenant SaaS (single-tenant, self-hosted)</li>
+<li>Cloud sync (air-gapped = no cloud)</li>
+<li>Custom LLM training (use pre-trained models via Ollama)</li>
+<li>Email notifications (air-gapped environments typically don't have email)</li>
+<li>General-purpose AI assistant (this is a domain-specific knowledge platform with agents, not ChatGPT)</li>
+<li>Vertical modules (financial, healthcare, defense, legal) — architected for, built later</li>
+<li>MCP relay — architected for, built later</li>
+</ul>
+<h2 id="future-modules-architected-not-yet-built">Future Modules (Architected, Not Yet Built)</h2>
+<p>These modules are designed into the plugin architecture but not built in the initial 8 phases. The core provides the hooks; modules install on top.</p>
+<ul>
+<li><strong>airgapped-financial</strong> — FINTRAC, FSRA, AML/ATF compliance workflows, banking-specific document templates, financial compliance agent tools</li>
+<li><strong>airgapped-healthcare</strong> — HIPAA, PIPEDA health data, clinical protocol management, patient data handling rules</li>
+<li><strong>airgapped-defense</strong> — ITAR compliance, security classification levels, controlled goods tracking, OPSEC procedures</li>
+<li><strong>airgapped-legal</strong> — Law society compliance, conflict checking, trust accounting, professional conduct rules</li>
+<li><strong>airgapped-compliance</strong> — General compliance framework: policy lifecycle management, audit trails, review scheduling, version control, compliance dashboards, reporting. This is the base compliance engine that vertical modules extend with their specific regulations. FINTRAC/FSRA rules go in financial; HIPAA rules go in healthcare; but the compliance <em>framework</em> (scheduling reviews, tracking remediation, audit logging) is common across all verticals and lives here.</li>
+<li><strong>airgapped-mcp</strong> — Model Context Protocol relay for connecting external AI tools and data sources within the air-gapped network, bridging to cloud APIs with admin approval in connected mode</li>
+<li><strong>airgapped-erp</strong> — Connectors for SAP, Oracle, Dynamics</li>
+<li><strong>airgapped-crm</strong> — Connectors for Salesforce, HubSpot</li>
+</ul>
+<p>Each module registers admin pages, knowledge categories, agent tools, compliance rules, translation glossaries, and document templates through the plugin API. No core code changes needed.</p>
+<h2 id="success-criteria">Success Criteria</h2>
+<ol>
+<li><code>docker-compose up</code> → full stack runs locally</li>
+<li>User registers → logs in → sees dashboard matching mockup</li>
+<li>User chats with AI → gets responses using company knowledge base</li>
+<li><strong>Ingestion agent</strong> auto-categorizes uploaded documents and suggests RBAC tags</li>
+<li><strong>Access control agent</strong> prevents users from seeing knowledge outside their roles</li>
+<li><strong>Research agent</strong> delivers multi-step answers with verified citations</li>
+<li><strong>Proactive agent</strong> flags outdated policies and contradictions in the background</li>
+<li><strong>Translation agent</strong> converts English documents to French Canadian preserving exact structure, tables, images, and code blocks</li>
+<li>RBAC enforcement: different users see different knowledge</li>
+<li>Admin configures knowledge categories → uploads documents → AI uses them</li>
+<li>All 8 admin sections functional with data flowing from backend</li>
+<li>Air-gapped deployment: offline bundle installs without internet</li>
+<li>Agent activity dashboard shows what agents are doing and what they've done</li>
+<li>Translation queue: admins review, approve, and edit translations before publishing</li>
+<li>Module plugin API works: a new module can register admin pages, agent tools, compliance rules, and knowledge categories without touching core code</li>
+<li>At least one vertical module (airgapped-financial) installs and loads successfully on top of the core</li>
+</ol>
+</body>
+</html>

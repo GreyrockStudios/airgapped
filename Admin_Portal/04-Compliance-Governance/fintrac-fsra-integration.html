@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINTRAC-FSRA Integration - Unified Compliance</title>
+    <link rel="stylesheet" href="admin-portal-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>FINTRAC-FSRA Integration</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav class="admin-sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <ul class="sidebar-menu">
+                    <li><a href="admin-portal.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="compliance-dashboard.html"><i class="fas fa-shield-alt"></i> Compliance</a></li>
+                    <li><a href="fintrac-compliance.html"><i class="fas fa-building"></i> FINTRAC</a></li>
+                    <li><a href="fsra-compliance.html"><i class="fas fa-building"></i> FSRA</a></li>
+                    <li><a href="fintrac-fsra-integration.html" class="active"><i class="fas fa-link"></i> Integration</a></li>
+                    <li><a href="compliance-dashboard.html"><i class="fas fa-chart-line"></i> Reports</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="admin-portal.html">Dashboard</a>
+                <span>/</span>
+                <a href="compliance-dashboard.html">Compliance</a>
+                <span>/</span>
+                <span>FINTRAC-FSRA Integration</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>FINTRAC-FSRA Integration</h2>
+                    <p>Unified Mortgage Sector Compliance Management</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('integrationSettingsModal')">
+                        <i class="fas fa-cog"></i> Integration Settings
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateUnifiedReport()">
+                        <i class="fas fa-file-pdf"></i> Unified Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Integration Overview -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>98.5%</h3>
+                        <p>Integration Status</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>2,847</h3>
+                        <p>Synced Records</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>99.2%</h3>
+                        <p>Compliance Rate</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>5</h3>
+                        <p>Sync Issues</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integration Modules -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Integration Modules</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('moduleManagementModal')">
+                            <i class="fas fa-cog"></i> Manage Modules
+                        </button>
+                    </div>
+                </div>
+                <div class="integration-modules">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="module-info">
+                                <h4>Client Identity Verification</h4>
+                                <p>Unified client identification across FINTRAC and FSRA requirements</p>
+                            </div>
+                            <div class="module-status">
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="module-details">
+                            <div class="detail-item">
+                                <span class="label">FINTRAC Records:</span>
+                                <span class="value">4,523</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">FSRA Records:</span>
+                                <span class="value">4,521</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Sync Rate:</span>
+                                <span class="value status-compliant">99.96%</span>
+                            </div>
+                        </div>
+                        <div class="module-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewModuleDetails('client-verification')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="configureModule('client-verification')">Configure</button>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="module-info">
+                                <h4>Transaction Monitoring</h4>
+                                <p>Integrated transaction monitoring and suspicious activity detection</p>
+                            </div>
+                            <div class="module-status">
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="module-details">
+                            <div class="detail-item">
+                                <span class="label">FINTRAC Reports:</span>
+                                <span class="value">89</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">FSRA Reports:</span>
+                                <span class="value">87</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Sync Rate:</span>
+                                <span class="value status-compliant">97.75%</span>
+                            </div>
+                        </div>
+                        <div class="module-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewModuleDetails('transaction-monitoring')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="configureModule('transaction-monitoring')">Configure</button>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="module-info">
+                                <h4>Compliance Program</h4>
+                                <p>Unified compliance program management and oversight</p>
+                            </div>
+                            <div class="module-status">
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="module-details">
+                            <div class="detail-item">
+                                <span class="label">FINTRAC Policies:</span>
+                                <span class="value">156</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">FSRA Policies:</span>
+                                <span class="value">154</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Sync Rate:</span>
+                                <span class="value status-compliant">98.72%</span>
+                            </div>
+                        </div>
+                        <div class="module-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewModuleDetails('compliance-program')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="configureModule('compliance-program')">Configure</button>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="module-info">
+                                <h4>Training Programs</h4>
+                                <p>Integrated training and awareness programs</p>
+                            </div>
+                            <div class="module-status">
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="module-details">
+                            <div class="detail-item">
+                                <span class="label">FINTRAC Training:</span>
+                                <span class="value">1,247</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">FSRA Training:</span>
+                                <span class="value">1,245</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Sync Rate:</span>
+                                <span class="value status-compliant">99.84%</span>
+                            </div>
+                        </div>
+                        <div class="module-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewModuleDetails('training-programs')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="configureModule('training-programs')">Configure</button>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            <div class="module-info">
+                                <h4>Record Keeping</h4>
+                                <p>Unified record keeping and documentation management</p>
+                            </div>
+                            <div class="module-status">
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="module-details">
+                            <div class="detail-item">
+                                <span class="label">FINTRAC Records:</span>
+                                <span class="value">15,847</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">FSRA Records:</span>
+                                <span class="value">15,842</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Sync Rate:</span>
+                                <span class="value status-compliant">99.97%</span>
+                            </div>
+                        </div>
+                        <div class="module-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewModuleDetails('record-keeping')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="configureModule('record-keeping')">Configure</button>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="module-info">
+                                <h4>Reporting Integration</h4>
+                                <p>Unified reporting and submission management</p>
+                            </div>
+                            <div class="module-status">
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                        <div class="module-details">
+                            <div class="detail-item">
+                                <span class="label">FINTRAC Reports:</span>
+                                <span class="value">1,247</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">FSRA Reports:</span>
+                                <span class="value">1,245</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Sync Rate:</span>
+                                <span class="value status-compliant">99.84%</span>
+                            </div>
+                        </div>
+                        <div class="module-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewModuleDetails('reporting-integration')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="configureModule('reporting-integration')">Configure</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Synchronization -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Data Synchronization</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('syncSettingsModal')">
+                            <i class="fas fa-sync-alt"></i> Sync Settings
+                        </button>
+                    </div>
+                </div>
+                <div class="sync-overview">
+                    <div class="sync-card">
+                        <div class="sync-header">
+                            <h4>Real-time Synchronization</h4>
+                            <div class="sync-status">
+                                <span class="status-indicator active"></span>
+                                <span class="status-text">Active</span>
+                            </div>
+                        </div>
+                        <div class="sync-details">
+                            <div class="sync-metric">
+                                <span class="metric-label">Last Sync:</span>
+                                <span class="metric-value">2024-03-25 14:32:15</span>
+                            </div>
+                            <div class="sync-metric">
+                                <span class="metric-label">Sync Frequency:</span>
+                                <span class="metric-value">Every 5 minutes</span>
+                            </div>
+                            <div class="sync-metric">
+                                <span class="metric-label">Records Synced:</span>
+                                <span class="metric-value">2,847</span>
+                            </div>
+                            <div class="sync-metric">
+                                <span class="metric-label">Success Rate:</span>
+                                <span class="metric-value status-compliant">99.2%</span>
+                            </div>
+                        </div>
+                        <div class="sync-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewSyncLogs()">View Logs</button>
+                            <button class="btn btn-sm btn-warning" onclick="forceSync()">Force Sync</button>
+                        </div>
+                    </div>
+
+                    <div class="sync-card">
+                        <div class="sync-header">
+                            <h4>Batch Synchronization</h4>
+                            <div class="sync-status">
+                                <span class="status-indicator scheduled"></span>
+                                <span class="status-text">Scheduled</span>
+                            </div>
+                        </div>
+                        <div class="sync-details">
+                            <div class="sync-metric">
+                                <span class="metric-label">Next Run:</span>
+                                <span class="metric-value">2024-03-26 02:00:00</span>
+                            </div>
+                            <div class="sync-metric">
+                                <span class="metric-label">Frequency:</span>
+                                <span class="metric-value">Daily at 2:00 AM</span>
+                            </div>
+                            <div class="sync-metric">
+                                <span class="metric-label">Last Batch:</span>
+                                <span class="metric-value">15,847 records</span>
+                            </div>
+                            <div class="sync-metric">
+                                <span class="metric-label">Success Rate:</span>
+                                <span class="metric-value status-compliant">99.8%</span>
+                            </div>
+                        </div>
+                        <div class="sync-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewBatchLogs()">View Logs</button>
+                            <button class="btn btn-sm btn-success" onclick="scheduleBatch()">Schedule</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compliance Mapping -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Compliance Mapping</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('mappingManagementModal')">
+                            <i class="fas fa-sitemap"></i> Manage Mapping
+                        </button>
+                    </div>
+                </div>
+                <div class="compliance-mapping">
+                    <div class="mapping-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>FINTRAC Requirement</th>
+                                    <th>FSRA Requirement</th>
+                                    <th>Mapping Status</th>
+                                    <th>Compliance Level</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="requirement-info">
+                                            <span class="requirement-name">Client Identity Verification</span>
+                                            <span class="requirement-id">FINTRAC 6.1</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="requirement-info">
+                                            <span class="requirement-name">Client Due Diligence</span>
+                                            <span class="requirement-id">FSRA 4.2</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="status-badge mapped">Mapped</span></td>
+                                    <td>
+                                        <div class="compliance-bar">
+                                            <div class="compliance-fill" style="width: 98%"></div>
+                                            <span class="compliance-text">98%</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewMapping('client-verification')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="editMapping('client-verification')">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="requirement-info">
+                                            <span class="requirement-name">Suspicious Transaction Reporting</span>
+                                            <span class="requirement-id">FINTRAC 7.1</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="requirement-info">
+                                            <span class="requirement-name">Suspicious Activity Reporting</span>
+                                            <span class="requirement-id">FSRA 5.1</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="status-badge mapped">Mapped</span></td>
+                                    <td>
+                                        <div class="compliance-bar">
+                                            <div class="compliance-fill" style="width: 97%"></div>
+                                            <span class="compliance-text">97%</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewMapping('suspicious-reporting')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="editMapping('suspicious-reporting')">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="requirement-info">
+                                            <span class="requirement-name">Record Keeping</span>
+                                            <span class="requirement-id">FINTRAC 8.1</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="requirement-info">
+                                            <span class="requirement-name">Documentation Requirements</span>
+                                            <span class="requirement-id">FSRA 6.1</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="status-badge mapped">Mapped</span></td>
+                                    <td>
+                                        <div class="compliance-bar">
+                                            <div class="compliance-fill" style="width: 99%"></div>
+                                            <span class="compliance-text">99%</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewMapping('record-keeping')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="editMapping('record-keeping')">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="requirement-info">
+                                            <span class="requirement-name">Training Program</span>
+                                            <span class="requirement-id">FINTRAC 9.1</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="requirement-info">
+                                            <span class="requirement-name">Employee Training</span>
+                                            <span class="requirement-id">FSRA 7.1</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="status-badge mapped">Mapped</span></td>
+                                    <td>
+                                        <div class="compliance-bar">
+                                            <div class="compliance-fill" style="width: 98%"></div>
+                                            <span class="compliance-text">98%</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewMapping('training-program')">View</button>
+                                        <button class="btn btn-sm btn-secondary" onclick="editMapping('training-program')">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="requirement-info">
+                                            <span class="requirement-name">Risk Assessment</span>
+                                            <span class="requirement-id">FINTRAC 10.1</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="requirement-info">
+                                            <span class="requirement-name">Risk Management</span>
+                                            <span class="requirement-id">FSRA 3.1</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>
+                                        <div class="compliance-bar">
+                                            <div class="compliance-fill" style="width: 85%"></div>
+                                            <span class="compliance-text">85%</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewMapping('risk-assessment')">View</button>
+                                        <button class="btn btn-sm btn-warning" onclick="createMapping('risk-assessment')">Create</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integration Issues -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Integration Issues</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('issueManagementModal')">
+                            <i class="fas fa-tasks"></i> Manage Issues
+                        </button>
+                    </div>
+                </div>
+                <div class="integration-issues">
+                    <div class="issue-card high-priority">
+                        <div class="issue-header">
+                            <div class="issue-info">
+                                <h4>Data Sync Failure - Client Records</h4>
+                                <p>2 client records failed to sync between FINTRAC and FSRA systems</p>
+                            </div>
+                            <div class="issue-priority">
+                                <span class="priority-badge high">High</span>
+                            </div>
+                        </div>
+                        <div class="issue-details">
+                            <div class="detail-item">
+                                <span class="label">Error Code:</span>
+                                <span class="value">SYNC-001</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Occurred:</span>
+                                <span class="value">2024-03-25 14:30:15</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Affected Records:</span>
+                                <span class="value">2</span>
+                            </div>
+                        </div>
+                        <div class="issue-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewIssueDetails('sync-001')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="resolveIssue('sync-001')">Resolve</button>
+                        </div>
+                    </div>
+
+                    <div class="issue-card medium-priority">
+                        <div class="issue-header">
+                            <div class="issue-info">
+                                <h4>Mapping Inconsistency - Risk Assessment</h4>
+                                <p>Risk assessment requirements not properly mapped between systems</p>
+                            </div>
+                            <div class="issue-priority">
+                                <span class="priority-badge medium">Medium</span>
+                            </div>
+                        </div>
+                        <div class="issue-details">
+                            <div class="detail-item">
+                                <span class="label">Error Code:</span>
+                                <span class="value">MAP-002</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Occurred:</span>
+                                <span class="value">2024-03-24 09:15:30</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Affected Records:</span>
+                                <span class="value">15</span>
+                            </div>
+                        </div>
+                        <div class="issue-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewIssueDetails('map-002')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="resolveIssue('map-002')">Resolve</button>
+                        </div>
+                    </div>
+
+                    <div class="issue-card low-priority">
+                        <div class="issue-header">
+                            <div class="issue-info">
+                                <h4>Performance Degradation</h4>
+                                <p>Sync performance slower than expected during peak hours</p>
+                            </div>
+                            <div class="issue-priority">
+                                <span class="priority-badge low">Low</span>
+                            </div>
+                        </div>
+                        <div class="issue-details">
+                            <div class="detail-item">
+                                <span class="label">Error Code:</span>
+                                <span class="value">PERF-003</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Last Occurred:</span>
+                                <span class="value">2024-03-23 16:45:20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Impact:</span>
+                                <span class="value">Minor</span>
+                            </div>
+                        </div>
+                        <div class="issue-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewIssueDetails('perf-003')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="resolveIssue('perf-003')">Resolve</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="integrationSettingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Integration Settings</h3>
+                <button class="close" onclick="closeModal('integrationSettingsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="integrationSettingsForm">
+                    <div class="form-group">
+                        <label for="syncFrequency">Sync Frequency</label>
+                        <select id="syncFrequency" required>
+                            <option value="5">Every 5 minutes</option>
+                            <option value="15">Every 15 minutes</option>
+                            <option value="30">Every 30 minutes</option>
+                            <option value="60">Every hour</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="batchSchedule">Batch Schedule</label>
+                        <input type="time" id="batchSchedule" value="02:00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="errorThreshold">Error Threshold</label>
+                        <input type="number" id="errorThreshold" min="1" max="100" value="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="retryAttempts">Retry Attempts</label>
+                        <input type="number" id="retryAttempts" min="1" max="10" value="3" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="notificationEmail">Notification Email</label>
+                        <input type="email" id="notificationEmail" placeholder="admin@company.com" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('integrationSettingsModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveIntegrationSettings()">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="moduleManagementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Integration Modules</h3>
+                <button class="close" onclick="closeModal('moduleManagementModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="module-management">
+                    <div class="module-list">
+                        <div class="module-item">
+                            <div class="module-header">
+                                <h4>Client Identity Verification</h4>
+                                <div class="module-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editModule('client-verification')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewModuleStats('client-verification')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="module-meta">
+                                <span>Status: Active</span>
+                                <span>Sync Rate: 99.96%</span>
+                                <span>Last Sync: 2024-03-25 14:32:15</span>
+                            </div>
+                        </div>
+                        <div class="module-item">
+                            <div class="module-header">
+                                <h4>Transaction Monitoring</h4>
+                                <div class="module-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editModule('transaction-monitoring')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewModuleStats('transaction-monitoring')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="module-meta">
+                                <span>Status: Active</span>
+                                <span>Sync Rate: 97.75%</span>
+                                <span>Last Sync: 2024-03-25 14:30:10</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('moduleManagementModal')">Close</button>
+                <button class="btn btn-primary" onclick="createNewModule()">Create New Module</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-portal-scripts.js"></script>
+    <script>
+        // FINTRAC-FSRA Integration specific functions
+        function viewModuleDetails(moduleId) {
+            const moduleData = {
+                'client-verification': {
+                    name: "Client Identity Verification",
+                    description: "Unified client identification across FINTRAC and FSRA requirements",
+                    fintracRecords: 4523,
+                    fsraRecords: 4521,
+                    syncRate: "99.96%"
+                },
+                'transaction-monitoring': {
+                    name: "Transaction Monitoring",
+                    description: "Integrated transaction monitoring and suspicious activity detection",
+                    fintracRecords: 89,
+                    fsraRecords: 87,
+                    syncRate: "97.75%"
+                }
+            };
+
+            const module = moduleData[moduleId];
+            if (module) {
+                alert(`Module: ${module.name}\n\nDescription: ${module.description}\n\nFINTRAC Records: ${module.fintracRecords}\nFSRA Records: ${module.fsraRecords}\nSync Rate: ${module.syncRate}\n\nThis would show detailed module information and configuration.`);
+            }
+        }
+
+        function configureModule(moduleId) {
+            alert(`Configuring module ${moduleId} - This would open the module configuration interface.`);
+        }
+
+        function viewSyncLogs() {
+            alert('Viewing sync logs - This would show detailed synchronization logs and history.');
+        }
+
+        function forceSync() {
+            alert('Forcing synchronization - This would initiate an immediate sync between FINTRAC and FSRA systems.');
+        }
+
+        function viewBatchLogs() {
+            alert('Viewing batch logs - This would show detailed batch synchronization logs and history.');
+        }
+
+        function scheduleBatch() {
+            alert('Scheduling batch sync - This would open the batch scheduling interface.');
+        }
+
+        function viewMapping(mappingId) {
+            alert(`Viewing mapping ${mappingId} - This would show detailed compliance mapping between FINTRAC and FSRA requirements.`);
+        }
+
+        function editMapping(mappingId) {
+            alert(`Editing mapping ${mappingId} - This would open the mapping editor interface.`);
+        }
+
+        function createMapping(mappingId) {
+            alert(`Creating mapping ${mappingId} - This would open the mapping creation wizard.`);
+        }
+
+        function viewIssueDetails(issueId) {
+            alert(`Viewing issue details for ${issueId} - This would show detailed information about the integration issue and resolution steps.`);
+        }
+
+        function resolveIssue(issueId) {
+            alert(`Resolving issue ${issueId} - This would open the issue resolution interface.`);
+        }
+
+        function saveIntegrationSettings() {
+            const form = document.getElementById('integrationSettingsForm');
+            const formData = new FormData(form);
+            
+            alert('Integration settings saved successfully!');
+            closeModal('integrationSettingsModal');
+        }
+
+        function generateUnifiedReport() {
+            alert('Generating unified report... This would create a comprehensive PDF report covering both FINTRAC and FSRA compliance status.');
+        }
+
+        function editModule(moduleId) {
+            alert(`Editing module ${moduleId} - This would open the module configuration interface.`);
+        }
+
+        function viewModuleStats(moduleId) {
+            alert(`Viewing statistics for module ${moduleId} - This would show detailed analytics including sync rates, error counts, and performance metrics.`);
+        }
+
+        function createNewModule() {
+            alert('Creating new integration module... This would open the module creation wizard.');
+        }
+    </script>
+</body>
+</html>
+
+
+

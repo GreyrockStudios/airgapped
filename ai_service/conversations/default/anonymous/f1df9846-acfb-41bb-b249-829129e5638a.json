@@ -1,0 +1,38 @@
+{
+  "session_id": "f1df9846-acfb-41bb-b249-829129e5638a",
+  "tenant_id": "default",
+  "user_id": "anonymous",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is the capital of France?"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_e3aw7e11",
+          "function": {
+            "index": 0,
+            "name": "kb_search",
+            "arguments": {
+              "query": "capital of France",
+              "limit": "10",
+              "tenant_id": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "name": "kb_search",
+      "content": "{\"error\": \"slice indices must be integers or None or have an __index__ method\", \"results\": []}"
+    },
+    {
+      "role": "assistant",
+      "content": "The kb_search tool call returned a syntax error. I will retry the query with corrected parameters.\n\n{\"name\": \"kb_search\", \"parameters\": {\"limit\":\"10\",\"query\":\"capital of France\"}}"
+    }
+  ],
+  "updated_at": "2026-07-24T15:40:03.838575+00:00"
+}

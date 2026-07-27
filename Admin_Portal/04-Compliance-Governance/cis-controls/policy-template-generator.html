@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy Template Generator | CIS Controls | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    
+    <style>
+        .generator-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .generator-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .generator-description {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .generator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .generator-panel {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        
+        .panel-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .form-checkbox input[type="checkbox"] {
+            margin: 0;
+        }
+        
+        .control-selector {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+            padding: 1rem;
+        }
+        
+        .control-group {
+            margin-bottom: 1rem;
+        }
+        
+        .control-group-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background: var(--background-hover);
+            border-radius: 4px;
+        }
+        
+        .sub-control-list {
+            margin-left: 1rem;
+        }
+        
+        .sub-control-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .generator-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-generator {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-generator.btn-primary {
+            background: var(--accent-primary);
+            color: white;
+        }
+        
+        .btn-generator.btn-secondary {
+            background: var(--background-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-generator:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .preview-panel {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .preview-content {
+            background: var(--background-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.5rem;
+            max-height: 500px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--background-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-primary);
+            transition: width 0.3s ease;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .template-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .option-card {
+            background: var(--background-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option-card:hover {
+            background: var(--background-hover);
+        }
+        
+        .option-card.selected {
+            border-color: var(--accent-primary);
+            background: rgba(var(--accent-primary-rgb), 0.1);
+        }
+        
+        .option-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .option-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="breadcrumb">
+                    <a href="../compliance-dashboard.html">Compliance</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <a href="cis-controls.html">CIS Controls</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span>Template Generator</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-menu">
+                    <div class="user-avatar" onclick="toggleUserMenu()">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="../profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="../settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="../logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav class="app-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>CIS Controls</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="cis-controls.html"><i class="fas fa-shield-alt"></i> Overview</a></li>
+                <li><a href="document-management.html"><i class="fas fa-file-alt"></i> Document Management</a></li>
+                <li><a href="policy-version-control.html"><i class="fas fa-code-branch"></i> Version Control</a></li>
+                <li><a href="policy-assignment.html"><i class="fas fa-link"></i> Policy Assignment</a></li>
+                <li><a href="policy-viewer.html"><i class="fas fa-eye"></i> Policy Viewer</a></li>
+                <li class="active"><a href="policy-template-generator.html"><i class="fas fa-magic"></i> Template Generator</a></li>
+                <li><a href="compliance-tracking.html"><i class="fas fa-chart-line"></i> Compliance Tracking</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="generator-header">
+                <h1 class="generator-title">Policy Template Generator</h1>
+                <p class="generator-description">
+                    Automatically generate comprehensive, CIS-aligned policy templates for all 18 controls and their sub-controls with customizable options and compliance requirements.
+                </p>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">18</div>
+                    <div class="stat-label">CIS Controls</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Sub-Controls</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">89</div>
+                    <div class="stat-label">Templates Generated</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">CIS Aligned</div>
+                </div>
+            </div>
+
+            <!-- Generator Interface -->
+            <div class="generator-container">
+                <!-- Configuration Panel -->
+                <div class="generator-panel">
+                    <h3 class="panel-title">
+                        <i class="fas fa-cog"></i>
+                        Generator Configuration
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Organization Name</label>
+                        <input type="text" class="form-input" id="orgName" placeholder="Enter organization name" value="Air-Gapped AI Platform">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Policy Author</label>
+                        <input type="text" class="form-input" id="policyAuthor" placeholder="Enter policy author" value="Compliance Team">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Template Type</label>
+                        <div class="template-options">
+                            <div class="option-card selected" onclick="selectTemplateType('comprehensive')">
+                                <div class="option-title">Comprehensive</div>
+                                <div class="option-description">Full policy with all sections and requirements</div>
+                            </div>
+                            <div class="option-card" onclick="selectTemplateType('standard')">
+                                <div class="option-title">Standard</div>
+                                <div class="option-description">Standard policy template with core sections</div>
+                            </div>
+                            <div class="option-card" onclick="selectTemplateType('minimal')">
+                                <div class="option-title">Minimal</div>
+                                <div class="option-description">Minimal template with essential elements only</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Include Sections</label>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="includePurpose" checked>
+                            <label for="includePurpose">Purpose and Scope</label>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="includeResponsibilities" checked>
+                            <label for="includeResponsibilities">Responsibilities</label>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="includeProcedures" checked>
+                            <label for="includeProcedures">Procedures</label>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="includeCompliance" checked>
+                            <label for="includeCompliance">Compliance Requirements</label>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="includeMonitoring" checked>
+                            <label for="includeMonitoring">Monitoring and Review</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Custom Requirements</label>
+                        <textarea class="form-textarea" id="customRequirements" placeholder="Enter any custom requirements or additional sections..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Control Selection Panel -->
+                <div class="generator-panel">
+                    <h3 class="panel-title">
+                        <i class="fas fa-list-check"></i>
+                        Select Controls
+                    </h3>
+                    
+                    <div class="control-selector" id="controlSelector">
+                        <div class="control-group">
+                            <div class="control-group-title">
+                                <input type="checkbox" id="control1" onchange="toggleControlGroup(1)">
+                                <label for="control1">Control 1 - Asset Inventory</label>
+                            </div>
+                            <div class="sub-control-list">
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub1.1" value="1.1">
+                                    <label for="sub1.1">1.1 - Establish and Maintain Detailed Asset Inventory</label>
+                                </div>
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub1.2" value="1.2">
+                                    <label for="sub1.2">1.2 - Establish and Maintain Detailed Software Inventory</label>
+                                </div>
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub1.3" value="1.3">
+                                    <label for="sub1.3">1.3 - Address Unauthorized Assets</label>
+                                </div>
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub1.4" value="1.4">
+                                    <label for="sub1.4">1.4 - Address Unauthorized Software</label>
+                                </div>
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub1.5" value="1.5">
+                                    <label for="sub1.5">1.5 - Utilize DHCP Logging</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <div class="control-group-title">
+                                <input type="checkbox" id="control2" onchange="toggleControlGroup(2)">
+                                <label for="control2">Control 2 - Software Inventory</label>
+                            </div>
+                            <div class="sub-control-list">
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub2.1" value="2.1">
+                                    <label for="sub2.1">2.1 - Establish and Maintain Detailed Software Inventory</label>
+                                </div>
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub2.2" value="2.2">
+                                    <label for="sub2.2">2.2 - Ensure Software is Supported by Vendor</label>
+                                </div>
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub2.3" value="2.3">
+                                    <label for="sub2.3">2.3 - Address Unauthorized Software</label>
+                                </div>
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub2.4" value="2.4">
+                                    <label for="sub2.4">2.4 - Utilize Software Inventory Tools</label>
+                                </div>
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub2.5" value="2.5">
+                                    <label for="sub2.5">2.5 - Integrate Software Inventory with Asset Management</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <div class="control-group-title">
+                                <input type="checkbox" id="control3" onchange="toggleControlGroup(3)">
+                                <label for="control3">Control 3 - Data Protection</label>
+                            </div>
+                            <div class="sub-control-list">
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub3.1" value="3.1">
+                                    <label for="sub3.1">3.1 - Establish and Maintain Data Protection Process</label>
+                                </div>
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub3.2" value="3.2">
+                                    <label for="sub3.2">3.2 - Establish and Maintain Data Classification</label>
+                                </div>
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub3.3" value="3.3">
+                                    <label for="sub3.3">3.3 - Establish and Maintain Data Handling Requirements</label>
+                                </div>
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub3.4" value="3.4">
+                                    <label for="sub3.4">3.4 - Encrypt Data on End-User Devices</label>
+                                </div>
+                                <div class="sub-control-item">
+                                    <input type="checkbox" id="sub3.5" value="3.5">
+                                    <label for="sub3.5">3.5 - Encrypt Data on Removable Media</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generator Actions -->
+            <div class="generator-actions">
+                <button class="btn-generator btn-primary" onclick="generateTemplates()">
+                    <i class="fas fa-magic"></i> Generate Templates
+                </button>
+                <button class="btn-generator btn-secondary" onclick="selectAllControls()">
+                    <i class="fas fa-check-square"></i> Select All
+                </button>
+                <button class="btn-generator btn-secondary" onclick="clearSelection()">
+                    <i class="fas fa-eraser"></i> Clear Selection
+                </button>
+                <button class="btn-generator btn-secondary" onclick="exportTemplates()">
+                    <i class="fas fa-download"></i> Export Templates
+                </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar" id="progressBar" style="display: none;">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="preview-panel" id="previewPanel" style="display: none;">
+                <h3 class="panel-title">
+                    <i class="fas fa-eye"></i>
+                    Generated Template Preview
+                </h3>
+                <div class="preview-content" id="previewContent"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // Sidebar toggle function
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('collapsed');
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Global variables
+        let selectedTemplateType = 'comprehensive';
+
+        // Select template type
+        function selectTemplateType(type) {
+            selectedTemplateType = type;
+            
+            // Update UI
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.target.closest('.option-card').classList.add('selected');
+        }
+
+        // Toggle control group
+        function toggleControlGroup(controlNumber) {
+            const controlCheckbox = document.getElementById(`control${controlNumber}`);
+            const subControls = document.querySelectorAll(`#control${controlNumber} ~ .sub-control-list input[type="checkbox"]`);
+            
+            subControls.forEach(subControl => {
+                subControl.checked = controlCheckbox.checked;
+            });
+        }
+
+        // Select all controls
+        function selectAllControls() {
+            const allCheckboxes = document.querySelectorAll('#controlSelector input[type="checkbox"]');
+            allCheckboxes.forEach(checkbox => {
+                checkbox.checked = true;
+            });
+        }
+
+        // Clear selection
+        function clearSelection() {
+            const allCheckboxes = document.querySelectorAll('#controlSelector input[type="checkbox"]');
+            allCheckboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+        }
+
+        // Generate templates
+        function generateTemplates() {
+            const selectedControls = getSelectedControls();
+            
+            if (selectedControls.length === 0) {
+                showNotification('Please select at least one control to generate templates', 'error');
+                return;
+            }
+            
+            showNotification(`Generating templates for ${selectedControls.length} controls...`, 'info');
+            
+            // Show progress bar
+            const progressBar = document.getElementById('progressBar');
+            const progressFill = document.getElementById('progressFill');
+            progressBar.style.display = 'block';
+            
+            // Simulate progress
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                progressFill.style.width = `${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    showPreview(selectedControls);
+                    showNotification('Templates generated successfully!', 'success');
+                }
+            }, 200);
+        }
+
+        // Get selected controls
+        function getSelectedControls() {
+            const selectedControls = [];
+            const subControls = document.querySelectorAll('#controlSelector input[type="checkbox"]:checked');
+            
+            subControls.forEach(checkbox => {
+                if (checkbox.value) {
+                    selectedControls.push(checkbox.value);
+                }
+            });
+            
+            return selectedControls;
+        }
+
+        // Show preview
+        function showPreview(selectedControls) {
+            const previewPanel = document.getElementById('previewPanel');
+            const previewContent = document.getElementById('previewContent');
+            
+            const orgName = document.getElementById('orgName').value || 'Organization';
+            const policyAuthor = document.getElementById('policyAuthor').value || 'Policy Author';
+            const customRequirements = document.getElementById('customRequirements').value;
+            
+            let template = generateTemplateContent(selectedControls[0], orgName, policyAuthor, customRequirements);
+            
+            previewContent.textContent = template;
+            previewPanel.style.display = 'block';
+            
+            // Scroll to preview
+            previewPanel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Generate template content
+        function generateTemplateContent(controlId, orgName, policyAuthor, customRequirements) {
+            const controlData = {
+                '1.1': {
+                    title: 'Asset Inventory Policy',
+                    description: 'Comprehensive policy for managing enterprise asset inventory',
+                    sections: [
+                        'Purpose and Scope',
+                        'Asset Discovery Procedures',
+                        'Asset Classification',
+                        'Inventory Management',
+                        'Responsibilities',
+                        'Compliance Requirements'
+                    ]
+                },
+                '2.1': {
+                    title: 'Software Inventory Policy',
+                    description: 'Policy for managing software assets and licensing',
+                    sections: [
+                        'Purpose and Scope',
+                        'Software Discovery',
+                        'License Management',
+                        'Compliance Monitoring',
+                        'Responsibilities',
+                        'Review Procedures'
+                    ]
+                },
+                '3.1': {
+                    title: 'Data Protection Policy',
+                    description: 'Comprehensive data protection and privacy policy',
+                    sections: [
+                        'Purpose and Scope',
+                        'Data Classification',
+                        'Data Handling Requirements',
+                        'Encryption Standards',
+                        'Responsibilities',
+                        'Incident Response'
+                    ]
+                }
+            };
+            
+            const control = controlData[controlId] || controlData['1.1'];
+            
+            let template = `${control.title}
+${'='.repeat(control.title.length)}
+
+Organization: ${orgName}
+Policy Author: ${policyAuthor}
+Control: ${controlId}
+Generated: ${new Date().toLocaleDateString()}
+
+${control.description}
+
+TABLE OF CONTENTS
+${'-'.repeat(20)}
+${control.sections.map((section, index) => `${index + 1}. ${section}`).join('\n')}
+
+1. PURPOSE AND SCOPE
+${'-'.repeat(20)}
+This policy establishes guidelines for ${control.title.toLowerCase()} within ${orgName}. The purpose is to ensure proper management, security, and compliance with regulatory requirements.
+
+Scope:
+- All technology assets and systems
+- All personnel and stakeholders
+- All business processes and procedures
+- Compliance with CIS Controls and regulatory requirements
+
+2. POLICY STATEMENT
+${'-'.repeat(20)}
+${orgName} is committed to maintaining effective ${control.title.toLowerCase()} to protect organizational assets and ensure compliance with applicable regulations.
+
+3. RESPONSIBILITIES
+${'-'.repeat(20)}
+IT Security Team:
+- Implementation and maintenance of controls
+- Regular monitoring and assessment
+- Incident response and remediation
+
+Management:
+- Policy approval and oversight
+- Resource allocation and support
+- Compliance monitoring and reporting
+
+Users:
+- Adherence to policy requirements
+- Reporting of violations or incidents
+- Participation in training programs
+
+4. PROCEDURES
+${'-'.repeat(20)}
+Detailed procedures for implementing and maintaining ${control.title.toLowerCase()} will be documented in separate procedure documents and updated as needed.
+
+5. COMPLIANCE REQUIREMENTS
+${'-'.repeat(20)}
+This policy supports compliance with:
+- CIS Controls v8
+- Industry best practices
+- Regulatory requirements
+- Organizational security standards
+
+6. MONITORING AND REVIEW
+${'-'.repeat(20)}
+This policy will be reviewed annually or as needed based on:
+- Changes in regulatory requirements
+- Organizational changes
+- Security incidents or breaches
+- Audit findings and recommendations
+
+7. ENFORCEMENT
+${'-'.repeat(20)}
+Violations of this policy may result in disciplinary action up to and including termination of employment or contract.
+
+8. CONTACT INFORMATION
+${'-'.repeat(20)}
+For questions about this policy, contact:
+- IT Security Team: security@${orgName.toLowerCase().replace(/\s+/g, '')}.com
+- Policy Author: ${policyAuthor}
+- Compliance Officer: compliance@${orgName.toLowerCase().replace(/\s+/g, '')}.com
+
+${customRequirements ? `\n9. CUSTOM REQUIREMENTS\n${'-'.repeat(20)}\n${customRequirements}` : ''}
+
+---
+Document Version: 1.0
+Last Updated: ${new Date().toLocaleDateString()}
+Next Review: ${new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toLocaleDateString()}
+Approved By: ${policyAuthor}`;
+            
+            return template;
+        }
+
+        // Export templates
+        function exportTemplates() {
+            const selectedControls = getSelectedControls();
+            
+            if (selectedControls.length === 0) {
+                showNotification('Please select controls and generate templates first', 'error');
+                return;
+            }
+            
+            showNotification('Exporting templates...', 'info');
+            
+            // Simulate export
+            const orgName = document.getElementById('orgName').value || 'Organization';
+            const policyAuthor = document.getElementById('policyAuthor').value || 'Policy Author';
+            const customRequirements = document.getElementById('customRequirements').value;
+            
+            let exportContent = `Policy Templates Export
+Generated: ${new Date().toLocaleDateString()}
+Organization: ${orgName}
+Author: ${policyAuthor}
+Controls: ${selectedControls.join(', ')}
+
+${'='.repeat(50)}
+
+`;
+            
+            selectedControls.forEach(controlId => {
+                exportContent += generateTemplateContent(controlId, orgName, policyAuthor, customRequirements);
+                exportContent += '\n\n' + '='.repeat(50) + '\n\n';
+            });
+            
+            const blob = new Blob([exportContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `policy-templates-${new Date().toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            setTimeout(() => {
+                showNotification('Templates exported successfully', 'success');
+            }, 1000);
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

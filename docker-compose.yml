@@ -1,0 +1,171 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-airgapped}
+      POSTGRES_USER: ${POSTGRES_USER:-airgapped}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-airgapped_dev}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-airgapped}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-airgapped}:${POSTGRES_PASSWORD:-airgapped_dev}@db:5432/${POSTGRES_DB:-airgapped}
+      - REDIS_URL=redis://redis:6379/0
+      - OLLAMA_BASE_URL=http://172.17.0.1:11434
+      - AI_SERVICE_URL=http://ai_service:8001
+      - RAG_SERVICE_URL=http://rag_service:8002
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - media_data:/app/media
+      - static_data:/app/staticfiles
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  ai_service:
+    build:
+      context: ./ai_service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - OLLAMA_BASE_URL=http://172.17.0.1:11434
+      - BACKEND_URL=http://backend:8000
+      - RAG_SERVICE_URL=http://rag_service:8002
+      - REDIS_URL=redis://redis:6379/1
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./ai_service:/app
+    depends_on:
+      - backend
+      - redis
+
+  rag_service:
+    build:
+      context: ./rag_service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - OLLAMA_BASE_URL=http://172.17.0.1:11434
+      - BACKEND_URL=http://backend:8000
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-airgapped}:${POSTGRES_PASSWORD:-airgapped_dev}@db:5432/${POSTGRES_DB:-airgapped}
+      - REDIS_URL=redis://redis:6379/2
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./rag_service:/app
+    depends_on:
+      - backend
+      - db
+      - redis
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - VITE_API_URL=http://localhost:8000
+      - VITE_WS_URL=ws://localhost:8000
+      - VITE_AI_URL=http://localhost:8001
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+      - ai_service
+
+  celery_worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: celery -A ai_platform worker -l info -Q default,ingestion,compliance
+    env_file: .env
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-airgapped}:${POSTGRES_PASSWORD:-airgapped_dev}@db:5432/${POSTGRES_DB:-airgapped}
+      - REDIS_URL=redis://redis:6379/0
+      - OLLAMA_BASE_URL=http://172.17.0.1:11434
+    volumes:
+      - ./backend:/app
+      - media_data:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  celery_beat:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: celery -A ai_platform beat -l info
+    env_file: .env
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-airgapped}:${POSTGRES_PASSWORD:-airgapped_dev}@db:5432/${POSTGRES_DB:-airgapped}
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  proxy:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./proxy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - frontend
+      - backend
+      - ai_service
+      - rag_service
+
+volumes:
+  postgres_data:
+  redis_data:
+  media_data:
+  static_data:

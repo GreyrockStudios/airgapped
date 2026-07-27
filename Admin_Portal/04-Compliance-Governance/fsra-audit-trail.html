@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSRA Audit Trail - Monitoring System</title>
+    <link rel="stylesheet" href="admin-portal-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>FSRA Audit Trail</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav class="admin-sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <ul class="sidebar-menu">
+                    <li><a href="admin-portal.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="compliance-dashboard.html"><i class="fas fa-shield-alt"></i> Compliance</a></li>
+                    <li><a href="fsra-compliance.html"><i class="fas fa-building"></i> FSRA Compliance</a></li>
+                    <li><a href="fsra-training-program.html"><i class="fas fa-graduation-cap"></i> Training Program</a></li>
+                    <li><a href="fsra-record-keeping.html"><i class="fas fa-folder-open"></i> Record Keeping</a></li>
+                    <li><a href="fsra-reporting-obligations.html"><i class="fas fa-chart-line"></i> Reporting</a></li>
+                    <li><a href="fsra-audit-trail.html" class="active"><i class="fas fa-clipboard-check"></i> Audit Trail</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="admin-portal.html">Dashboard</a>
+                <span>/</span>
+                <a href="compliance-dashboard.html">Compliance</a>
+                <span>/</span>
+                <a href="fsra-compliance.html">FSRA</a>
+                <span>/</span>
+                <span>Audit Trail</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>FSRA Audit Trail</h2>
+                    <p>Compliance Monitoring and Audit Trail Management</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('newAuditModal')">
+                        <i class="fas fa-plus"></i> New Audit
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateAuditReport()">
+                        <i class="fas fa-file-pdf"></i> Audit Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Audit Overview -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>2,847</h3>
+                        <p>Total Audits</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>96.8%</h3>
+                        <p>Compliance Rate</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>23</h3>
+                        <p>Open Issues</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>5</h3>
+                        <p>Upcoming Audits</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audit Categories -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Audit Categories</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('auditCategoriesModal')">
+                            <i class="fas fa-cog"></i> Manage Categories
+                        </button>
+                    </div>
+                </div>
+                <div class="audit-categories">
+                    <div class="audit-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Client Due Diligence Audits</h4>
+                                <p>Audits of client identification and verification processes</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">456</span>
+                                <span class="label">Audits</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Audit:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">98.2%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-04-20</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewCategoryAudits('client-due-diligence')">View Audits</button>
+                            <button class="btn btn-sm btn-secondary" onclick="scheduleAudit('client-due-diligence')">Schedule Audit</button>
+                        </div>
+                    </div>
+
+                    <div class="audit-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Transaction Monitoring Audits</h4>
+                                <p>Audits of transaction monitoring and reporting systems</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">234</span>
+                                <span class="label">Audits</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Audit:</span>
+                                <span class="value">2024-03-18</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">97.5%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-04-18</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewCategoryAudits('transaction-monitoring')">View Audits</button>
+                            <button class="btn btn-sm btn-secondary" onclick="scheduleAudit('transaction-monitoring')">Schedule Audit</button>
+                        </div>
+                    </div>
+
+                    <div class="audit-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Compliance Program Audits</h4>
+                                <p>Audits of overall compliance program effectiveness</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">89</span>
+                                <span class="label">Audits</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Audit:</span>
+                                <span class="value">2024-03-15</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">96.8%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-06-15</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewCategoryAudits('compliance-program')">View Audits</button>
+                            <button class="btn btn-sm btn-secondary" onclick="scheduleAudit('compliance-program')">Schedule Audit</button>
+                        </div>
+                    </div>
+
+                    <div class="audit-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Training Program Audits</h4>
+                                <p>Audits of employee training and awareness programs</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">67</span>
+                                <span class="label">Audits</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Audit:</span>
+                                <span class="value">2024-03-12</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">98.5%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-06-12</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewCategoryAudits('training-program')">View Audits</button>
+                            <button class="btn btn-sm btn-secondary" onclick="scheduleAudit('training-program')">Schedule Audit</button>
+                        </div>
+                    </div>
+
+                    <div class="audit-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Record Keeping Audits</h4>
+                                <p>Audits of record keeping and documentation practices</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">123</span>
+                                <span class="label">Audits</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Audit:</span>
+                                <span class="value">2024-03-10</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">97.8%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-04-10</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewCategoryAudits('record-keeping')">View Audits</button>
+                            <button class="btn btn-sm btn-secondary" onclick="scheduleAudit('record-keeping')">Schedule Audit</button>
+                        </div>
+                    </div>
+
+                    <div class="audit-category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Reporting Audits</h4>
+                                <p>Audits of regulatory reporting and submission processes</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">78</span>
+                                <span class="label">Audits</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Audit:</span>
+                                <span class="value">2024-03-08</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Compliance:</span>
+                                <span class="value status-compliant">99.1%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Due:</span>
+                                <span class="value">2024-04-08</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewCategoryAudits('reporting')">View Audits</button>
+                            <button class="btn btn-sm btn-secondary" onclick="scheduleAudit('reporting')">Schedule Audit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Audit Activities -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Recent Audit Activities</h3>
+                    <div class="section-actions">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search audit activities..." id="auditSearch">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <button class="btn btn-outline" onclick="exportAuditActivities()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div class="audit-activities-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Audit ID</th>
+                                <th>Type</th>
+                                <th>Auditor</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Compliance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>AUD-2024-001234</td>
+                                <td>
+                                    <span class="audit-type client-due-diligence">Client Due Diligence</span>
+                                </td>
+                                <td>
+                                    <div class="auditor-info">
+                                        <span class="name">Sarah Johnson</span>
+                                        <span class="title">Senior Auditor</span>
+                                    </div>
+                                </td>
+                                <td>2024-03-25</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>
+                                    <div class="compliance-bar">
+                                        <div class="compliance-fill" style="width: 98%"></div>
+                                        <span class="compliance-text">98%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewAuditDetails('AUD-2024-001234')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="downloadAuditReport('AUD-2024-001234')">Download</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>AUD-2024-001235</td>
+                                <td>
+                                    <span class="audit-type transaction-monitoring">Transaction Monitoring</span>
+                                </td>
+                                <td>
+                                    <div class="auditor-info">
+                                        <span class="name">Michael Chen</span>
+                                        <span class="title">Compliance Auditor</span>
+                                    </div>
+                                </td>
+                                <td>2024-03-24</td>
+                                <td><span class="status-badge in-progress">In Progress</span></td>
+                                <td>
+                                    <div class="compliance-bar">
+                                        <div class="compliance-fill" style="width: 75%"></div>
+                                        <span class="compliance-text">75%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewAuditDetails('AUD-2024-001235')">View</button>
+                                    <button class="btn btn-sm btn-warning" onclick="continueAudit('AUD-2024-001235')">Continue</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>AUD-2024-001236</td>
+                                <td>
+                                    <span class="audit-type compliance-program">Compliance Program</span>
+                                </td>
+                                <td>
+                                    <div class="auditor-info">
+                                        <span class="name">Lisa Rodriguez</span>
+                                        <span class="title">Lead Auditor</span>
+                                    </div>
+                                </td>
+                                <td>2024-03-23</td>
+                                <td><span class="status-badge pending">Pending Review</span></td>
+                                <td>
+                                    <div class="compliance-bar">
+                                        <div class="compliance-fill" style="width: 96%"></div>
+                                        <span class="compliance-text">96%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewAuditDetails('AUD-2024-001236')">View</button>
+                                    <button class="btn btn-sm btn-success" onclick="reviewAudit('AUD-2024-001236')">Review</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>AUD-2024-001237</td>
+                                <td>
+                                    <span class="audit-type training-program">Training Program</span>
+                                </td>
+                                <td>
+                                    <div class="auditor-info">
+                                        <span class="name">John Smith</span>
+                                        <span class="title">Training Auditor</span>
+                                    </div>
+                                </td>
+                                <td>2024-03-22</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>
+                                    <div class="compliance-bar">
+                                        <div class="compliance-fill" style="width: 98%"></div>
+                                        <span class="compliance-text">98%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewAuditDetails('AUD-2024-001237')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="downloadAuditReport('AUD-2024-001237')">Download</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>AUD-2024-001238</td>
+                                <td>
+                                    <span class="audit-type record-keeping">Record Keeping</span>
+                                </td>
+                                <td>
+                                    <div class="auditor-info">
+                                        <span class="name">Sarah Johnson</span>
+                                        <span class="title">Senior Auditor</span>
+                                    </div>
+                                </td>
+                                <td>2024-03-21</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>
+                                    <div class="compliance-bar">
+                                        <div class="compliance-fill" style="width: 97%"></div>
+                                        <span class="compliance-text">97%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewAuditDetails('AUD-2024-001238')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="downloadAuditReport('AUD-2024-001238')">Download</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Audit Issues and Remediation -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Audit Issues and Remediation</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('issueManagementModal')">
+                            <i class="fas fa-tasks"></i> Manage Issues
+                        </button>
+                    </div>
+                </div>
+                <div class="audit-issues">
+                    <div class="issue-card high-priority">
+                        <div class="issue-header">
+                            <div class="issue-info">
+                                <h4>Incomplete Client Documentation</h4>
+                                <p>Missing identity verification documents for 15 clients</p>
+                            </div>
+                            <div class="issue-priority">
+                                <span class="priority-badge high">High</span>
+                            </div>
+                        </div>
+                        <div class="issue-details">
+                            <div class="detail-item">
+                                <span class="label">Audit ID:</span>
+                                <span class="value">AUD-2024-001234</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">Michael Chen</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Due Date:</span>
+                                <span class="value">2024-04-15</span>
+                            </div>
+                        </div>
+                        <div class="issue-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewIssueDetails('issue-001')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="updateIssue('issue-001')">Update</button>
+                        </div>
+                    </div>
+
+                    <div class="issue-card medium-priority">
+                        <div class="issue-header">
+                            <div class="issue-info">
+                                <h4>Training Records Inconsistency</h4>
+                                <p>Inconsistent training completion records across departments</p>
+                            </div>
+                            <div class="issue-priority">
+                                <span class="priority-badge medium">Medium</span>
+                            </div>
+                        </div>
+                        <div class="issue-details">
+                            <div class="detail-item">
+                                <span class="label">Audit ID:</span>
+                                <span class="value">AUD-2024-001237</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">Lisa Rodriguez</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Due Date:</span>
+                                <span class="value">2024-04-30</span>
+                            </div>
+                        </div>
+                        <div class="issue-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewIssueDetails('issue-002')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="updateIssue('issue-002')">Update</button>
+                        </div>
+                    </div>
+
+                    <div class="issue-card low-priority">
+                        <div class="issue-header">
+                            <div class="issue-info">
+                                <h4>Report Submission Timing</h4>
+                                <p>Minor delays in quarterly report submissions</p>
+                            </div>
+                            <div class="issue-priority">
+                                <span class="priority-badge low">Low</span>
+                            </div>
+                        </div>
+                        <div class="issue-details">
+                            <div class="detail-item">
+                                <span class="label">Audit ID:</span>
+                                <span class="value">AUD-2024-001238</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Assigned to:</span>
+                                <span class="value">John Smith</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Due Date:</span>
+                                <span class="value">2024-05-15</span>
+                            </div>
+                        </div>
+                        <div class="issue-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewIssueDetails('issue-003')">View Details</button>
+                            <button class="btn btn-sm btn-warning" onclick="updateIssue('issue-003')">Update</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="newAuditModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Schedule New Audit</h3>
+                <button class="close" onclick="closeModal('newAuditModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newAuditForm">
+                    <div class="form-group">
+                        <label for="auditType">Audit Type</label>
+                        <select id="auditType" required>
+                            <option value="">Select Audit Type</option>
+                            <option value="client-due-diligence">Client Due Diligence</option>
+                            <option value="transaction-monitoring">Transaction Monitoring</option>
+                            <option value="compliance-program">Compliance Program</option>
+                            <option value="training-program">Training Program</option>
+                            <option value="record-keeping">Record Keeping</option>
+                            <option value="reporting">Reporting</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="auditTitle">Audit Title</label>
+                        <input type="text" id="auditTitle" placeholder="Enter audit title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="auditDescription">Description</label>
+                        <textarea id="auditDescription" placeholder="Enter audit description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="auditDate">Audit Date</label>
+                        <input type="date" id="auditDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="auditor">Auditor</label>
+                        <select id="auditor" required>
+                            <option value="">Select Auditor</option>
+                            <option value="sarah-johnson">Sarah Johnson</option>
+                            <option value="michael-chen">Michael Chen</option>
+                            <option value="lisa-rodriguez">Lisa Rodriguez</option>
+                            <option value="john-smith">John Smith</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="auditScope">Audit Scope</label>
+                        <textarea id="auditScope" placeholder="Enter audit scope and objectives" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newAuditModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="scheduleAudit()">Schedule Audit</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="auditCategoriesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Audit Categories</h3>
+                <button class="close" onclick="closeModal('auditCategoriesModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="audit-categories-management">
+                    <div class="category-list">
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Client Due Diligence Audits</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editAuditCategory('client-due-diligence')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewCategoryStats('client-due-diligence')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Audits: 456</span>
+                                <span>Compliance: 98.2%</span>
+                                <span>Last: 2024-03-20</span>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Transaction Monitoring Audits</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editAuditCategory('transaction-monitoring')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewCategoryStats('transaction-monitoring')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>Audits: 234</span>
+                                <span>Compliance: 97.5%</span>
+                                <span>Last: 2024-03-18</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('auditCategoriesModal')">Close</button>
+                <button class="btn btn-primary" onclick="createNewAuditCategory()">Create New Category</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-portal-scripts.js"></script>
+    <script>
+        // Audit Trail specific functions
+        function viewCategoryAudits(categoryId) {
+            const categoryData = {
+                'client-due-diligence': {
+                    name: "Client Due Diligence Audits",
+                    count: 456,
+                    description: "Audits of client identification and verification processes"
+                },
+                'transaction-monitoring': {
+                    name: "Transaction Monitoring Audits",
+                    count: 234,
+                    description: "Audits of transaction monitoring and reporting systems"
+                },
+                'compliance-program': {
+                    name: "Compliance Program Audits",
+                    count: 89,
+                    description: "Audits of overall compliance program effectiveness"
+                }
+            };
+
+            const category = categoryData[categoryId];
+            if (category) {
+                alert(`Category: ${category.name}\n\nDescription: ${category.description}\n\nTotal Audits: ${category.count}\n\nThis would open a detailed view of all audits in this category.`);
+            }
+        }
+
+        function scheduleAudit(categoryId) {
+            if (categoryId) {
+                alert(`Scheduling audit for category ${categoryId} - This would open the audit scheduling interface.`);
+            } else {
+                alert('Scheduling new audit - This would open the audit scheduling wizard.');
+            }
+        }
+
+        function viewAuditDetails(auditId) {
+            alert(`Viewing audit details for ${auditId} - This would show comprehensive audit information including findings, recommendations, and compliance metrics.`);
+        }
+
+        function downloadAuditReport(auditId) {
+            alert(`Downloading audit report for ${auditId} - This would generate and download a PDF audit report.`);
+        }
+
+        function continueAudit(auditId) {
+            alert(`Continuing audit ${auditId} - This would open the audit continuation interface.`);
+        }
+
+        function reviewAudit(auditId) {
+            alert(`Reviewing audit ${auditId} - This would open the audit review interface for final approval.`);
+        }
+
+        function viewIssueDetails(issueId) {
+            alert(`Viewing issue details for ${issueId} - This would show detailed information about the audit issue, remediation plan, and progress.`);
+        }
+
+        function updateIssue(issueId) {
+            alert(`Updating issue ${issueId} - This would open the issue update interface.`);
+        }
+
+        function scheduleAudit() {
+            const form = document.getElementById('newAuditForm');
+            const formData = new FormData(form);
+            
+            alert('Audit scheduled successfully!');
+            closeModal('newAuditModal');
+            form.reset();
+        }
+
+        function generateAuditReport() {
+            alert('Generating audit report... This would create a comprehensive PDF report of all audit activities, findings, and compliance status.');
+        }
+
+        function exportAuditActivities() {
+            alert('Exporting audit activities... This would generate a CSV file with all audit activity data for external analysis.');
+        }
+
+        function editAuditCategory(categoryId) {
+            alert(`Editing audit category ${categoryId} - This would open the category configuration interface.`);
+        }
+
+        function viewCategoryStats(categoryId) {
+            alert(`Viewing statistics for audit category ${categoryId} - This would show detailed analytics including audit counts, compliance rates, and trend analysis.`);
+        }
+
+        function createNewAuditCategory() {
+            alert('Creating new audit category... This would open the category creation wizard.');
+        }
+
+        // Search functionality
+        document.getElementById('auditSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('.audit-activities-table tbody tr');
+            
+            rows.forEach(row => {
+                const auditId = row.querySelector('td:first-child').textContent.toLowerCase();
+                const auditorName = row.querySelector('.name').textContent.toLowerCase();
+                if (auditId.includes(searchTerm) || auditorName.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+

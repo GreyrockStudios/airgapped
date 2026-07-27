@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBAC Management - Admin Portal</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <!-- Admin Portal Specific Styles -->
+    <link rel="stylesheet" href="../../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    
+    <style>
+        /* Permission Matrix Styles */
+        .permission-matrix {
+            background: var(--background-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-light);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .matrix-table th,
+        .matrix-table td {
+            padding: 0.75rem;
+            text-align: center;
+            border: 1px solid var(--border-light);
+        }
+
+        .matrix-table th {
+            background: var(--background-tertiary);
+            font-weight: 600;
+            color: var(--text-primary);
+            position: sticky;
+            top: 0;
+        }
+
+        .matrix-table th:first-child {
+            text-align: left;
+            position: sticky;
+            left: 0;
+            background: var(--background-tertiary);
+            z-index: 2;
+        }
+
+        .matrix-table td:first-child {
+            text-align: left;
+            font-weight: 500;
+            position: sticky;
+            left: 0;
+            background: var(--background-secondary);
+            z-index: 1;
+        }
+
+        .permission-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .role-card {
+            background: var(--background-primary);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .role-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .role-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .role-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .role-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .role-admin { background: var(--error-bg); color: var(--error-color); }
+        .role-manager { background: var(--warning-bg); color: var(--warning-color); }
+        .role-analyst { background: var(--info-bg); color: var(--info-color); }
+        .role-user { background: var(--success-bg); color: var(--success-color); }
+
+        .role-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .role-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .role-stat {
+            text-align: center;
+        }
+
+        .role-stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .role-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .role-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 0.25rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        /* Modal Container */
+        .modal {
+            background: var(--background-secondary, #fff);
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .modal-sm { max-width: 400px; }
+        .modal-md { max-width: 600px; }
+        .modal-lg { max-width: 800px; }
+        .modal-xl { max-width: 1000px; }
+
+        /* Modal Header */
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-light, #e5e7eb);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--background-primary, #f9fafb);
+        }
+        
+        .modal-title {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary, #111827);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-secondary, #6b7280);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            transition: all 0.2s ease;
+        }
+        
+        .modal-close:hover {
+            background: var(--background-tertiary, #f3f4f6);
+            color: var(--text-primary, #111827);
+        }
+
+        /* Modal Body */
+        .modal-body {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            color: var(--text-primary, #111827);
+        }
+
+        /* Modal Footer */
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border-light, #e5e7eb);
+            background: var(--background-primary, #f9fafb);
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* Prevent body scroll when modal is open */
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            background: var(--background-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .permission-section {
+            margin-bottom: 2rem;
+        }
+
+        .permission-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 0.5rem;
+        }
+
+        .permission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .permission-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: var(--background-tertiary);
+            border-radius: 6px;
+        }
+
+        .permission-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - Admin Portal</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">AD</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">System Administrator</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-section">
+                        <div class="dropdown-section-title">Profile</div>
+                        <a href="#" class="dropdown-item" onclick="showProfileModal()">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                            <span>View Profile</span>
+                        </a>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <div class="logo-text">
+                            <div class="logo-title">Air-Gapped AI</div>
+                            <div class="logo-subtitle">ADMIN PORTAL</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <!-- Main Navigation Section -->
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item">
+                                <a href="../01-Main-Navigation/admin-portal.html" class="nav-link">
+                                    <i class="fas fa-tachometer-alt nav-icon"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../01-Main-Navigation/alerts.html" class="nav-link">
+                                    <i class="fas fa-bell nav-icon"></i>
+                                    <span>Alerts & Notifications</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../01-Main-Navigation/system-health.html" class="nav-link">
+                                    <i class="fas fa-heartbeat nav-icon"></i>
+                                    <span>System Health</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- User & Access Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>User & Access Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="iam.html" class="nav-link">
+                                    <i class="fas fa-users nav-icon"></i>
+                                    <span>Identity & Access Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="rbac-management.html" class="nav-link active">
+                                    <i class="fas fa-shield-alt nav-icon"></i>
+                                    <span>RBAC Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="team-management.html" class="nav-link">
+                                    <i class="fas fa-user-friends nav-icon"></i>
+                                    <span>Team Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="super-admin-dashboard.html" class="nav-link">
+                                    <i class="fas fa-crown nav-icon"></i>
+                                    <span>Super Admin Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- AI System Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>AI System Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-models.html" class="nav-link">
+                                    <i class="fas fa-brain nav-icon"></i>
+                                    <span>AI Models</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-analytics.html" class="nav-link">
+                                    <i class="fas fa-chart-line nav-icon"></i>
+                                    <span>AI Analytics</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03-AI-System-Management/ai-policies.html" class="nav-link">
+                                    <i class="fas fa-cog nav-icon"></i>
+                                    <span>AI Policies</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Compliance & Governance Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Compliance & Governance</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/compliance-dashboard.html" class="nav-link">
+                                    <i class="fas fa-clipboard-check nav-icon"></i>
+                                    <span>Compliance Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/fintrac-compliance.html" class="nav-link">
+                                    <i class="fas fa-file-invoice nav-icon"></i>
+                                    <span>FINTRAC Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/fsra-compliance.html" class="nav-link">
+                                    <i class="fas fa-balance-scale nav-icon"></i>
+                                    <span>FSRA Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/iso27001-compliance.html" class="nav-link">
+                                    <i class="fas fa-certificate nav-icon"></i>
+                                    <span>ISO 27001 Compliance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04-Compliance-Governance/cis-controls.html" class="nav-link">
+                                    <i class="fas fa-lock nav-icon"></i>
+                                    <span>CIS Controls</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Policy & Document Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Policy & Document Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/policy-management.html" class="nav-link">
+                                    <i class="fas fa-file-alt nav-icon"></i>
+                                    <span>Policy Management</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/hr-policies.html" class="nav-link">
+                                    <i class="fas fa-user-tie nav-icon"></i>
+                                    <span>HR Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/it-policies.html" class="nav-link">
+                                    <i class="fas fa-laptop nav-icon"></i>
+                                    <span>IT Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/employment-policies.html" class="nav-link">
+                                    <i class="fas fa-briefcase nav-icon"></i>
+                                    <span>Employment Policies</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05-Policy-Document-Management/lending-policies.html" class="nav-link">
+                                    <i class="fas fa-hand-holding-usd nav-icon"></i>
+                                    <span>Lending Policies</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Reporting & Analytics Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Reporting & Analytics</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/board-reporting.html" class="nav-link">
+                                    <i class="fas fa-chart-bar nav-icon"></i>
+                                    <span>Board Reporting</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/custom-reports.html" class="nav-link">
+                                    <i class="fas fa-chart-pie nav-icon"></i>
+                                    <span>Custom Reports</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06-Reporting-Analytics/package-reporting.html" class="nav-link">
+                                    <i class="fas fa-box nav-icon"></i>
+                                    <span>Package Reporting</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Data & Risk Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Data & Risk Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../07-Data-Risk-Management/data-sovereignty.html" class="nav-link">
+                                    <i class="fas fa-database nav-icon"></i>
+                                    <span>Data Sovereignty</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../07-Data-Risk-Management/third-party-risk.html" class="nav-link">
+                                    <i class="fas fa-exclamation-triangle nav-icon"></i>
+                                    <span>Third Party Risk</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Billing & Usage Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Billing & Usage</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../08-Billing-Usage/billing-usage.html" class="nav-link">
+                                    <i class="fas fa-credit-card nav-icon"></i>
+                                    <span>Billing & Usage</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Maintenance & Operations Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Maintenance & Operations</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../09-Maintenance-Operations/system-maintenance.html" class="nav-link">
+                                    <i class="fas fa-tools nav-icon"></i>
+                                    <span>System Maintenance</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../09-Maintenance-Operations/backup-recovery.html" class="nav-link">
+                                    <i class="fas fa-hdd nav-icon"></i>
+                                    <span>Backup & Recovery</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Notifications & Alerts Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Notifications & Alerts</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../10-Notifications-Alerts/alert-settings.html" class="nav-link">
+                                    <i class="fas fa-cog nav-icon"></i>
+                                    <span>Alert Settings</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Customer Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Customer Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-dashboard.html" class="nav-link">
+                                    <i class="fas fa-users nav-icon"></i>
+                                    <span>Customer Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-profiles.html" class="nav-link">
+                                    <i class="fas fa-user nav-icon"></i>
+                                    <span>Customer Profiles</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-onboarding.html" class="nav-link">
+                                    <i class="fas fa-user-plus nav-icon"></i>
+                                    <span>Customer Onboarding</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-analytics.html" class="nav-link">
+                                    <i class="fas fa-chart-line nav-icon"></i>
+                                    <span>Customer Analytics</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-billing.html" class="nav-link">
+                                    <i class="fas fa-credit-card nav-icon"></i>
+                                    <span>Customer Billing</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../11-Customer-Management/customer-support.html" class="nav-link">
+                                    <i class="fas fa-headset nav-icon"></i>
+                                    <span>Customer Support</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Integrations Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Integrations</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../12-Integrations/integration-dashboard.html" class="nav-link">
+                                    <i class="fas fa-plug nav-icon"></i>
+                                    <span>Integration Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- API Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>API Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../13-API-Integrations/api-dashboard.html" class="nav-link">
+                                    <i class="fas fa-code nav-icon"></i>
+                                    <span>API Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Module Management Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Module Management</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../14-Module-Management/module-dashboard.html" class="nav-link">
+                                    <i class="fas fa-puzzle-piece nav-icon"></i>
+                                    <span>Module Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Support & Ticketing Section -->
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)">
+                            <i class="fas fa-chevron-right nav-chevron"></i>
+                            <span>Support & Ticketing</span>
+                        </div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item">
+                                <a href="../15-Support-Ticketing/ticket-dashboard.html" class="nav-link">
+                                    <i class="fas fa-ticket-alt nav-icon"></i>
+                                    <span>Ticket Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Actions Section -->
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item">
+                                <a href="../../index.html" class="nav-link">
+                                    <i class="fas fa-external-link-alt nav-icon"></i>
+                                    <span>Exit Admin</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">RBAC Management</span>
+                    </div>
+                </nav>
+
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Role-Based Access Control</h1>
+                    <p>Manage roles, permissions, and access policies</p>
+                </div>
+
+                <!-- Page Actions -->
+                <div class="page-actions">
+                    <button class="btn btn-secondary" onclick="openModal('permissionMatrixModal')">
+                        <i class="fas fa-table"></i>
+                        Permission Matrix
+                    </button>
+                    <button class="btn btn-primary" onclick="openModal('createRoleModal')">
+                        <i class="fas fa-plus"></i>
+                        Create Role
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Active Roles</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Total Permissions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Users Assigned</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">156</div>
+                        <div class="stat-label">Access Events Today</div>
+                    </div>
+                </div>
+
+                <!-- Roles -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Role Definitions</h3>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <div class="role-card">
+                            <div class="role-header">
+                                <h4 class="role-title">Administrator</h4>
+                                <span class="role-badge role-admin">Admin</span>
+                            </div>
+                            <p class="role-description">Full system access with complete administrative privileges. Can manage all users, roles, and system configurations.</p>
+                            <div class="role-stats">
+                                <div class="role-stat">
+                                    <div class="role-stat-number">24</div>
+                                    <div class="role-stat-label">Permissions</div>
+                                </div>
+                                <div class="role-stat">
+                                    <div class="role-stat-number">2</div>
+                                    <div class="role-stat-label">Users</div>
+                                </div>
+                                <div class="role-stat">
+                                    <div class="role-stat-number">100%</div>
+                                    <div class="role-stat-label">Access Level</div>
+                                </div>
+                            </div>
+                            <div class="role-actions">
+                                <button class="btn btn-outline btn-small" onclick="editRole('admin')">Edit</button>
+                                <button class="btn btn-outline btn-small" onclick="viewPermissions('admin')">Permissions</button>
+                                <button class="btn btn-outline btn-small" onclick="viewUsers('admin')">Users</button>
+                            </div>
+                        </div>
+
+                        <div class="role-card">
+                            <div class="role-header">
+                                <h4 class="role-title">Manager</h4>
+                                <span class="role-badge role-manager">Manager</span>
+                            </div>
+                            <p class="role-description">Team management capabilities with access to reporting and limited system configuration options.</p>
+                            <div class="role-stats">
+                                <div class="role-stat">
+                                    <div class="role-stat-number">18</div>
+                                    <div class="role-stat-label">Permissions</div>
+                                </div>
+                                <div class="role-stat">
+                                    <div class="role-stat-number">1</div>
+                                    <div class="role-stat-label">Users</div>
+                                </div>
+                                <div class="role-stat">
+                                    <div class="role-stat-number">75%</div>
+                                    <div class="role-stat-label">Access Level</div>
+                                </div>
+                            </div>
+                            <div class="role-actions">
+                                <button class="btn btn-outline btn-small" onclick="editRole('manager')">Edit</button>
+                                <button class="btn btn-outline btn-small" onclick="viewPermissions('manager')">Permissions</button>
+                                <button class="btn btn-outline btn-small" onclick="viewUsers('manager')">Users</button>
+                            </div>
+                        </div>
+
+                        <div class="role-card">
+                            <div class="role-header">
+                                <h4 class="role-title">Analyst</h4>
+                                <span class="role-badge role-analyst">Analyst</span>
+                            </div>
+                            <p class="role-description">Data analysis and reporting access with read-only permissions to most system components.</p>
+                            <div class="role-stats">
+                                <div class="role-stat">
+                                    <div class="role-stat-number">12</div>
+                                    <div class="role-stat-label">Permissions</div>
+                                </div>
+                                <div class="role-stat">
+                                    <div class="role-stat-number">1</div>
+                                    <div class="role-stat-label">Users</div>
+                                </div>
+                                <div class="role-stat">
+                                    <div class="role-stat-number">50%</div>
+                                    <div class="role-stat-label">Access Level</div>
+                                </div>
+                            </div>
+                            <div class="role-actions">
+                                <button class="btn btn-outline btn-small" onclick="editRole('analyst')">Edit</button>
+                                <button class="btn btn-outline btn-small" onclick="viewPermissions('analyst')">Permissions</button>
+                                <button class="btn btn-outline btn-small" onclick="viewUsers('analyst')">Users</button>
+                            </div>
+                        </div>
+
+                        <div class="role-card">
+                            <div class="role-header">
+                                <h4 class="role-title">User</h4>
+                                <span class="role-badge role-user">User</span>
+                            </div>
+                            <p class="role-description">Basic access to assigned features and data with minimal system interaction capabilities.</p>
+                            <div class="role-stats">
+                                <div class="role-stat">
+                                    <div class="role-stat-number">6</div>
+                                    <div class="role-stat-label">Permissions</div>
+                                </div>
+                                <div class="role-stat">
+                                    <div class="role-stat-number">4</div>
+                                    <div class="role-stat-label">Users</div>
+                                </div>
+                                <div class="role-stat">
+                                    <div class="role-stat-number">25%</div>
+                                    <div class="role-stat-label">Access Level</div>
+                                </div>
+                            </div>
+                            <div class="role-actions">
+                                <button class="btn btn-outline btn-small" onclick="editRole('user')">Edit</button>
+                                <button class="btn btn-outline btn-small" onclick="viewPermissions('user')">Permissions</button>
+                                <button class="btn btn-outline btn-small" onclick="viewUsers('user')">Users</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Role Modal -->
+    <div id="createRoleModal" class="modal-overlay">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Role</h3>
+                <button class="modal-close" onclick="closeModal('createRoleModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createRoleForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="roleName">Role Name</label>
+                            <input type="text" id="roleName" name="roleName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="roleType">Role Type</label>
+                            <select id="roleType" name="roleType" required>
+                                <option value="">Select type...</option>
+                                <option value="admin">Administrative</option>
+                                <option value="manager">Management</option>
+                                <option value="analyst">Analytical</option>
+                                <option value="user">Standard User</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="roleDescription">Description</label>
+                        <textarea id="roleDescription" name="roleDescription" rows="3" required></textarea>
+                    </div>
+                
+                <div class="permission-section">
+                    <h4>System Permissions</h4>
+                    <div class="permission-grid">
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_user_management" name="permissions[]" value="user_management">
+                            <label for="perm_user_management">User Management</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_team_management" name="permissions[]" value="team_management">
+                            <label for="perm_team_management">Team Management</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_system_config" name="permissions[]" value="system_config">
+                            <label for="perm_system_config">System Configuration</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_security_policies" name="permissions[]" value="security_policies">
+                            <label for="perm_security_policies">Security Policies</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="permission-section">
+                    <h4>AI System Permissions</h4>
+                    <div class="permission-grid">
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_ai_models" name="permissions[]" value="ai_models">
+                            <label for="perm_ai_models">AI Model Management</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_ai_analytics" name="permissions[]" value="ai_analytics">
+                            <label for="perm_ai_analytics">AI Analytics</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_data_access" name="permissions[]" value="data_access">
+                            <label for="perm_data_access">Data Access</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_model_training" name="permissions[]" value="model_training">
+                            <label for="perm_model_training">Model Training</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="permission-section">
+                    <h4>Reporting Permissions</h4>
+                    <div class="permission-grid">
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_view_reports" name="permissions[]" value="view_reports">
+                            <label for="perm_view_reports">View Reports</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_create_reports" name="permissions[]" value="create_reports">
+                            <label for="perm_create_reports">Create Reports</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_export_data" name="permissions[]" value="export_data">
+                            <label for="perm_export_data">Export Data</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_audit_logs" name="permissions[]" value="audit_logs">
+                            <label for="perm_audit_logs">Audit Logs</label>
+                        </div>
+                    </div>
+                </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('createRoleModal')">Cancel</button>
+                <button type="submit" form="createRoleForm" class="btn btn-primary">Create Role</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Permission Matrix Modal -->
+    <div id="permissionMatrixModal" class="modal-overlay">
+        <div class="modal modal-xl">
+            <div class="modal-header">
+                <h3 class="modal-title">Permission Matrix</h3>
+                <button class="modal-close" onclick="closeModal('permissionMatrixModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="permission-matrix">
+                    <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Permission</th>
+                            <th>Admin</th>
+                            <th>Manager</th>
+                            <th>Analyst</th>
+                            <th>User</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>User Management</td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Team Management</td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>System Configuration</td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Security Policies</td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>AI Model Management</td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>AI Analytics</td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Data Access</td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                        </tr>
+                        <tr>
+                            <td>View Reports</td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Create Reports</td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Export Data</td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox" checked></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                            <td><input type="checkbox" class="permission-checkbox"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('permissionMatrixModal')">Close</button>
+                <button class="btn btn-primary" onclick="savePermissionMatrix()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Modal Functions
+        let currentModal = null;
+
+        function openModal(modalId) {
+            // Close any open modal first
+            if (currentModal) {
+                closeModal();
+            }
+            
+            const modal = document.getElementById(modalId);
+            
+            if (!modal) {
+                console.error('Modal not found:', modalId);
+                return;
+            }
+            
+            // Show modal
+            modal.classList.add('show');
+            currentModal = modalId;
+            
+            // Prevent body scroll
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal(modalId = null) {
+            const modal = modalId ? document.getElementById(modalId) : document.querySelector('.modal-overlay.show');
+            
+            if (modal) {
+                modal.classList.remove('show');
+            }
+            
+            currentModal = null;
+            document.body.classList.remove('modal-open');
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal-overlay.show').forEach(modal => {
+                modal.classList.remove('show');
+            });
+            currentModal = null;
+            document.body.classList.remove('modal-open');
+        }
+
+        // ESC key to close
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && currentModal) {
+                closeModal();
+            }
+        });
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal();
+            }
+        });
+
+        // Sample data for roles and users
+        const roleData = {
+            admin: {
+                name: 'Administrator',
+                description: 'Full system access with complete administrative privileges. Can manage all users, roles, and system configurations.',
+                permissions: ['user_management', 'team_management', 'system_config', 'security_policies', 'ai_models', 'ai_analytics', 'data_access', 'model_training', 'view_reports', 'create_reports', 'export_data', 'audit_logs'],
+                users: ['John Smith', 'Sarah Johnson']
+            },
+            manager: {
+                name: 'Manager',
+                description: 'Team management capabilities with access to reporting and limited system configuration options.',
+                permissions: ['team_management', 'ai_analytics', 'data_access', 'view_reports', 'create_reports', 'export_data'],
+                users: ['Mike Davis']
+            },
+            analyst: {
+                name: 'Analyst',
+                description: 'Data analysis and reporting access with read-only permissions to most system components.',
+                permissions: ['ai_analytics', 'data_access', 'view_reports', 'create_reports'],
+                users: ['Lisa Wilson']
+            },
+            user: {
+                name: 'User',
+                description: 'Basic access to assigned features and data with minimal system interaction capabilities.',
+                permissions: ['data_access', 'view_reports'],
+                users: ['Tom Brown', 'Emma Garcia', 'Alex Chen', 'Maria Rodriguez']
+            }
+        };
+
+        // Role Management Functions
+        function editRole(roleId) {
+            const role = roleData[roleId];
+            if (role) {
+                // Populate the create role form with existing data
+                document.getElementById('roleName').value = role.name;
+                document.getElementById('roleDescription').value = role.description;
+                
+                // Set role type based on roleId
+                const roleTypeMap = {
+                    'admin': 'admin',
+                    'manager': 'manager', 
+                    'analyst': 'analyst',
+                    'user': 'user'
+                };
+                document.getElementById('roleType').value = roleTypeMap[roleId] || 'custom';
+                
+                // Check the appropriate permissions
+                document.querySelectorAll('input[name="permissions[]"]').forEach(checkbox => {
+                    checkbox.checked = role.permissions.includes(checkbox.value);
+                });
+                
+                // Change modal title and submit button
+                document.querySelector('#createRoleModal .modal-title').textContent = 'Edit Role';
+                document.querySelector('#createRoleModal button[type="submit"]').textContent = 'Update Role';
+                
+                // Store the role being edited
+                document.getElementById('createRoleForm').dataset.editingRole = roleId;
+                
+                openModal('createRoleModal');
+                showNotification(`Editing ${role.name} role`, 'info');
+            }
+        }
+
+        function viewPermissions(roleId) {
+            const role = roleData[roleId];
+            if (role) {
+                const permissionsList = role.permissions.map(perm => 
+                    `<li style="padding: 0.5rem; background: var(--background-secondary); border-radius: var(--border-radius-sm); margin-bottom: 0.5rem; border-left: 3px solid var(--primary-color);">
+                        <strong>${perm.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</strong>
+                    </li>`
+                ).join('');
+                
+                const modalContent = `
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 1rem;">${role.name} Permissions</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">${role.description}</p>
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            ${permissionsList}
+                        </ul>
+                        <div style="margin-top: 1.5rem; padding: 1rem; background: var(--background-secondary); border-radius: var(--border-radius-sm); border: 1px solid var(--border-light);">
+                            <strong>Total Permissions:</strong> ${role.permissions.length}
+                        </div>
+                    </div>
+                `;
+                
+                showCustomModal('Role Permissions', modalContent);
+                showNotification(`Viewing permissions for ${role.name} role`, 'info');
+            }
+        }
+
+        function viewUsers(roleId) {
+            const role = roleData[roleId];
+            if (role) {
+                const usersList = role.users.map(user => 
+                    `<div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--background-secondary); border-radius: var(--border-radius-sm); margin-bottom: 0.5rem; border: 1px solid var(--border-light);">
+                        <div>
+                            <strong>${user}</strong>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);">Active User</div>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="removeUserFromRole('${roleId}', '${user}')">Remove</button>
+                    </div>`
+                ).join('');
+                
+                const modalContent = `
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 1rem;">${role.name} Users</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Users assigned to this role</p>
+                        <div>
+                            ${usersList}
+                        </div>
+                        <div style="margin-top: 1.5rem; padding: 1rem; background: var(--background-secondary); border-radius: var(--border-radius-sm); border: 1px solid var(--border-light);">
+                            <strong>Total Users:</strong> ${role.users.length}
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-primary" onclick="addUserToRole('${roleId}')">Add User to Role</button>
+                        </div>
+                    </div>
+                `;
+                
+                showCustomModal('Role Users', modalContent);
+                showNotification(`Viewing users for ${role.name} role`, 'info');
+            }
+        }
+
+        function removeUserFromRole(roleId, userName) {
+            if (confirm(`Are you sure you want to remove ${userName} from the ${roleData[roleId].name} role?`)) {
+                const role = roleData[roleId];
+                const index = role.users.indexOf(userName);
+                if (index > -1) {
+                    role.users.splice(index, 1);
+                    showNotification(`${userName} has been removed from ${role.name} role`, 'success');
+                    viewUsers(roleId); // Refresh the view
+                }
+            }
+        }
+
+        function addUserToRole(roleId) {
+            const availableUsers = ['John Smith', 'Sarah Johnson', 'Mike Davis', 'Lisa Wilson', 'Tom Brown', 'Emma Garcia', 'Alex Chen', 'Maria Rodriguez', 'David Kim', 'Jennifer Lee'];
+            const role = roleData[roleId];
+            const availableUsersList = availableUsers.filter(user => !role.users.includes(user));
+            
+            if (availableUsersList.length === 0) {
+                showNotification('No available users to add to this role', 'warning');
+                return;
+            }
+            
+            const userOptions = availableUsersList.map(user => 
+                `<option value="${user}">${user}</option>`
+            ).join('');
+            
+            const modalContent = `
+                <div>
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Add User to ${role.name} Role</h4>
+                    <div class="form-group">
+                        <label for="userSelect">Select User</label>
+                        <select id="userSelect" class="form-input" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-light); border-radius: var(--border-radius-sm); background: var(--background-primary); color: var(--text-primary);">
+                            <option value="">Choose a user...</option>
+                            ${userOptions}
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem;">
+                        <button class="btn btn-secondary" onclick="closeModal('customModal')">Cancel</button>
+                        <button class="btn btn-primary" onclick="confirmAddUserToRole('${roleId}')">Add User</button>
+                    </div>
+                </div>
+            `;
+            
+            showCustomModal('Add User to Role', modalContent);
+        }
+
+        function confirmAddUserToRole(roleId) {
+            const userSelect = document.getElementById('userSelect');
+            const selectedUser = userSelect.value;
+            
+            if (selectedUser) {
+                const role = roleData[roleId];
+                role.users.push(selectedUser);
+                showNotification(`${selectedUser} has been added to ${role.name} role`, 'success');
+                closeModal('customModal');
+                viewUsers(roleId); // Refresh the view
+            } else {
+                showNotification('Please select a user', 'warning');
+            }
+        }
+
+        function savePermissionMatrix() {
+            // Collect all permission changes
+            const changes = [];
+            document.querySelectorAll('.permission-checkbox').forEach(checkbox => {
+                const row = checkbox.closest('tr');
+                const permission = row.querySelector('td:first-child').textContent;
+                const role = checkbox.closest('td').previousElementSibling ? 
+                    checkbox.closest('th').textContent : 
+                    checkbox.closest('td').parentElement.querySelector('th').textContent;
+                
+                if (checkbox.checked) {
+                    changes.push(`${permission} granted to ${role}`);
+                }
+            });
+            
+            showNotification('Permission matrix changes saved successfully', 'success');
+            closeModal('permissionMatrixModal');
+        }
+
+        // Form submission
+        document.getElementById('createRoleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const roleName = formData.get('roleName');
+            const roleDescription = formData.get('roleDescription');
+            const roleType = formData.get('roleType');
+            const permissions = formData.getAll('permissions[]');
+            const isEditing = this.dataset.editingRole;
+            
+            if (isEditing) {
+                // Update existing role
+                const role = roleData[isEditing];
+                role.name = roleName;
+                role.description = roleDescription;
+                role.permissions = permissions;
+                
+                showNotification(`${roleName} role has been updated successfully`, 'success');
+                
+                // Reset form state
+                this.dataset.editingRole = '';
+                document.querySelector('#createRoleModal .modal-title').textContent = 'Create New Role';
+                document.querySelector('#createRoleModal button[type="submit"]').textContent = 'Create Role';
+            } else {
+                // Create new role
+                const newRoleId = roleName.toLowerCase().replace(/\s+/g, '_');
+                roleData[newRoleId] = {
+                    name: roleName,
+                    description: roleDescription,
+                    permissions: permissions,
+                    users: []
+                };
+                
+                showNotification(`${roleName} role has been created successfully`, 'success');
+            }
+            
+            closeModal('createRoleModal');
+            this.reset();
+        });
+
+        // Custom modal function
+        function showCustomModal(title, content) {
+            // Create modal if it doesn't exist
+            let modal = document.getElementById('customModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'customModal';
+                modal.className = 'modal-overlay';
+                modal.innerHTML = `
+                    <div class="modal modal-md">
+                        <div class="modal-header">
+                            <h3 class="modal-title"></h3>
+                            <button class="modal-close" onclick="closeModal('customModal')">&times;</button>
+                        </div>
+                        <div class="modal-body"></div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+            
+            // Set content
+            modal.querySelector('.modal-title').textContent = title;
+            modal.querySelector('.modal-body').innerHTML = content;
+            
+            // Show modal using the new system
+            openModal('customModal');
+        }
+
+        // Profile modal functions
+        function showProfileModal() {
+            showNotification('Profile modal opened', 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                border-radius: var(--border-radius-sm);
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                max-width: 400px;
+                box-shadow: var(--shadow-lg);
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            `;
+            
+            const colors = {
+                success: 'var(--success-color)',
+                error: 'var(--error-color)',
+                warning: 'var(--warning-color)',
+                info: 'var(--info-color)'
+            };
+            notification.style.backgroundColor = colors[type] || colors.info;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+    
+    <!-- Expandable Sidebar JavaScript -->
+    <script src="../expandable-sidebar.js"></script>
+</body>
+</html>

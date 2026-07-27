@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIS Control 8 - Audit Log Management | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    
+    <style>
+        .control-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .control-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .control-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .control-description {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .implementation-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .safeguards-section {
+            margin-bottom: 2rem;
+        }
+        
+        .safeguard-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .safeguard-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .safeguard-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+        
+        .safeguard-status {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: auto;
+        }
+        
+        .safeguard-status.implemented { background: var(--success-color); }
+        .safeguard-status.partial { background: var(--warning-color); }
+        .safeguard-status.not-implemented { background: var(--danger-color); }
+        
+        .safeguard-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .safeguard-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-safeguard {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-secondary { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - CIS Control 8</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">CIS CONTROL 8</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="../compliance-dashboard.html" class="nav-link">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../cis-controls.html" class="nav-link">
+                                <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>CIS Controls v8</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="fas fa-clipboard-list nav-icon"></i>
+                                <span>Control 8 - Audit Log Management</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="../admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../cis-controls.html" class="breadcrumb-link">CIS Controls v8</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Control 8 - Audit Log Management</span>
+                    </div>
+                </nav>
+
+                <!-- Control Header -->
+                <div class="control-header">
+                    <div class="control-number">08</div>
+                    <h1 class="control-title">Audit Log Management</h1>
+                    <p class="control-description">Collect, alert, review, and retain audit logs of events that could help detect, understand, or recover from an attack.</p>
+                    <span class="implementation-badge">Implementation Group 1 (IG1) - Basic Cyber Hygiene</span>
+                </div>
+
+                <!-- Page Actions -->
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('assessmentModal')">
+                        <i class="fas fa-clipboard-check"></i>
+                        Run Assessment
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('reportModal')">
+                        <i class="fas fa-file-export"></i>
+                        Generate Report
+                    </button>
+                </div>
+
+                <!-- Safeguards Section -->
+                <div class="safeguards-section">
+                    <h2>Safeguards Implementation</h2>
+                    
+                    <!-- Safeguard 8.1 -->
+                    <div class="safeguard-card">
+                        <div class="safeguard-header">
+                            <div class="safeguard-number">8.1</div>
+                            <div class="safeguard-status implemented"></div>
+                        </div>
+                        <h3 class="safeguard-title">Establish and Maintain an Audit Log Management Process</h3>
+                        <div class="safeguard-actions">
+                            <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('8.1')">View Details</button>
+                            <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('8.1')">Assess</button>
+                            <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('8.1')">Evidence</button>
+                        </div>
+                    </div>
+
+                    <!-- Safeguard 8.2 -->
+                    <div class="safeguard-card">
+                        <div class="safeguard-header">
+                            <div class="safeguard-number">8.2</div>
+                            <div class="safeguard-status implemented"></div>
+                        </div>
+                        <h3 class="safeguard-title">Collect Audit Logs</h3>
+                        <div class="safeguard-actions">
+                            <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('8.2')">View Details</button>
+                            <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('8.2')">Assess</button>
+                            <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('8.2')">Evidence</button>
+                        </div>
+                    </div>
+
+                    <!-- Safeguard 8.3 -->
+                    <div class="safeguard-card">
+                        <div class="safeguard-header">
+                            <div class="safeguard-number">8.3</div>
+                            <div class="safeguard-status implemented"></div>
+                        </div>
+                        <h3 class="safeguard-title">Ensure Adequate Audit Log Storage</h3>
+                        <div class="safeguard-actions">
+                            <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('8.3')">View Details</button>
+                            <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('8.3')">Assess</button>
+                            <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('8.3')">Evidence</button>
+                        </div>
+                    </div>
+
+                    <!-- Safeguard 8.4 -->
+                    <div class="safeguard-card">
+                        <div class="safeguard-header">
+                            <div class="safeguard-number">8.4</div>
+                            <div class="safeguard-status implemented"></div>
+                        </div>
+                        <h3 class="safeguard-title">Standardize Time Synchronization</h3>
+                        <div class="safeguard-actions">
+                            <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('8.4')">View Details</button>
+                            <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('8.4')">Assess</button>
+                            <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('8.4')">Evidence</button>
+                        </div>
+                    </div>
+
+                    <!-- Safeguard 8.5 -->
+                    <div class="safeguard-card">
+                        <div class="safeguard-header">
+                            <div class="safeguard-number">8.5</div>
+                            <div class="safeguard-status implemented"></div>
+                        </div>
+                        <h3 class="safeguard-title">Collect Detailed Audit Logs</h3>
+                        <div class="safeguard-actions">
+                            <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('8.5')">View Details</button>
+                            <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('8.5')">Assess</button>
+                            <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('8.5')">Evidence</button>
+                        </div>
+                    </div>
+
+                    <!-- Safeguard 8.6 -->
+                    <div class="safeguard-card">
+                        <div class="safeguard-header">
+                            <div class="safeguard-number">8.6</div>
+                            <div class="safeguard-status partial"></div>
+                        </div>
+                        <h3 class="safeguard-title">Collect DNS Query Logs</h3>
+                        <div class="safeguard-actions">
+                            <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('8.6')">View Details</button>
+                            <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('8.6')">Assess</button>
+                            <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('8.6')">Evidence</button>
+                        </div>
+                    </div>
+
+                    <!-- Safeguard 8.7 -->
+                    <div class="safeguard-card">
+                        <div class="safeguard-header">
+                            <div class="safeguard-number">8.7</div>
+                            <div class="safeguard-status partial"></div>
+                        </div>
+                        <h3 class="safeguard-title">Collect URL Request Logs</h3>
+                        <div class="safeguard-actions">
+                            <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('8.7')">View Details</button>
+                            <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('8.7')">Assess</button>
+                            <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('8.7')">Evidence</button>
+                        </div>
+                    </div>
+
+                    <!-- Safeguard 8.8 -->
+                    <div class="safeguard-card">
+                        <div class="safeguard-header">
+                            <div class="safeguard-number">8.8</div>
+                            <div class="safeguard-status not-implemented"></div>
+                        </div>
+                        <h3 class="safeguard-title">Collect Command Line Audit Logs</h3>
+                        <div class="safeguard-actions">
+                            <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('8.8')">View Details</button>
+                            <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('8.8')">Assess</button>
+                            <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('8.8')">Evidence</button>
+                        </div>
+                    </div>
+
+                    <!-- Safeguard 8.9 -->
+                    <div class="safeguard-card">
+                        <div class="safeguard-header">
+                            <div class="safeguard-number">8.9</div>
+                            <div class="safeguard-status implemented"></div>
+                        </div>
+                        <h3 class="safeguard-title">Collect Authentication Audit Logs</h3>
+                        <div class="safeguard-actions">
+                            <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('8.9')">View Details</button>
+                            <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('8.9')">Assess</button>
+                            <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('8.9')">Evidence</button>
+                        </div>
+                    </div>
+
+                    <!-- Safeguard 8.10 -->
+                    <div class="safeguard-card">
+                        <div class="safeguard-header">
+                            <div class="safeguard-number">8.10</div>
+                            <div class="safeguard-status implemented"></div>
+                        </div>
+                        <h3 class="safeguard-title">Collect Authorization Audit Logs</h3>
+                        <div class="safeguard-actions">
+                            <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('8.10')">View Details</button>
+                            <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('8.10')">Assess</button>
+                            <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('8.10')">Evidence</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Safeguard Functions
+        function viewSafeguardDetails(safeguardId) {
+            showNotification(`Opening details for Safeguard ${safeguardId}`, 'info');
+        }
+
+        function runSafeguardAssessment(safeguardId) {
+            showNotification(`Running assessment for Safeguard ${safeguardId}`, 'info');
+        }
+
+        function viewSafeguardEvidence(safeguardId) {
+            showNotification(`Viewing evidence for Safeguard ${safeguardId}`, 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

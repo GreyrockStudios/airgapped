@@ -1,0 +1,1 @@
+{"air_gapped":false,"cache_dir":"/app/models","models":{"embedding":{"name":"sentence-transformers/all-mpnet-base-v2","cached":true,"cache_path":"/app/models/embedding_model","required":true}}}

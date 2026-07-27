@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Discovery Procedures | CIS Control 1 | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../../styles.css">
+    <link rel="stylesheet" href="../../admin-portal-styles.css">
+    
+    <style>
+        .policy-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--background-primary);
+            color: var(--text-primary);
+        }
+        
+        .policy-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .policy-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .policy-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .policy-version {
+            font-size: 1rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+        
+        .policy-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--background-secondary);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .meta-item {
+            text-align: center;
+        }
+        
+        .meta-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .meta-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .policy-section {
+            margin-bottom: 2.5rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .section-content {
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+        
+        .section-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .section-content ul, .section-content ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+        
+        .section-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .cis-control-reference {
+            background: var(--background-secondary);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .control-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        
+        .policy-actions {
+            position: fixed;
+            top: 50%;
+            right: 2rem;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .action-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .action-btn:hover {
+            background: var(--accent-primary);
+            transform: scale(1.1);
+        }
+        
+        .action-btn.download {
+            background: var(--success-color);
+        }
+        
+        .action-btn.print {
+            background: var(--warning-color);
+        }
+        
+        .action-btn.share {
+            background: var(--info-color);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        .policy-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--background-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .policy-table th,
+        .policy-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .policy-table th {
+            background: var(--background-tertiary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .policy-table td {
+            color: var(--text-secondary);
+        }
+        
+        .highlight-box {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .highlight-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .step-box {
+            background: var(--background-secondary);
+            border-left: 4px solid var(--success-color);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .step-number {
+            background: var(--success-color);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Policy Actions -->
+    <div class="policy-actions">
+        <button class="action-btn download" onclick="downloadPolicy()" title="Download PDF">
+            <i class="fas fa-download"></i>
+        </button>
+        <button class="action-btn print" onclick="printPolicy()" title="Print Policy">
+            <i class="fas fa-print"></i>
+        </button>
+        <button class="action-btn share" onclick="sharePolicy()" title="Share Policy">
+            <i class="fas fa-share"></i>
+        </button>
+    </div>
+
+    <div class="policy-container">
+        <!-- Policy Header -->
+        <div class="policy-header">
+            <h1 class="policy-title">Asset Discovery Procedures</h1>
+            <p class="policy-subtitle">Step-by-step procedures for asset discovery and inventory management</p>
+            <p class="policy-version">Version 1.3 - January 12, 2024</p>
+        </div>
+
+        <!-- Policy Metadata -->
+        <div class="policy-meta">
+            <div class="meta-item">
+                <div class="meta-label">CIS Control</div>
+                <div class="meta-value">Control 1 - Asset Inventory</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Sub-Controls</div>
+                <div class="meta-value">1.1, 1.4</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Last Review</div>
+                <div class="meta-value">January 12, 2024</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Next Review</div>
+                <div class="meta-value">July 12, 2024</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Approved By</div>
+                <div class="meta-value">IT Operations Manager</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Status</div>
+                <div class="meta-value">Active</div>
+            </div>
+        </div>
+
+        <!-- CIS Control Reference -->
+        <div class="cis-control-reference">
+            <h3><span class="control-badge">CIS Control 1.1 & 1.4</span>Asset Discovery and DHCP Logging</h3>
+            <p>This procedure addresses the requirements for establishing and maintaining automated asset discovery processes and DHCP logging for comprehensive asset inventory management.</p>
+        </div>
+
+        <!-- 1. Overview -->
+        <div class="policy-section">
+            <h2 class="section-title">1. Overview</h2>
+            <div class="section-content">
+                <p>This document provides detailed procedures for discovering, cataloguing, and maintaining an accurate inventory of all enterprise assets. These procedures support the Asset Inventory Policy and ensure compliance with CIS Control 1 requirements.</p>
+                
+                <div class="highlight-box">
+                    <div class="highlight-title">Key Objectives:</div>
+                    <ul>
+                        <li>Automated discovery of all network-connected assets</li>
+                        <li>Real-time inventory updates and maintenance</li>
+                        <li>Identification and management of unauthorized assets</li>
+                        <li>Comprehensive asset information collection</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Asset Discovery Methods -->
+        <div class="policy-section">
+            <h2 class="section-title">2. Asset Discovery Methods</h2>
+            <div class="section-content">
+                <h3>2.1 Network Scanning</h3>
+                <p>Automated network scanning tools shall be used to discover assets on the network:</p>
+                
+                <div class="step-box">
+                    <span class="step-number">1</span>
+                    <strong>Configure Network Scanners</strong>
+                    <ul>
+                        <li>Deploy Nmap or similar network discovery tools</li>
+                        <li>Configure scanning schedules (daily for critical networks, weekly for others)</li>
+                        <li>Set appropriate scan parameters to avoid network disruption</li>
+                    </ul>
+                </div>
+
+                <div class="step-box">
+                    <span class="step-number">2</span>
+                    <strong>Execute Network Scans</strong>
+                    <ul>
+                        <li>Run comprehensive network scans during maintenance windows</li>
+                        <li>Perform targeted scans for specific network segments</li>
+                        <li>Document scan results and any network impact</li>
+                    </ul>
+                </div>
+
+                <h3>2.2 Agent-Based Discovery</h3>
+                <p>Deploy lightweight agents on managed systems for continuous asset monitoring:</p>
+                
+                <div class="step-box">
+                    <span class="step-number">1</span>
+                    <strong>Agent Deployment</strong>
+                    <ul>
+                        <li>Install discovery agents on all managed systems</li>
+                        <li>Configure agents for automatic updates and reporting</li>
+                        <li>Ensure agents have appropriate system permissions</li>
+                    </ul>
+                </div>
+
+                <div class="step-box">
+                    <span class="step-number">2</span>
+                    <strong>Agent Configuration</strong>
+                    <ul>
+                        <li>Set reporting intervals (every 15 minutes for critical systems)</li>
+                        <li>Configure asset information collection parameters</li>
+                        <li>Enable automatic agent updates and health monitoring</li>
+                    </ul>
+                </div>
+
+                <h3>2.3 Cloud Service Discovery</h3>
+                <p>Integrate with cloud service provider APIs for cloud asset discovery:</p>
+                
+                <div class="step-box">
+                    <span class="step-number">1</span>
+                    <strong>API Integration</strong>
+                    <ul>
+                        <li>Configure AWS, Azure, and GCP API connections</li>
+                        <li>Set up automated discovery for cloud instances</li>
+                        <li>Implement proper authentication and authorization</li>
+                    </ul>
+                </div>
+
+                <div class="step-box">
+                    <span class="step-number">2</span>
+                    <strong>Cloud Asset Monitoring</strong>
+                    <ul>
+                        <li>Monitor for new cloud instances and services</li>
+                        <li>Track changes to existing cloud assets</li>
+                        <li>Identify and report unauthorized cloud resources</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. DHCP Logging Configuration -->
+        <div class="policy-section">
+            <h2 class="section-title">3. DHCP Logging Configuration</h2>
+            <div class="section-content">
+                <p>DHCP servers shall be configured to log all IP address assignments and renewals to support asset discovery and network monitoring.</p>
+
+                <h3>3.1 DHCP Server Configuration</h3>
+                
+                <div class="step-box">
+                    <span class="step-number">1</span>
+                    <strong>Enable DHCP Logging</strong>
+                    <ul>
+                        <li>Configure DHCP servers to log all lease activities</li>
+                        <li>Set log retention period to minimum 90 days</li>
+                        <li>Enable detailed logging for troubleshooting</li>
+                    </ul>
+                </div>
+
+                <div class="step-box">
+                    <span class="step-number">2</span>
+                    <strong>Log Format Configuration</strong>
+                    <ul>
+                        <li>Use standardized log format (RFC 3164 or RFC 5424)</li>
+                        <li>Include timestamp, client MAC address, IP address, and hostname</li>
+                        <li>Enable log rotation to prevent disk space issues</li>
+                    </ul>
+                </div>
+
+                <h3>3.2 Log Analysis and Monitoring</h3>
+                
+                <div class="step-box">
+                    <span class="step-number">1</span>
+                    <strong>Automated Log Processing</strong>
+                    <ul>
+                        <li>Deploy log analysis tools (ELK stack, Splunk, etc.)</li>
+                        <li>Configure automated parsing of DHCP logs</li>
+                        <li>Set up alerts for suspicious activity</li>
+                    </ul>
+                </div>
+
+                <div class="step-box">
+                    <span class="step-number">2</span>
+                    <strong>Asset Correlation</strong>
+                    <ul>
+                        <li>Correlate DHCP logs with asset inventory</li>
+                        <li>Identify new devices requesting IP addresses</li>
+                        <li>Flag unauthorized or suspicious network activity</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Asset Information Collection -->
+        <div class="policy-section">
+            <h2 class="section-title">4. Asset Information Collection</h2>
+            <div class="section-content">
+                <p>Comprehensive asset information shall be collected for each discovered asset to support effective asset management and security monitoring.</p>
+
+                <div class="table-container">
+                    <table class="policy-table">
+                        <thead>
+                            <tr>
+                                <th>Information Type</th>
+                                <th>Required Fields</th>
+                                <th>Collection Method</th>
+                                <th>Update Frequency</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Basic Information</strong></td>
+                                <td>Hostname, IP Address, MAC Address</td>
+                                <td>Network Scan, DHCP Logs</td>
+                                <td>Real-time</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hardware Details</strong></td>
+                                <td>Manufacturer, Model, Serial Number</td>
+                                <td>Agent, SNMP, WMI</td>
+                                <td>Daily</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Software Information</strong></td>
+                                <td>OS, Installed Software, Versions</td>
+                                <td>Agent, Registry, Package Manager</td>
+                                <td>Daily</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Network Information</strong></td>
+                                <td>VLAN, Subnet, Gateway, DNS</td>
+                                <td>Network Scan, Configuration</td>
+                                <td>Real-time</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ownership Information</strong></td>
+                                <td>Owner, Department, Location</td>
+                                <td>Manual Entry, AD Integration</td>
+                                <td>As needed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Unauthorized Asset Detection -->
+        <div class="policy-section">
+            <h2 class="section-title">5. Unauthorized Asset Detection</h2>
+            <div class="section-content">
+                <p>Procedures for identifying and responding to unauthorized assets discovered on the network.</p>
+
+                <h3>5.1 Detection Methods</h3>
+                
+                <div class="step-box">
+                    <span class="step-number">1</span>
+                    <strong>Automated Detection</strong>
+                    <ul>
+                        <li>Compare discovered assets against authorized inventory</li>
+                        <li>Flag assets not in the authorized asset database</li>
+                        <li>Generate alerts for new or unknown devices</li>
+                    </ul>
+                </div>
+
+                <div class="step-box">
+                    <span class="step-number">2</span>
+                    <strong>Manual Verification</strong>
+                    <ul>
+                        <li>Review flagged assets with asset owners</li>
+                        <li>Verify asset authorization and business purpose</li>
+                        <li>Update inventory or initiate removal procedures</li>
+                    </ul>
+                </div>
+
+                <h3>5.2 Response Procedures</h3>
+                
+                <div class="step-box">
+                    <span class="step-number">1</span>
+                    <strong>Immediate Response</strong>
+                    <ul>
+                        <li>Isolate unauthorized assets from network access</li>
+                        <li>Document discovery details and timestamp</li>
+                        <li>Notify security team and asset owner</li>
+                    </ul>
+                </div>
+
+                <div class="step-box">
+                    <span class="step-number">2</span>
+                    <strong>Investigation and Resolution</strong>
+                    <ul>
+                        <li>Investigate asset origin and purpose</li>
+                        <li>Assess security risk and potential impact</li>
+                        <li>Implement appropriate remediation measures</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Quality Assurance -->
+        <div class="policy-section">
+            <h2 class="section-title">6. Quality Assurance</h2>
+            <div class="section-content">
+                <p>Regular quality assurance activities shall be performed to ensure the accuracy and completeness of the asset inventory.</p>
+
+                <h3>6.1 Inventory Validation</h3>
+                <ul>
+                    <li>Monthly spot checks of asset inventory accuracy</li>
+                    <li>Quarterly comprehensive inventory audits</li>
+                    <li>Annual physical asset verification</li>
+                </ul>
+
+                <h3>6.2 Process Improvement</h3>
+                <ul>
+                    <li>Regular review of discovery procedures</li>
+                    <li>Analysis of missed assets and false positives</li>
+                    <li>Continuous improvement of discovery tools and methods</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 7. Tools and Technologies -->
+        <div class="policy-section">
+            <h2 class="section-title">7. Tools and Technologies</h2>
+            <div class="section-content">
+                <p>Recommended tools and technologies for implementing asset discovery procedures:</p>
+
+                <div class="table-container">
+                    <table class="policy-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Tool/Technology</th>
+                                <th>Purpose</th>
+                                <th>Deployment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Network Scanning</strong></td>
+                                <td>Nmap, Nessus, OpenVAS</td>
+                                <td>Network device discovery</td>
+                                <td>Centralized</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Agent-Based</strong></td>
+                                <td>Lansweeper, PDQ Inventory</td>
+                                <td>Detailed asset information</td>
+                                <td>Distributed</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cloud Discovery</strong></td>
+                                <td>CloudHealth, CloudCheckr</td>
+                                <td>Cloud asset management</td>
+                                <td>Cloud-based</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Log Analysis</strong></td>
+                                <td>ELK Stack, Splunk, QRadar</td>
+                                <td>DHCP log analysis</td>
+                                <td>Centralized</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Contact Information -->
+        <div class="policy-section">
+            <h2 class="section-title">8. Contact Information</h2>
+            <div class="section-content">
+                <p>For questions or concerns regarding these procedures, contact:</p>
+                <ul>
+                    <li><strong>Procedure Owner:</strong> IT Operations Manager</li>
+                    <li><strong>Email:</strong> itops@company.com</li>
+                    <li><strong>Phone:</strong> (555) 123-4568</li>
+                    <li><strong>Document Location:</strong> /procedures/it/asset-discovery-procedures-v1.3.docx</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../../../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // Policy Actions
+        function downloadPolicy() {
+            showNotification('Downloading Asset Discovery Procedures as PDF...', 'success');
+            // In a real implementation, this would generate and download a PDF
+        }
+
+        function printPolicy() {
+            showNotification('Opening print dialog...', 'info');
+            window.print();
+        }
+
+        function sharePolicy() {
+            showNotification('Opening share dialog...', 'info');
+            // In a real implementation, this would open a share dialog
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

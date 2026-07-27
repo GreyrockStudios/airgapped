@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Configuration Policy v1.3 | CIS Control 4 | Air-Gapped AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <style>
+        .policy-container { max-width: 800px; margin: 0 auto; padding: 2rem; background: var(--background-primary); color: var(--text-primary); }
+        .policy-header { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid var(--primary-color); }
+        .policy-title { font-size: 2.5rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem; }
+        .policy-subtitle { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 1rem; }
+        .policy-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .meta-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); }
+        .meta-item i { color: var(--primary-color); }
+        .policy-section { margin-bottom: 2.5rem; }
+        .section-title { font-size: 1.5rem; font-weight: 600; color: var(--primary-color); margin-bottom: 1rem; border-left: 4px solid var(--primary-color); padding-left: 1rem; }
+        .section-content { line-height: 1.6; color: var(--text-primary); }
+        .section-content p { margin-bottom: 1rem; }
+        .section-content ul, .section-content ol { margin-bottom: 1rem; padding-left: 2rem; }
+        .section-content li { margin-bottom: 0.5rem; }
+        .highlight-box { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+        .highlight-box h4 { color: var(--primary-color); margin-bottom: 1rem; }
+        .cis-control-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+        .cis-tag { background: var(--primary-color); color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .configuration-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .configuration-table th, .configuration-table td { border: 1px solid var(--border-color); padding: 0.75rem; text-align: left; }
+        .configuration-table th { background: var(--background-secondary); font-weight: 600; color: var(--primary-color); }
+        .security-level { padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .level-critical { background: var(--danger-color); color: white; }
+        .level-high { background: var(--warning-color); color: white; }
+        .level-medium { background: var(--info-color); color: white; }
+        .level-low { background: var(--success-color); color: white; }
+    </style>
+</head>
+<body>
+    <div class="policy-container">
+        <!-- Policy Header -->
+        <div class="policy-header">
+            <h1 class="policy-title">Secure Configuration Policy</h1>
+            <p class="policy-subtitle">Comprehensive secure configuration management framework for enterprise systems and applications</p>
+            <div class="policy-meta">
+                <div class="meta-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Version 1.3</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Last Updated: March 20, 2024</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-user"></i>
+                    <span>Author: Security Team</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CIS Control 4</span>
+                </div>
+            </div>
+            <div class="cis-control-tags">
+                <span class="cis-tag">4.1</span>
+                <span class="cis-tag">4.2</span>
+                <span class="cis-tag">4.3</span>
+                <span class="cis-tag">4.4</span>
+                <span class="cis-tag">4.5</span>
+                <span class="cis-tag">4.6</span>
+                <span class="cis-tag">4.7</span>
+                <span class="cis-tag">4.8</span>
+            </div>
+        </div>
+
+        <!-- Purpose -->
+        <div class="policy-section">
+            <h2 class="section-title">Purpose</h2>
+            <div class="section-content">
+                <p>This Secure Configuration Policy establishes comprehensive guidelines and procedures for establishing and maintaining secure configurations for all enterprise systems, applications, and network devices. The policy aligns with CIS Control 4 (Secure Configuration of Enterprise Assets and Software) requirements and ensures compliance with security best practices and regulatory standards.</p>
+                <p>The policy covers baseline configurations, configuration management, change control, security hardening, and continuous monitoring to maintain the security posture of organizational assets.</p>
+            </div>
+        </div>
+
+        <!-- Scope -->
+        <div class="policy-section">
+            <h2 class="section-title">Scope</h2>
+            <div class="section-content">
+                <p>This policy applies to all enterprise assets and software within the organization, including:</p>
+                <ul>
+                    <li>Operating systems (Windows, Linux, macOS, etc.)</li>
+                    <li>Network devices (routers, switches, firewalls, etc.)</li>
+                    <li>Server applications and services</li>
+                    <li>Database management systems</li>
+                    <li>Web applications and services</li>
+                    <li>Mobile devices and applications</li>
+                    <li>Cloud services and virtual machines</li>
+                    <li>Third-party software and applications</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Secure Configuration Controls -->
+        <div class="policy-section">
+            <h2 class="section-title">Secure Configuration Controls</h2>
+            <div class="section-content">
+                <h3>4.1 Establish and Maintain a Secure Configuration Process</h3>
+                <p>Organizations must establish and maintain a comprehensive secure configuration process that includes:</p>
+                <ul>
+                    <li>Configuration baseline development and maintenance</li>
+                    <li>Security hardening procedures and guidelines</li>
+                    <li>Configuration change management processes</li>
+                    <li>Regular configuration reviews and updates</li>
+                </ul>
+
+                <h3>4.2 Establish and Maintain a Secure Configuration Process for Network Infrastructure</h3>
+                <p>Network infrastructure must be configured securely with:</p>
+                <ul>
+                    <li>Secure network device configurations</li>
+                    <li>Network segmentation and access controls</li>
+                    <li>Firewall rules and policies</li>
+                    <li>Network monitoring and logging</li>
+                </ul>
+
+                <h3>4.3 Configure Automatic Session Locking on Enterprise Assets</h3>
+                <p>All enterprise assets must implement automatic session locking:</p>
+                <ul>
+                    <li>Screen saver activation after inactivity</li>
+                    <li>Session timeout configurations</li>
+                    <li>Password-protected screen savers</li>
+                    <li>Remote session management</li>
+                </ul>
+
+                <h3>4.4 Configure and Enable DNS Filtering on Enterprise Assets</h3>
+                <p>DNS filtering must be configured and enabled to:</p>
+                <ul>
+                    <li>Block malicious domains and websites</li>
+                    <li>Prevent access to known threat sources</li>
+                    <li>Implement content filtering policies</li>
+                    <li>Monitor and log DNS queries</li>
+                </ul>
+
+                <h3>4.5 Configure and Enable Logging on Enterprise Assets</h3>
+                <p>Comprehensive logging must be configured and enabled:</p>
+                <ul>
+                    <li>System and application event logging</li>
+                    <li>Security event logging and monitoring</li>
+                    <li>Log retention and archival policies</li>
+                    <li>Centralized log management</li>
+                </ul>
+
+                <h3>4.6 Establish and Maintain a Configuration Management Database</h3>
+                <p>A configuration management database (CMDB) must be established and maintained:</p>
+                <ul>
+                    <li>Asset inventory and configuration tracking</li>
+                    <li>Configuration change documentation</li>
+                    <li>Dependency mapping and impact analysis</li>
+                    <li>Configuration compliance monitoring</li>
+                </ul>
+
+                <h3>4.7 Utilize a Client-Side DNS Filtering Service</h3>
+                <p>Client-side DNS filtering services must be utilized to:</p>
+                <ul>
+                    <li>Provide additional protection against malicious domains</li>
+                    <li>Implement endpoint-level DNS filtering</li>
+                    <li>Enable real-time threat intelligence</li>
+                    <li>Support remote and mobile users</li>
+                </ul>
+
+                <h3>4.8 Establish and Maintain a Configuration Change Control Process</h3>
+                <p>A formal configuration change control process must be established and maintained:</p>
+                <ul>
+                    <li>Change request and approval procedures</li>
+                    <li>Change testing and validation processes</li>
+                    <li>Change documentation and tracking</li>
+                    <li>Rollback and recovery procedures</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Configuration Baselines -->
+        <div class="policy-section">
+            <h2 class="section-title">Configuration Baselines</h2>
+            <div class="section-content">
+                <p>Standardized configuration baselines must be established for all system types:</p>
+                
+                <table class="configuration-table">
+                    <thead>
+                        <tr>
+                            <th>System Type</th>
+                            <th>Baseline Version</th>
+                            <th>Security Level</th>
+                            <th>Last Updated</th>
+                            <th>Compliance Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Windows Server</td>
+                            <td>WS-Baseline-v2.1</td>
+                            <td><span class="security-level level-critical">Critical</span></td>
+                            <td>2024-03-15</td>
+                            <td>Compliant</td>
+                        </tr>
+                        <tr>
+                            <td>Linux Server</td>
+                            <td>LS-Baseline-v1.8</td>
+                            <td><span class="security-level level-critical">Critical</span></td>
+                            <td>2024-03-10</td>
+                            <td>Compliant</td>
+                        </tr>
+                        <tr>
+                            <td>Network Devices</td>
+                            <td>ND-Baseline-v1.5</td>
+                            <td><span class="security-level level-high">High</span></td>
+                            <td>2024-03-12</td>
+                            <td>Compliant</td>
+                        </tr>
+                        <tr>
+                            <td>Database Systems</td>
+                            <td>DB-Baseline-v1.3</td>
+                            <td><span class="security-level level-critical">Critical</span></td>
+                            <td>2024-03-08</td>
+                            <td>Compliant</td>
+                        </tr>
+                        <tr>
+                            <td>Web Applications</td>
+                            <td>WA-Baseline-v1.7</td>
+                            <td><span class="security-level level-high">High</span></td>
+                            <td>2024-03-14</td>
+                            <td>Compliant</td>
+                        </tr>
+                        <tr>
+                            <td>Mobile Devices</td>
+                            <td>MD-Baseline-v1.2</td>
+                            <td><span class="security-level level-medium">Medium</span></td>
+                            <td>2024-03-05</td>
+                            <td>Compliant</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Security Hardening Guidelines -->
+        <div class="policy-section">
+            <h2 class="section-title">Security Hardening Guidelines</h2>
+            <div class="section-content">
+                <h3>Operating System Hardening</h3>
+                <ul>
+                    <li>Remove unnecessary services and applications</li>
+                    <li>Disable unused user accounts and services</li>
+                    <li>Configure strong password policies</li>
+                    <li>Enable system auditing and logging</li>
+                    <li>Apply security patches and updates</li>
+                    <li>Configure firewall rules and network security</li>
+                </ul>
+
+                <h3>Network Device Hardening</h3>
+                <ul>
+                    <li>Change default passwords and configurations</li>
+                    <li>Disable unnecessary services and protocols</li>
+                    <li>Configure access control lists (ACLs)</li>
+                    <li>Enable logging and monitoring</li>
+                    <li>Implement secure management protocols</li>
+                    <li>Regular firmware updates and patches</li>
+                </ul>
+
+                <h3>Application Hardening</h3>
+                <ul>
+                    <li>Remove default configurations and accounts</li>
+                    <li>Configure secure communication protocols</li>
+                    <li>Implement proper authentication and authorization</li>
+                    <li>Enable application logging and monitoring</li>
+                    <li>Apply security patches and updates</li>
+                    <li>Configure secure data handling</li>
+                </ul>
+
+                <h3>Database Hardening</h3>
+                <ul>
+                    <li>Remove default databases and accounts</li>
+                    <li>Configure strong authentication mechanisms</li>
+                    <li>Implement database encryption</li>
+                    <li>Enable audit logging and monitoring</li>
+                    <li>Configure secure network access</li>
+                    <li>Regular security updates and patches</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Change Management Process -->
+        <div class="policy-section">
+            <h2 class="section-title">Change Management Process</h2>
+            <div class="section-content">
+                <h3>Change Request Process</h3>
+                <ol>
+                    <li><strong>Change Request Submission:</strong> Submit formal change request with business justification</li>
+                    <li><strong>Impact Assessment:</strong> Assess security and operational impact of proposed changes</li>
+                    <li><strong>Approval Process:</strong> Obtain approval from appropriate stakeholders</li>
+                    <li><strong>Testing and Validation:</strong> Test changes in controlled environment</li>
+                    <li><strong>Implementation:</strong> Deploy changes according to approved plan</li>
+                    <li><strong>Verification:</strong> Verify changes are working correctly</li>
+                    <li><strong>Documentation:</strong> Update configuration documentation and CMDB</li>
+                </ol>
+
+                <h3>Emergency Change Process</h3>
+                <p>Emergency changes may be implemented with expedited approval for:</p>
+                <ul>
+                    <li>Critical security vulnerabilities</li>
+                    <li>System outages or failures</li>
+                    <li>Regulatory compliance requirements</li>
+                    <li>Business-critical issues</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4>Change Control Requirements</h4>
+                    <ul>
+                        <li>All changes must be documented and tracked</li>
+                        <li>Changes must be tested before production deployment</li>
+                        <li>Rollback procedures must be defined and tested</li>
+                        <li>Change approval authority must be clearly defined</li>
+                        <li>Regular change reviews and audits must be conducted</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roles and Responsibilities -->
+        <div class="policy-section">
+            <h2 class="section-title">Roles and Responsibilities</h2>
+            <div class="section-content">
+                <h3>Configuration Management Team</h3>
+                <ul>
+                    <li>Develop and maintain configuration baselines</li>
+                    <li>Implement configuration management processes</li>
+                    <li>Monitor configuration compliance</li>
+                    <li>Coordinate configuration changes</li>
+                    <li>Maintain configuration documentation</li>
+                </ul>
+
+                <h3>System Administrators</h3>
+                <ul>
+                    <li>Implement secure configurations on assigned systems</li>
+                    <li>Follow established configuration baselines</li>
+                    <li>Report configuration deviations and issues</li>
+                    <li>Participate in configuration change processes</li>
+                    <li>Maintain system security posture</li>
+                </ul>
+
+                <h3>Security Team</h3>
+                <ul>
+                    <li>Review and approve configuration baselines</li>
+                    <li>Conduct configuration security assessments</li>
+                    <li>Monitor configuration compliance</li>
+                    <li>Investigate configuration-related security incidents</li>
+                    <li>Provide security guidance and training</li>
+                </ul>
+
+                <h3>IT Management</h3>
+                <ul>
+                    <li>Approve configuration management policies and procedures</li>
+                    <li>Allocate resources for configuration management</li>
+                    <li>Ensure compliance with regulatory requirements</li>
+                    <li>Review configuration management reports</li>
+                    <li>Support configuration management initiatives</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Compliance and Monitoring -->
+        <div class="policy-section">
+            <h2 class="section-title">Compliance and Monitoring</h2>
+            <div class="section-content">
+                <p>Regular monitoring and compliance assessments must be conducted to ensure effective implementation of secure configuration controls:</p>
+                <ul>
+                    <li>Automated configuration compliance scanning</li>
+                    <li>Regular configuration audits and reviews</li>
+                    <li>Penetration testing and vulnerability assessments</li>
+                    <li>Configuration drift detection and remediation</li>
+                </ul>
+                
+                <div class="highlight-box">
+                    <h4>Compliance Requirements</h4>
+                    <p>This policy ensures compliance with:</p>
+                    <ul>
+                        <li>CIS Controls v8 - Control 4 (Secure Configuration)</li>
+                        <li>NIST SP 800-53: Security and Privacy Controls</li>
+                        <li>ISO/IEC 27001: Information Security Management Systems</li>
+                        <li>PCI DSS: Payment Card Industry Data Security Standard</li>
+                        <li>SOX: Sarbanes-Oxley Act requirements</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review and Updates -->
+        <div class="policy-section">
+            <h2 class="section-title">Review and Updates</h2>
+            <div class="section-content">
+                <p>This policy will be reviewed and updated annually or as needed to reflect changes in:</p>
+                <ul>
+                    <li>Technology and security best practices</li>
+                    <li>Regulatory requirements and compliance standards</li>
+                    <li>Threat landscape and security incidents</li>
+                    <li>Organizational structure and business processes</li>
+                </ul>
+                <p>All updates must be approved by the Security Team and communicated to all relevant stakeholders.</p>
+            </div>
+        </div>
+
+        <!-- Version Control -->
+        <div class="policy-section">
+            <h2 class="section-title">Version Control</h2>
+            <div class="section-content">
+                <table class="configuration-table">
+                    <thead>
+                        <tr>
+                            <th>Version</th>
+                            <th>Date</th>
+                            <th>Changes</th>
+                            <th>Author</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1.3</td>
+                            <td>2024-03-20</td>
+                            <td>Updated configuration baselines and change management procedures</td>
+                            <td>Security Team</td>
+                        </tr>
+                        <tr>
+                            <td>1.2</td>
+                            <td>2024-01-15</td>
+                            <td>Added DNS filtering and client-side protection requirements</td>
+                            <td>Security Team</td>
+                        </tr>
+                        <tr>
+                            <td>1.1</td>
+                            <td>2023-11-10</td>
+                            <td>Initial policy creation</td>
+                            <td>Security Team</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- References -->
+        <div class="policy-section">
+            <h2 class="section-title">References</h2>
+            <div class="section-content">
+                <ul>
+                    <li>CIS Controls v8 - Control 4: Secure Configuration of Enterprise Assets and Software</li>
+                    <li>NIST SP 800-53: Security and Privacy Controls for Federal Information Systems</li>
+                    <li>ISO/IEC 27001: Information Security Management Systems</li>
+                    <li>NIST SP 800-70: National Checklist Program for IT Products</li>
+                    <li>Organizational Change Management Policy</li>
+                    <li>Configuration Management Policy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+

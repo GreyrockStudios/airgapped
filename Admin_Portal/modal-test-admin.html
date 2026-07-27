@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal Modal Test - Air-Gapped AI</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <!-- Admin Portal Specific Styles -->
+    <link rel="stylesheet" href="../../admin-portal-styles.css">
+    
+    <style>
+        /* Test page specific styles */
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .test-section {
+            background: var(--background-primary);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .test-section h2 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .test-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .test-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--background-tertiary);
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .test-result.success {
+            background: var(--success-light);
+            color: var(--success-dark);
+            border: 1px solid var(--success-color);
+        }
+        
+        .test-result.error {
+            background: var(--error-light);
+            color: var(--error-dark);
+            border: 1px solid var(--error-color);
+        }
+        
+        .test-result.warning {
+            background: var(--warning-light);
+            color: var(--warning-dark);
+            border: 1px solid var(--warning-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - Admin Portal</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">AD</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">System Administrator</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-section">
+                        <div class="dropdown-section-title">Profile</div>
+                        <a href="#" class="dropdown-item" onclick="showProfileModal()">
+                            <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                            <span>View Profile</span>
+                        </a>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">ADMIN PORTAL</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Test Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="admin-portal.html" class="nav-link">
+                                <i class="fas fa-tachometer-alt nav-icon"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="modal-test-admin.html" class="nav-link active">
+                                <i class="fas fa-vial nav-icon"></i>
+                                <span>Modal Test</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Modal Test</span>
+                    </div>
+                </nav>
+
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Modal & Popup Test Suite</h1>
+                    <p>Comprehensive testing of modal, popup, and drawer functionality in Admin Portal</p>
+                </div>
+
+                <!-- Page Actions -->
+                <div class="page-actions">
+                    <button class="btn btn-secondary" onclick="runAllTests()">
+                        <i class="fas fa-play"></i>
+                        Run All Tests
+                    </button>
+                    <button class="btn btn-primary" onclick="clearAllResults()">
+                        <i class="fas fa-trash"></i>
+                        Clear Results
+                    </button>
+                </div>
+
+                <!-- Modal Tests -->
+                <div class="test-section">
+                    <h2><i class="fas fa-window-maximize"></i> Modal Tests</h2>
+                    <div class="test-buttons">
+                        <button class="btn btn-primary" onclick="testBasicModal()">Basic Modal</button>
+                        <button class="btn btn-secondary" onclick="testModalOverlay()">Modal Overlay</button>
+                        <button class="btn btn-success" onclick="testModalSizes()">Modal Sizes</button>
+                        <button class="btn btn-warning" onclick="testModalWithForm()">Modal with Form</button>
+                        <button class="btn btn-info" onclick="testModalCentering()">Modal Centering</button>
+                    </div>
+                    <div id="modalTestResult" class="test-result" style="display: none;"></div>
+                </div>
+
+                <!-- Popup Tests -->
+                <div class="test-section">
+                    <h2><i class="fas fa-comment-dots"></i> Large Overlay Modal Tests</h2>
+                    <div class="test-buttons">
+                        <button class="btn btn-primary" onclick="testSimplePopup()">Simple Modal</button>
+                        <button class="btn btn-secondary" onclick="testPopupPositions()">Modal Sizes</button>
+                        <button class="btn btn-success" onclick="testComplexFormModal()">Complex Form Modal</button>
+                        <button class="btn btn-warning" onclick="testCustomerDetailsModal()">Customer Details Modal</button>
+                        <button class="btn btn-info" onclick="testMaintenanceModal()">Maintenance Modal</button>
+                        <button class="btn btn-danger" onclick="testBillingModal()">Billing Modal</button>
+                    </div>
+                    <div id="popupTestResult" class="test-result" style="display: none;"></div>
+                </div>
+
+                <!-- Drawer Tests -->
+                <div class="test-section">
+                    <h2><i class="fas fa-draw-polygon"></i> Drawer Tests</h2>
+                    <div class="test-buttons">
+                        <button class="btn btn-primary" onclick="testLeftDrawer()">Left Drawer</button>
+                        <button class="btn btn-secondary" onclick="testRightDrawer()">Right Drawer</button>
+                        <button class="btn btn-success" onclick="testTopDrawer()">Top Drawer</button>
+                        <button class="btn btn-warning" onclick="testBottomDrawer()">Bottom Drawer</button>
+                    </div>
+                    <div id="drawerTestResult" class="test-result" style="display: none;"></div>
+                </div>
+
+                <!-- CSS Variable Tests -->
+                <div class="test-section">
+                    <h2><i class="fas fa-palette"></i> CSS Variable Tests</h2>
+                    <div class="test-buttons">
+                        <button class="btn btn-primary" onclick="testCSSVariables()">Test CSS Variables</button>
+                        <button class="btn btn-secondary" onclick="testThemeToggle()">Test Theme Toggle</button>
+                        <button class="btn btn-success" onclick="testZIndexValues()">Test Z-Index Values</button>
+                    </div>
+                    <div id="cssTestResult" class="test-result" style="display: none;"></div>
+                </div>
+
+                <!-- Integration Tests -->
+                <div class="test-section">
+                    <h2><i class="fas fa-link"></i> Integration Tests</h2>
+                    <div class="test-buttons">
+                        <button class="btn btn-primary" onclick="testModalWithTheme()">Modal + Theme</button>
+                        <button class="btn btn-secondary" onclick="testMultipleModals()">Multiple Modals</button>
+                        <button class="btn btn-success" onclick="testModalWithSidebar()">Modal + Sidebar</button>
+                        <button class="btn btn-warning" onclick="testResponsiveModals()">Responsive Modals</button>
+                    </div>
+                    <div id="integrationTestResult" class="test-result" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Modals -->
+    <div class="modal-overlay" id="testModal">
+        <div class="modal modal-md">
+            <div class="modal-header">
+                <h2 class="modal-title">Test Modal</h2>
+                <button class="modal-close" onclick="closeTestModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>This is a test modal to verify functionality in the Admin Portal environment.</p>
+                <div class="alert alert-info">
+                    <strong>Test:</strong> Modal should be properly centered, styled, and functional.
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Test Input</label>
+                    <input type="text" class="form-input" placeholder="Enter test data">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeTestModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="closeTestModal()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Drawers -->
+    <div class="drawer drawer-left drawer-md" id="testLeftDrawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title">Test Left Drawer</h3>
+            <button class="drawer-close" onclick="closeTestLeftDrawer()">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <p>This is a test left drawer for Admin Portal.</p>
+            <div class="card">
+                <div class="card-body">
+                    <h4>Drawer Content</h4>
+                    <p>Testing drawer functionality with Admin Portal styling.</p>
+                </div>
+            </div>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn btn-secondary" onclick="closeTestLeftDrawer()">Close</button>
+        </div>
+    </div>
+
+    <div class="drawer drawer-right drawer-md" id="testRightDrawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title">Test Right Drawer</h3>
+            <button class="drawer-close" onclick="closeTestRightDrawer()">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <p>This is a test right drawer for Admin Portal.</p>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn btn-primary" onclick="closeTestRightDrawer()">Apply</button>
+            <button class="btn btn-secondary" onclick="closeTestRightDrawer()">Cancel</button>
+        </div>
+    </div>
+
+    <div class="drawer drawer-top" id="testTopDrawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title">Test Top Drawer</h3>
+            <button class="drawer-close" onclick="closeTestTopDrawer()">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <p>This is a test top drawer for Admin Portal.</p>
+        </div>
+    </div>
+
+    <div class="drawer drawer-bottom" id="testBottomDrawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title">Test Bottom Drawer</h3>
+            <button class="drawer-close" onclick="closeTestBottomDrawer()">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <p>This is a test bottom drawer for Admin Portal.</p>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn btn-primary" onclick="closeTestBottomDrawer()">Confirm</button>
+            <button class="btn btn-secondary" onclick="closeTestBottomDrawer()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Test Functions
+        function showTestResult(elementId, message, type = 'success') {
+            const result = document.getElementById(elementId);
+            result.style.display = 'block';
+            result.className = `test-result ${type}`;
+            result.textContent = message;
+        }
+
+        function runAllTests() {
+            testBasicModal();
+            setTimeout(() => testSimplePopup(), 500);
+            setTimeout(() => testLeftDrawer(), 1000);
+            setTimeout(() => testCSSVariables(), 1500);
+            setTimeout(() => testModalWithTheme(), 2000);
+        }
+
+        function clearAllResults() {
+            const results = document.querySelectorAll('.test-result');
+            results.forEach(result => {
+                result.style.display = 'none';
+            });
+        }
+
+        // Modal Tests
+        function testBasicModal() {
+            try {
+                const modal = document.getElementById('testModal');
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                showTestResult('modalTestResult', '✅ Basic modal opened successfully', 'success');
+            } catch (error) {
+                showTestResult('modalTestResult', `❌ Modal test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testModalOverlay() {
+            try {
+                const overlay = document.querySelector('.modal-overlay');
+                const styles = window.getComputedStyle(overlay);
+                const position = styles.position;
+                const zIndex = styles.zIndex;
+                
+                if (position === 'fixed' && zIndex !== 'auto') {
+                    showTestResult('modalTestResult', `✅ Modal overlay styles working: position=${position}, z-index=${zIndex}`, 'success');
+                } else {
+                    showTestResult('modalTestResult', `⚠️ Modal overlay styles issue: position=${position}, z-index=${zIndex}`, 'warning');
+                }
+            } catch (error) {
+                showTestResult('modalTestResult', `❌ Modal overlay test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testModalSizes() {
+            try {
+                const modal = document.getElementById('testModal');
+                const modalContent = modal.querySelector('.modal');
+                
+                const sizes = ['modal-sm', 'modal-md', 'modal-lg', 'modal-xl'];
+                let results = [];
+                
+                sizes.forEach(size => {
+                    modalContent.className = `modal ${size}`;
+                    const styles = window.getComputedStyle(modalContent);
+                    const maxWidth = styles.maxWidth;
+                    results.push(`${size}: ${maxWidth}`);
+                });
+                
+                modalContent.className = 'modal modal-md';
+                showTestResult('modalTestResult', `✅ Modal sizes working: ${results.join(', ')}`, 'success');
+            } catch (error) {
+                showTestResult('modalTestResult', `❌ Modal sizes test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testModalWithForm() {
+            try {
+                const testModal = document.createElement('div');
+                testModal.className = 'modal-overlay show';
+                testModal.innerHTML = `
+                    <div class="modal modal-md">
+                        <div class="modal-header">
+                            <h2 class="modal-title">Form Test Modal</h2>
+                            <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form>
+                                <div class="form-group">
+                                    <label class="form-label">Test Input</label>
+                                    <input type="text" class="form-input" placeholder="Enter test data">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Test Select</label>
+                                    <select class="form-input">
+                                        <option>Option 1</option>
+                                        <option>Option 2</option>
+                                    </select>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                            <button class="btn btn-primary" onclick="this.closest('.modal-overlay').remove()">Save</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(testModal);
+                document.body.style.overflow = 'hidden';
+                
+                showTestResult('modalTestResult', '✅ Form modal created and displayed successfully', 'success');
+            } catch (error) {
+                showTestResult('modalTestResult', `❌ Form modal test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testModalCentering() {
+            try {
+                const modal = document.getElementById('testModal');
+                const modalContent = modal.querySelector('.modal');
+                const styles = window.getComputedStyle(modal);
+                
+                const display = styles.display;
+                const alignItems = styles.alignItems;
+                const justifyContent = styles.justifyContent;
+                
+                if (display === 'flex' && alignItems === 'center' && justifyContent === 'center') {
+                    showTestResult('modalTestResult', '✅ Modal centering working correctly', 'success');
+                } else {
+                    showTestResult('modalTestResult', `⚠️ Modal centering issue: display=${display}, align=${alignItems}, justify=${justifyContent}`, 'warning');
+                }
+            } catch (error) {
+                showTestResult('modalTestResult', `❌ Modal centering test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Popup Tests - Large Overlay Modals
+        function testSimplePopup() {
+            try {
+                const modal = document.createElement('div');
+                modal.className = 'modal-overlay show';
+                modal.innerHTML = `
+                    <div class="modal modal-lg">
+                        <div class="modal-header">
+                            <h2 class="modal-title">Simple Test Modal</h2>
+                            <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <p>This is a simple test modal to verify functionality.</p>
+                            <div class="alert alert-info">
+                                <strong>Test:</strong> Modal should be properly centered and styled with overlay background.
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                            <button class="btn btn-primary" onclick="this.closest('.modal-overlay').remove()">Confirm</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                document.body.style.overflow = 'hidden';
+                
+                showTestResult('popupTestResult', '✅ Simple overlay modal created and displayed successfully', 'success');
+            } catch (error) {
+                showTestResult('popupTestResult', `❌ Simple popup test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testPopupPositions() {
+            try {
+                // Create different sized modals to test positioning
+                const modalSizes = [
+                    { size: 'modal-sm', width: '400px', title: 'Small Modal' },
+                    { size: 'modal-md', width: '600px', title: 'Medium Modal' },
+                    { size: 'modal-lg', width: '800px', title: 'Large Modal' },
+                    { size: 'modal-xl', width: '1000px', title: 'Extra Large Modal' }
+                ];
+                
+                let results = [];
+                
+                modalSizes.forEach((modalConfig, index) => {
+                    setTimeout(() => {
+                        const modal = document.createElement('div');
+                        modal.className = 'modal-overlay show';
+                        modal.innerHTML = `
+                            <div class="modal ${modalConfig.size}" style="max-width: ${modalConfig.width};">
+                                <div class="modal-header">
+                                    <h2 class="modal-title">${modalConfig.title}</h2>
+                                    <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">&times;</button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>This is a ${modalConfig.size} modal to test positioning and sizing.</p>
+                                    <div class="alert alert-info">
+                                        <strong>Size:</strong> ${modalConfig.width} max-width
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Test Input</label>
+                                        <input type="text" class="form-input" placeholder="Enter test data">
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                                    <button class="btn btn-primary" onclick="this.closest('.modal-overlay').remove()">Confirm</button>
+                                </div>
+                            </div>
+                        `;
+                        
+                        document.body.appendChild(modal);
+                        document.body.style.overflow = 'hidden';
+                        
+                        results.push(modalConfig.size);
+                        
+                        setTimeout(() => {
+                            modal.remove();
+                            document.body.style.overflow = '';
+                        }, 3000);
+                    }, index * 1000);
+                });
+                
+                setTimeout(() => {
+                    showTestResult('popupTestResult', `✅ Modal sizes tested: ${results.join(', ')}`, 'success');
+                }, 4000);
+            } catch (error) {
+                showTestResult('popupTestResult', `❌ Modal positions test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testPopupManager() {
+            try {
+                if (window.popupManager) {
+                    showTestResult('popupTestResult', '✅ Popup manager is available and working', 'success');
+                } else {
+                    showTestResult('popupTestResult', '⚠️ Popup manager is not available', 'warning');
+                }
+            } catch (error) {
+                showTestResult('popupTestResult', `❌ Popup manager test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testComplexFormModal() {
+            try {
+                const modal = document.createElement('div');
+                modal.className = 'modal-overlay show';
+                modal.innerHTML = `
+                    <div class="modal modal-lg">
+                        <div class="modal-header">
+                            <h2 class="modal-title">Complex Form Modal</h2>
+                            <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Company Name</label>
+                                        <input type="text" class="form-input" placeholder="Enter company name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Email Address</label>
+                                        <input type="email" class="form-input" placeholder="Enter email">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Contact Name</label>
+                                        <input type="text" class="form-input" placeholder="Enter contact name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-input" placeholder="Enter phone number">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Plan Type</label>
+                                        <select class="form-input">
+                                            <option>Select Plan</option>
+                                            <option>Starter - $29/month</option>
+                                            <option>Professional - $79/month</option>
+                                            <option>Enterprise - $199/month</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Billing Cycle</label>
+                                        <select class="form-input">
+                                            <option>Monthly</option>
+                                            <option>Annual (Save 20%)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Notes</label>
+                                    <textarea class="form-input" rows="3" placeholder="Enter additional notes"></textarea>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                            <button class="btn btn-primary" onclick="this.closest('.modal-overlay').remove()">Create Customer</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                document.body.style.overflow = 'hidden';
+                
+                showTestResult('popupTestResult', '✅ Complex form modal created successfully', 'success');
+            } catch (error) {
+                showTestResult('popupTestResult', `❌ Complex form modal test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testCustomerDetailsModal() {
+            try {
+                const modal = document.createElement('div');
+                modal.className = 'modal-overlay show';
+                modal.innerHTML = `
+                    <div class="modal modal-xl" style="max-width: 1000px; max-height: 90vh; overflow-y: auto;">
+                        <div class="modal-header">
+                            <h2 class="modal-title">Customer Details - Acme Corporation</h2>
+                            <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="card" style="margin-bottom: 1.5rem;">
+                                <div class="card-header">
+                                    <h3 class="card-title">Customer Information</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Customer ID</label>
+                                            <input type="text" class="form-input" value="CUST-2024-001" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Status</label>
+                                            <select class="form-input">
+                                                <option>Active</option>
+                                                <option>Paused</option>
+                                                <option>Suspended</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Plan</label>
+                                            <select class="form-input">
+                                                <option>Enterprise Pro</option>
+                                                <option>Professional</option>
+                                                <option>Starter</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Monthly Rate</label>
+                                            <input type="text" class="form-input" value="$2,499.00" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">Close</button>
+                            <button class="btn btn-warning" onclick="this.closest('.modal-overlay').remove()">Pause Account</button>
+                            <button class="btn btn-primary" onclick="this.closest('.modal-overlay').remove()">Save Changes</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                document.body.style.overflow = 'hidden';
+                
+                showTestResult('popupTestResult', '✅ Customer details modal created successfully', 'success');
+            } catch (error) {
+                showTestResult('popupTestResult', `❌ Customer details modal test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testMaintenanceModal() {
+            try {
+                const modal = document.createElement('div');
+                modal.className = 'modal-overlay show';
+                modal.innerHTML = `
+                    <div class="modal modal-lg">
+                        <div class="modal-header">
+                            <h2 class="modal-title"><i class="fas fa-edit"></i> Edit Maintenance</h2>
+                            <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-bookmark"></i> Maintenance Title</label>
+                                <input type="text" class="form-input" value="Database Optimization">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-list"></i> Description</label>
+                                <textarea class="form-input" rows="3">Routine database maintenance and optimization</textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label"><i class="fas fa-clock"></i> Start Time</label>
+                                    <input type="text" class="form-input" value="01/20/2024 02:00 AM">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label"><i class="fas fa-clock"></i> End Time</label>
+                                    <input type="text" class="form-input" value="01/20/2024 04:00 AM">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <input type="checkbox" style="margin-right: 0.5rem;">
+                                    <i class="fas fa-power-off"></i> Automatically activate maintenance mode
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <input type="checkbox" checked style="margin-right: 0.5rem;">
+                                    <i class="fas fa-bell"></i> Send notifications to customers
+                                </label>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button class="btn btn-primary" onclick="this.closest('.modal-overlay').remove()">
+                                <i class="fas fa-save"></i> Update Maintenance
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                document.body.style.overflow = 'hidden';
+                
+                showTestResult('popupTestResult', '✅ Maintenance modal created successfully', 'success');
+            } catch (error) {
+                showTestResult('popupTestResult', `❌ Maintenance modal test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testBillingModal() {
+            try {
+                const modal = document.createElement('div');
+                modal.className = 'modal-overlay show';
+                modal.innerHTML = `
+                    <div class="modal modal-lg">
+                        <div class="modal-header">
+                            <h2 class="modal-title">Edit Subscription</h2>
+                            <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label class="form-label">Customer Name</label>
+                                <input type="text" class="form-input" value="Acme Corporation">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Plan</label>
+                                    <select class="form-input">
+                                        <option>Advanced Threat Intelligence</option>
+                                        <option>Basic Monitoring</option>
+                                        <option>Enterprise Security</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Status</label>
+                                    <select class="form-input">
+                                        <option>Active</option>
+                                        <option>Paused</option>
+                                        <option>Suspended</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Billing Cycle</label>
+                                    <select class="form-input">
+                                        <option>Monthly</option>
+                                        <option>Quarterly</option>
+                                        <option>Annual</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Monthly Amount</label>
+                                    <input type="text" class="form-input" value="299">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Start Date</label>
+                                    <input type="text" class="form-input" value="01/01/2024">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">End Date</label>
+                                    <input type="text" class="form-input" value="12/31/2024">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Notes</label>
+                                <textarea class="form-input" rows="3">Enterprise customer with custom requirements</textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+                            <button class="btn btn-primary" onclick="this.closest('.modal-overlay').remove()">Update Subscription</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                document.body.style.overflow = 'hidden';
+                
+                showTestResult('popupTestResult', '✅ Billing modal created successfully', 'success');
+            } catch (error) {
+                showTestResult('popupTestResult', `❌ Billing modal test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Drawer Tests
+        function testLeftDrawer() {
+            try {
+                const drawer = document.getElementById('testLeftDrawer');
+                drawer.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                showTestResult('drawerTestResult', '✅ Left drawer opened successfully', 'success');
+            } catch (error) {
+                showTestResult('drawerTestResult', `❌ Left drawer test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testRightDrawer() {
+            try {
+                const drawer = document.getElementById('testRightDrawer');
+                drawer.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                showTestResult('drawerTestResult', '✅ Right drawer opened successfully', 'success');
+            } catch (error) {
+                showTestResult('drawerTestResult', `❌ Right drawer test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testTopDrawer() {
+            try {
+                const drawer = document.getElementById('testTopDrawer');
+                drawer.classList.add('show');
+                showTestResult('drawerTestResult', '✅ Top drawer opened successfully', 'success');
+            } catch (error) {
+                showTestResult('drawerTestResult', `❌ Top drawer test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testBottomDrawer() {
+            try {
+                const drawer = document.getElementById('testBottomDrawer');
+                drawer.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                showTestResult('drawerTestResult', '✅ Bottom drawer opened successfully', 'success');
+            } catch (error) {
+                showTestResult('drawerTestResult', `❌ Bottom drawer test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // CSS Variable Tests
+        function testCSSVariables() {
+            try {
+                const root = document.documentElement;
+                const computedStyle = getComputedStyle(root);
+                
+                const testVars = [
+                    '--primary-color',
+                    '--background-primary',
+                    '--text-primary',
+                    '--border-light',
+                    '--z-index-modal'
+                ];
+                
+                let results = [];
+                testVars.forEach(varName => {
+                    const value = computedStyle.getPropertyValue(varName).trim();
+                    results.push(`${varName}: ${value || 'not defined'}`);
+                });
+                
+                showTestResult('cssTestResult', `✅ CSS variables: ${results.join(', ')}`, 'success');
+            } catch (error) {
+                showTestResult('cssTestResult', `❌ CSS variables test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testThemeToggle() {
+            try {
+                const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('airgapped-theme', newTheme);
+                
+                showTestResult('cssTestResult', `✅ Theme toggled from ${currentTheme} to ${newTheme}`, 'success');
+            } catch (error) {
+                showTestResult('cssTestResult', `❌ Theme toggle test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testZIndexValues() {
+            try {
+                const computedStyle = getComputedStyle(document.documentElement);
+                const zIndexModal = computedStyle.getPropertyValue('--z-index-modal').trim();
+                const zIndexTooltip = computedStyle.getPropertyValue('--z-index-tooltip').trim();
+                
+                if (zIndexModal && zIndexTooltip) {
+                    showTestResult('cssTestResult', `✅ Z-index values: modal=${zIndexModal}, tooltip=${zIndexTooltip}`, 'success');
+                } else {
+                    showTestResult('cssTestResult', `⚠️ Z-index values missing: modal=${zIndexModal}, tooltip=${zIndexTooltip}`, 'warning');
+                }
+            } catch (error) {
+                showTestResult('cssTestResult', `❌ Z-index test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Integration Tests
+        function testModalWithTheme() {
+            try {
+                const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                // Toggle theme
+                document.documentElement.setAttribute('data-theme', newTheme);
+                
+                // Open modal
+                const modal = document.getElementById('testModal');
+                modal.classList.add('show');
+                
+                showTestResult('integrationTestResult', `✅ Modal with theme toggle working: ${currentTheme} → ${newTheme}`, 'success');
+            } catch (error) {
+                showTestResult('integrationTestResult', `❌ Modal with theme test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testMultipleModals() {
+            try {
+                // Create multiple modals
+                for (let i = 1; i <= 3; i++) {
+                    const modal = document.createElement('div');
+                    modal.className = 'modal-overlay show';
+                    modal.innerHTML = `
+                        <div class="modal modal-sm">
+                            <div class="modal-header">
+                                <h2 class="modal-title">Modal ${i}</h2>
+                                <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <p>This is modal number ${i}</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">Close</button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.body.appendChild(modal);
+                }
+                
+                showTestResult('integrationTestResult', '✅ Multiple modals created successfully', 'success');
+            } catch (error) {
+                showTestResult('integrationTestResult', `❌ Multiple modals test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testModalWithSidebar() {
+            try {
+                const modal = document.getElementById('testModal');
+                modal.classList.add('show');
+                
+                // Check if sidebar is still visible
+                const sidebar = document.querySelector('.sidebar-container');
+                const sidebarStyles = window.getComputedStyle(sidebar);
+                const sidebarDisplay = sidebarStyles.display;
+                
+                if (sidebarDisplay !== 'none') {
+                    showTestResult('integrationTestResult', '✅ Modal with sidebar working: sidebar remains visible', 'success');
+                } else {
+                    showTestResult('integrationTestResult', '⚠️ Modal with sidebar: sidebar hidden', 'warning');
+                }
+            } catch (error) {
+                showTestResult('integrationTestResult', `❌ Modal with sidebar test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testResponsiveModals() {
+            try {
+                const modal = document.getElementById('testModal');
+                const modalContent = modal.querySelector('.modal');
+                
+                // Test responsive behavior
+                const originalWidth = window.innerWidth;
+                
+                // Simulate mobile viewport
+                Object.defineProperty(window, 'innerWidth', {
+                    writable: true,
+                    configurable: true,
+                    value: 400,
+                });
+                
+                // Trigger resize event
+                window.dispatchEvent(new Event('resize'));
+                
+                const styles = window.getComputedStyle(modalContent);
+                const maxWidth = styles.maxWidth;
+                
+                // Restore original width
+                Object.defineProperty(window, 'innerWidth', {
+                    writable: true,
+                    configurable: true,
+                    value: originalWidth,
+                });
+                
+                showTestResult('integrationTestResult', `✅ Responsive modals working: max-width=${maxWidth}`, 'success');
+            } catch (error) {
+                showTestResult('integrationTestResult', `❌ Responsive modals test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Close Functions
+        function closeTestModal() {
+            const modal = document.getElementById('testModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function closeTestLeftDrawer() {
+            const drawer = document.getElementById('testLeftDrawer');
+            drawer.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function closeTestRightDrawer() {
+            const drawer = document.getElementById('testRightDrawer');
+            drawer.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function closeTestTopDrawer() {
+            const drawer = document.getElementById('testTopDrawer');
+            drawer.classList.remove('show');
+        }
+
+        function closeTestBottomDrawer() {
+            const drawer = document.getElementById('testBottomDrawer');
+            drawer.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // Profile modal functions
+        function showProfileModal() {
+            alert('Profile modal would open here');
+        }
+
+        // Close modals/drawers when clicking outside
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close on escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                // Close any open modals
+                document.querySelectorAll('.modal-overlay.show').forEach(modal => {
+                    modal.classList.remove('show');
+                });
+                
+                // Close any open drawers
+                document.querySelectorAll('.drawer.show').forEach(drawer => {
+                    drawer.classList.remove('show');
+                });
+                
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Initialize theme on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIS Control 2 - Software Inventory Management | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    
+    <style>
+        .control-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .control-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .control-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .control-description {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .implementation-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .safeguards-section {
+            margin-bottom: 2rem;
+        }
+        
+        .safeguard-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .safeguard-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .safeguard-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+        
+        .safeguard-status {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: auto;
+        }
+        
+        .safeguard-status.implemented { background: var(--success-color); }
+        .safeguard-status.partial { background: var(--warning-color); }
+        .safeguard-status.not-implemented { background: var(--danger-color); }
+        
+        .safeguard-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .safeguard-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .safeguard-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-safeguard {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-secondary { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        
+        .compliance-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+        
+        .tab-button {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+        
+        .tab-button.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .software-inventory-table {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .table-header {
+            background: var(--background-tertiary);
+            padding: 1rem;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .table-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+        }
+        
+        .table-row:last-child {
+            border-bottom: none;
+        }
+        
+        .software-name {
+            font-weight: 500;
+        }
+        
+        .software-version {
+            color: var(--text-secondary);
+        }
+        
+        .software-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-authorized { background: var(--success-color); color: white; }
+        .status-unauthorized { background: var(--danger-color); color: white; }
+        .status-review { background: var(--warning-color); color: white; }
+        
+        .policy-templates {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .template-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .template-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .template-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .template-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - CIS Control 2</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">CIS CONTROL 2</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="../compliance-dashboard.html" class="nav-link">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../cis-controls.html" class="nav-link">
+                                <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>CIS Controls v8</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="fas fa-laptop-code nav-icon"></i>
+                                <span>Control 2 - Software Inventory</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="../admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../cis-controls.html" class="breadcrumb-link">CIS Controls v8</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Control 2 - Software Inventory</span>
+                    </div>
+                </nav>
+
+                <!-- Control Header -->
+                <div class="control-header">
+                    <div class="control-number">02</div>
+                    <h1 class="control-title">Inventory and Control of Software Assets</h1>
+                    <p class="control-description">Actively manage (inventory, track, and correct) all software (operating systems and applications) on the network so that only authorized software is installed and can execute, and that unauthorized and unmanaged software is found and prevented from installation or execution.</p>
+                    <span class="implementation-badge">Implementation Group 1 (IG1) - Basic Cyber Hygiene</span>
+                </div>
+
+                <!-- Page Actions -->
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('assessmentModal')">
+                        <i class="fas fa-clipboard-check"></i>
+                        Run Assessment
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('addSoftwareModal')">
+                        <i class="fas fa-plus"></i>
+                        Add Software
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('reportModal')">
+                        <i class="fas fa-file-export"></i>
+                        Generate Report
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.href='document-management.html'">
+                        <i class="fas fa-file-alt"></i>
+                        Document Management
+                    </button>
+                </div>
+
+                <!-- Policy Templates Section -->
+                <div class="policy-templates-section" style="background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+                    <h2 style="color: var(--primary-color); margin-bottom: 1rem; display: flex; align-items: center;">
+                        <i class="fas fa-file-alt" style="margin-right: 0.5rem;"></i>
+                        Policy Templates & Documents
+                    </h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Comprehensive policy templates and procedures aligned with CIS Control 2 requirements.</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                        <!-- Software Inventory Policy -->
+                        <div style="background: var(--background-primary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1rem;">
+                            <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                                <i class="fas fa-file-pdf" style="color: var(--danger-color); margin-right: 0.5rem;"></i>
+                                <strong>Software Inventory Policy v1.8</strong>
+                            </div>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">Comprehensive policy template for managing enterprise software inventory</p>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn-safeguard btn-primary" onclick="window.open('policies/software-inventory-policy-v1.8.html', '_blank')">View</button>
+                                <button class="btn-safeguard btn-secondary" onclick="downloadPolicy('software-inventory-policy-v1.8')">Download</button>
+                            </div>
+                            <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-secondary);">
+                                <span style="background: var(--primary-color); color: white; padding: 0.125rem 0.375rem; border-radius: 3px; margin-right: 0.25rem;">2.1</span>
+                                <span style="background: var(--primary-color); color: white; padding: 0.125rem 0.375rem; border-radius: 3px; margin-right: 0.25rem;">2.2</span>
+                                <span style="background: var(--primary-color); color: white; padding: 0.125rem 0.375rem; border-radius: 3px;">2.3</span>
+                            </div>
+                        </div>
+
+                        <!-- Software Discovery Procedures -->
+                        <div style="background: var(--background-primary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1rem;">
+                            <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                                <i class="fas fa-file-word" style="color: var(--info-color); margin-right: 0.5rem;"></i>
+                                <strong>Software Discovery Procedures</strong>
+                            </div>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">Step-by-step procedures for software discovery and inventory management</p>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn-safeguard btn-primary" onclick="window.open('policies/software-discovery-procedures.html', '_blank')">View</button>
+                                <button class="btn-safeguard btn-secondary" onclick="downloadPolicy('software-discovery-procedures')">Download</button>
+                            </div>
+                            <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-secondary);">
+                                <span style="background: var(--primary-color); color: white; padding: 0.125rem 0.375rem; border-radius: 3px; margin-right: 0.25rem;">2.1</span>
+                                <span style="background: var(--primary-color); color: white; padding: 0.125rem 0.375rem; border-radius: 3px;">2.4</span>
+                            </div>
+                        </div>
+
+                        <!-- Unauthorized Software Response -->
+                        <div style="background: var(--background-primary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1rem;">
+                            <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                                <i class="fas fa-file-pdf" style="color: var(--danger-color); margin-right: 0.5rem;"></i>
+                                <strong>Unauthorized Software Response Plan</strong>
+                            </div>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">Response procedures for handling unauthorized software installations</p>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn-safeguard btn-primary" onclick="viewDocument('unauthorized-software-response')">View</button>
+                                <button class="btn-safeguard btn-secondary" onclick="downloadPolicy('unauthorized-software-response')">Download</button>
+                            </div>
+                            <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-secondary);">
+                                <span style="background: var(--primary-color); color: white; padding: 0.125rem 0.375rem; border-radius: 3px; margin-right: 0.25rem;">2.3</span>
+                                <span style="background: var(--primary-color); color: white; padding: 0.125rem 0.375rem; border-radius: 3px;">2.5</span>
+                            </div>
+                        </div>
+
+                        <!-- Software Licensing Management -->
+                        <div style="background: var(--background-primary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1rem;">
+                            <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                                <i class="fas fa-file-pdf" style="color: var(--danger-color); margin-right: 0.5rem;"></i>
+                                <strong>Software Licensing Management Guide</strong>
+                            </div>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">Comprehensive guide for software license management and compliance</p>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn-safeguard btn-primary" onclick="viewDocument('software-licensing-management')">View</button>
+                                <button class="btn-safeguard btn-secondary" onclick="downloadPolicy('software-licensing-management')">Download</button>
+                            </div>
+                            <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-secondary);">
+                                <span style="background: var(--primary-color); color: white; padding: 0.125rem 0.375rem; border-radius: 3px; margin-right: 0.25rem;">2.2</span>
+                                <span style="background: var(--primary-color); color: white; padding: 0.125rem 0.375rem; border-radius: 3px;">2.5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compliance Tabs -->
+                <div class="compliance-tabs">
+                    <button class="tab-button active" onclick="showTab('safeguards')">Safeguards</button>
+                    <button class="tab-button" onclick="showTab('inventory')">Software Inventory</button>
+                    <button class="tab-button" onclick="showTab('documents')">Documents & Policies</button>
+                    <button class="tab-button" onclick="showTab('templates')">Policy Templates</button>
+                </div>
+
+                <!-- Safeguards Tab -->
+                <div id="safeguards" class="tab-content active">
+                    <div class="safeguards-section">
+                        <h2>Safeguards Implementation</h2>
+                        
+                        <!-- Safeguard 2.1 -->
+                        <div class="safeguard-card">
+                            <div class="safeguard-header">
+                                <div class="safeguard-number">2.1</div>
+                                <div class="safeguard-status implemented"></div>
+                            </div>
+                            <h3 class="safeguard-title">Establish and Maintain a Software Inventory</h3>
+                            <p class="safeguard-description">Establish and maintain a detailed inventory of all licensed software installed on enterprise assets. The software inventory must document the title, publisher, initial install/use date, and business purpose for each entry.</p>
+                            <div class="safeguard-actions">
+                                <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('2.1')">View Details</button>
+                                <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('2.1')">Assess</button>
+                                <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('2.1')">Evidence</button>
+                            </div>
+                        </div>
+
+                        <!-- Safeguard 2.2 -->
+                        <div class="safeguard-card">
+                            <div class="safeguard-header">
+                                <div class="safeguard-number">2.2</div>
+                                <div class="safeguard-status implemented"></div>
+                            </div>
+                            <h3 class="safeguard-title">Ensure Authorized Software is Currently Supported</h3>
+                            <p class="safeguard-description">Ensure that only currently supported software is designated as authorized in the software inventory for enterprise assets. If software is unsupported, yet necessary for the fulfillment of the enterprise's mission, document an exception detailing mitigating controls and residual risk acceptance.</p>
+                            <div class="safeguard-actions">
+                                <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('2.2')">View Details</button>
+                                <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('2.2')">Assess</button>
+                                <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('2.2')">Evidence</button>
+                            </div>
+                        </div>
+
+                        <!-- Safeguard 2.3 -->
+                        <div class="safeguard-card">
+                            <div class="safeguard-header">
+                                <div class="safeguard-number">2.3</div>
+                                <div class="safeguard-status implemented"></div>
+                            </div>
+                            <h3 class="safeguard-title">Address Unauthorized Software</h3>
+                            <p class="safeguard-description">Ensure that unauthorized software is either removed from use on enterprise assets or receives a documented exception. Review monthly, or more frequently.</p>
+                            <div class="safeguard-actions">
+                                <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('2.3')">View Details</button>
+                                <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('2.3')">Assess</button>
+                                <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('2.3')">Evidence</button>
+                            </div>
+                        </div>
+
+                        <!-- Safeguard 2.4 -->
+                        <div class="safeguard-card">
+                            <div class="safeguard-header">
+                                <div class="safeguard-number">2.4</div>
+                                <div class="safeguard-status partial"></div>
+                            </div>
+                            <h3 class="safeguard-title">Utilize Automated Software Inventory Tools</h3>
+                            <p class="safeguard-description">Utilize software inventory tools, when possible, throughout the enterprise to automate the discovery and documentation of installed software.</p>
+                            <div class="safeguard-actions">
+                                <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('2.4')">View Details</button>
+                                <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('2.4')">Assess</button>
+                                <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('2.4')">Evidence</button>
+                            </div>
+                        </div>
+
+                        <!-- Safeguard 2.5 -->
+                        <div class="safeguard-card">
+                            <div class="safeguard-header">
+                                <div class="safeguard-number">2.5</div>
+                                <div class="safeguard-status implemented"></div>
+                            </div>
+                            <h3 class="safeguard-title">Allowlist Authorized Software</h3>
+                            <p class="safeguard-description">Use technical controls, such as application allowlisting, to ensure that only authorized software can execute or be accessed. Reassess bi-annually, or more frequently.</p>
+                            <div class="safeguard-actions">
+                                <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('2.5')">View Details</button>
+                                <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('2.5')">Assess</button>
+                                <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('2.5')">Evidence</button>
+                            </div>
+                        </div>
+
+                        <!-- Safeguard 2.6 -->
+                        <div class="safeguard-card">
+                            <div class="safeguard-header">
+                                <div class="safeguard-number">2.6</div>
+                                <div class="safeguard-status partial"></div>
+                            </div>
+                            <h3 class="safeguard-title">Allowlist Authorized Libraries</h3>
+                            <p class="safeguard-description">Use technical controls to ensure that only authorized software libraries, such as specific .dll, .ocx, and .so files, are allowed to load into a system process. Block unauthorized libraries from loading into a system process.</p>
+                            <div class="safeguard-actions">
+                                <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('2.6')">View Details</button>
+                                <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('2.6')">Assess</button>
+                                <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('2.6')">Evidence</button>
+                            </div>
+                        </div>
+
+                        <!-- Safeguard 2.7 -->
+                        <div class="safeguard-card">
+                            <div class="safeguard-header">
+                                <div class="safeguard-number">2.7</div>
+                                <div class="safeguard-status not-implemented"></div>
+                            </div>
+                            <h3 class="safeguard-title">Allowlist Authorized Scripts</h3>
+                            <p class="safeguard-description">Use technical controls, such as digital signatures and version control, to ensure that only authorized scripts, such as specific .ps1 and .py files, are allowed to execute. Block unauthorized scripts from executing.</p>
+                            <div class="safeguard-actions">
+                                <button class="btn-safeguard btn-primary" onclick="viewSafeguardDetails('2.7')">View Details</button>
+                                <button class="btn-safeguard btn-secondary" onclick="runSafeguardAssessment('2.7')">Assess</button>
+                                <button class="btn-safeguard btn-secondary" onclick="viewSafeguardEvidence('2.7')">Evidence</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Software Inventory Tab -->
+                <div id="inventory" class="tab-content">
+                    <h2>Software Inventory</h2>
+                    <div class="software-inventory-table">
+                        <div class="table-header">
+                            <div class="table-row">
+                                <div>Software Name</div>
+                                <div>Version</div>
+                                <div>Publisher</div>
+                                <div>Status</div>
+                                <div>Actions</div>
+                            </div>
+                        </div>
+                        <div class="table-row">
+                            <div>
+                                <div class="software-name">Microsoft Office 365</div>
+                                <div class="software-version">Version 16.0.14326.20404</div>
+                            </div>
+                            <div>16.0.14326.20404</div>
+                            <div>Microsoft Corporation</div>
+                            <div><span class="software-status status-authorized">Authorized</span></div>
+                            <div>
+                                <button class="btn-safeguard btn-secondary" onclick="editSoftware('office365')">Edit</button>
+                            </div>
+                        </div>
+                        <div class="table-row">
+                            <div>
+                                <div class="software-name">Adobe Acrobat Reader</div>
+                                <div class="software-version">Version 2023.001.20134</div>
+                            </div>
+                            <div>2023.001.20134</div>
+                            <div>Adobe Inc.</div>
+                            <div><span class="software-status status-authorized">Authorized</span></div>
+                            <div>
+                                <button class="btn-safeguard btn-secondary" onclick="editSoftware('acrobat')">Edit</button>
+                            </div>
+                        </div>
+                        <div class="table-row">
+                            <div>
+                                <div class="software-name">Google Chrome</div>
+                                <div class="software-version">Version 118.0.5993.88</div>
+                            </div>
+                            <div>118.0.5993.88</div>
+                            <div>Google LLC</div>
+                            <div><span class="software-status status-authorized">Authorized</span></div>
+                            <div>
+                                <button class="btn-safeguard btn-secondary" onclick="editSoftware('chrome')">Edit</button>
+                            </div>
+                        </div>
+                        <div class="table-row">
+                            <div>
+                                <div class="software-name">WinRAR</div>
+                                <div class="software-version">Version 6.11</div>
+                            </div>
+                            <div>6.11</div>
+                            <div>RARLAB</div>
+                            <div><span class="software-status status-review">Under Review</span></div>
+                            <div>
+                                <button class="btn-safeguard btn-secondary" onclick="editSoftware('winrar')">Edit</button>
+                            </div>
+                        </div>
+                        <div class="table-row">
+                            <div>
+                                <div class="software-name">CCleaner</div>
+                                <div class="software-version">Version 6.08</div>
+                            </div>
+                            <div>6.08</div>
+                            <div>Piriform Software</div>
+                            <div><span class="software-status status-unauthorized">Unauthorized</span></div>
+                            <div>
+                                <button class="btn-safeguard btn-secondary" onclick="editSoftware('ccleaner')">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documents Tab -->
+                <div id="documents" class="tab-content">
+                    <h2>Document Management</h2>
+                    <div class="document-tree">
+                        <h3>Policy Document Structure</h3>
+                        <div class="folder-item">
+                            <i class="fas fa-folder folder-icon"></i>
+                            <span class="folder-name">CIS Control 2 - Software Inventory</span>
+                            <div class="folder-actions">
+                                <button class="btn-safeguard btn-secondary" onclick="uploadDocument('folder')">Upload</button>
+                            </div>
+                        </div>
+                        <div style="margin-left: 2rem;">
+                            <div class="folder-item">
+                                <i class="fas fa-file-alt folder-icon"></i>
+                                <span class="folder-name">Software Inventory Policy v1.3.pdf</span>
+                                <div class="folder-actions">
+                                    <button class="btn-safeguard btn-secondary" onclick="viewDocument('policy')">View</button>
+                                    <button class="btn-safeguard btn-secondary" onclick="downloadDocument('policy')">Download</button>
+                                </div>
+                            </div>
+                            <div class="folder-item">
+                                <i class="fas fa-file-alt folder-icon"></i>
+                                <span class="folder-name">Software Allowlisting Procedures.docx</span>
+                                <div class="folder-actions">
+                                    <button class="btn-safeguard btn-secondary" onclick="viewDocument('procedures')">View</button>
+                                    <button class="btn-safeguard btn-secondary" onclick="downloadDocument('procedures')">Download</button>
+                                </div>
+                            </div>
+                            <div class="folder-item">
+                                <i class="fas fa-file-alt folder-icon"></i>
+                                <span class="folder-name">Unauthorized Software Response Plan.pdf</span>
+                                <div class="folder-actions">
+                                    <button class="btn-safeguard btn-secondary" onclick="viewDocument('response')">View</button>
+                                    <button class="btn-safeguard btn-secondary" onclick="downloadDocument('response')">Download</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Templates Tab -->
+                <div id="templates" class="tab-content">
+                    <h2>Policy Templates</h2>
+                    <div class="policy-templates">
+                        <div class="template-card">
+                            <div class="template-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <h3 class="template-title">Software Inventory Policy</h3>
+                            <p class="template-description">Comprehensive policy template for managing software inventory and licensing</p>
+                            <button class="btn-safeguard btn-primary" onclick="downloadTemplate('software-policy')">Download Template</button>
+                        </div>
+                        <div class="template-card">
+                            <div class="template-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="template-title">Software Allowlisting Guide</h3>
+                            <p class="template-description">Technical guide for implementing software allowlisting controls</p>
+                            <button class="btn-safeguard btn-primary" onclick="downloadTemplate('allowlisting-guide')">Download Template</button>
+                        </div>
+                        <div class="template-card">
+                            <div class="template-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h3 class="template-title">Unauthorized Software Response</h3>
+                            <p class="template-description">Response procedures for handling unauthorized software installations</p>
+                            <button class="btn-safeguard btn-primary" onclick="downloadTemplate('unauthorized-response')">Download Template</button>
+                        </div>
+                        <div class="template-card">
+                            <div class="template-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h3 class="template-title">Software Discovery Tools</h3>
+                            <p class="template-description">Configuration guide for automated software discovery tools</p>
+                            <button class="btn-safeguard btn-primary" onclick="downloadTemplate('discovery-tools')">Download Template</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assessment Modal -->
+    <div class="modal-overlay" id="assessmentModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 class="modal-title">CIS Control 2 Assessment</h2>
+                <button class="modal-close" onclick="closeModal('assessmentModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="assessmentForm">
+                    <div class="form-group">
+                        <label for="assessmentType">Assessment Type</label>
+                        <select id="assessmentType" class="form-control" required>
+                            <option value="">Select Type...</option>
+                            <option value="self">Self-Assessment</option>
+                            <option value="automated">Automated Assessment</option>
+                            <option value="third-party">Third-Party Assessment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assessmentScope">Assessment Scope</label>
+                        <select id="assessmentScope" class="form-control" required>
+                            <option value="">Select Scope...</option>
+                            <option value="all">All Safeguards</option>
+                            <option value="2.1">Safeguard 2.1 - Software Inventory</option>
+                            <option value="2.2">Safeguard 2.2 - Supported Software</option>
+                            <option value="2.3">Safeguard 2.3 - Unauthorized Software</option>
+                            <option value="2.4">Safeguard 2.4 - Automated Tools</option>
+                            <option value="2.5">Safeguard 2.5 - Software Allowlisting</option>
+                            <option value="2.6">Safeguard 2.6 - Library Allowlisting</option>
+                            <option value="2.7">Safeguard 2.7 - Script Allowlisting</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('assessmentModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="runAssessment()">Run Assessment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Software Modal -->
+    <div class="modal-overlay" id="addSoftwareModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 class="modal-title">Add Software to Inventory</h2>
+                <button class="modal-close" onclick="closeModal('addSoftwareModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addSoftwareForm">
+                    <div class="form-group">
+                        <label for="softwareName">Software Name</label>
+                        <input type="text" id="softwareName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="softwareVersion">Version</label>
+                        <input type="text" id="softwareVersion" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="softwarePublisher">Publisher</label>
+                        <input type="text" id="softwarePublisher" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="softwareStatus">Status</label>
+                        <select id="softwareStatus" class="form-control" required>
+                            <option value="authorized">Authorized</option>
+                            <option value="review">Under Review</option>
+                            <option value="unauthorized">Unauthorized</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="businessPurpose">Business Purpose</label>
+                        <textarea id="businessPurpose" class="form-control" rows="3" placeholder="Describe the business purpose for this software..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('addSoftwareModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="addSoftware()">Add Software</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 class="modal-title">Generate Software Inventory Report</h2>
+                <button class="modal-close" onclick="closeModal('reportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="reportForm">
+                    <div class="form-group">
+                        <label for="reportFormat">Report Format</label>
+                        <select id="reportFormat" class="form-control" required>
+                            <option value="pdf">PDF Document</option>
+                            <option value="excel">Excel Spreadsheet</option>
+                            <option value="json">JSON Data</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                            Include unauthorized software
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                            Include compliance status
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('reportModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Tab System
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => button.classList.remove('active'));
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Modal System
+        let currentModal = null;
+
+        function openModal(modalId) {
+            if (currentModal) {
+                closeModal();
+            }
+            
+            const modal = document.getElementById(modalId);
+            if (!modal) {
+                console.error('Modal not found:', modalId);
+                return;
+            }
+            
+            modal.classList.add('show');
+            currentModal = modalId;
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal(modalId = null) {
+            const modal = modalId ? document.getElementById(modalId) : document.querySelector('.modal-overlay.show');
+            
+            if (modal) {
+                modal.classList.remove('show');
+            }
+            
+            currentModal = null;
+            document.body.classList.remove('modal-open');
+        }
+
+        // ESC key to close
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && currentModal) {
+                closeModal();
+            }
+        });
+
+        // Click outside to close
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal();
+            }
+        });
+
+        // Safeguard Functions
+        function viewSafeguardDetails(safeguardId) {
+            showNotification(`Opening details for Safeguard ${safeguardId}`, 'info');
+        }
+
+        function runSafeguardAssessment(safeguardId) {
+            showNotification(`Running assessment for Safeguard ${safeguardId}`, 'info');
+        }
+
+        function viewSafeguardEvidence(safeguardId) {
+            showNotification(`Viewing evidence for Safeguard ${safeguardId}`, 'info');
+        }
+
+        function downloadPolicy(policyId) {
+            showNotification(`Downloading ${policyId} as PDF...`, 'success');
+            // In a real implementation, this would generate and download a PDF
+        }
+
+        function viewDocument(documentId) {
+            showNotification(`Opening document viewer for: ${documentId}`, 'info');
+            // In a real implementation, this would open a document viewer
+        }
+
+        // Software Functions
+        function editSoftware(softwareId) {
+            showNotification(`Editing software: ${softwareId}`, 'info');
+        }
+
+        function addSoftware() {
+            const form = document.getElementById('addSoftwareForm');
+            const formData = new FormData(form);
+            
+            const name = formData.get('softwareName');
+            const version = formData.get('softwareVersion');
+            const publisher = formData.get('softwarePublisher');
+            const status = formData.get('softwareStatus');
+            
+            if (!name || !version || !publisher || !status) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            showNotification('Software added to inventory successfully', 'success');
+            closeModal('addSoftwareModal');
+        }
+
+        // Assessment Functions
+        function runAssessment() {
+            const form = document.getElementById('assessmentForm');
+            const formData = new FormData(form);
+            
+            const type = formData.get('assessmentType');
+            const scope = formData.get('assessmentScope');
+            
+            if (!type || !scope) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            showNotification('CIS Control 2 assessment started successfully', 'success');
+            closeModal('assessmentModal');
+        }
+
+        // Document Functions
+        function uploadDocument(type = null) {
+            if (type === 'folder') {
+                showNotification('Document upload initiated', 'info');
+                return;
+            }
+        }
+
+        function viewDocument(docType) {
+            showNotification(`Opening ${docType} document`, 'info');
+        }
+
+        function downloadDocument(docType) {
+            showNotification(`Downloading ${docType} document`, 'info');
+        }
+
+        // Template Functions
+        function downloadTemplate(templateType) {
+            showNotification(`Downloading ${templateType} template`, 'info');
+        }
+
+        // Report Functions
+        function generateReport() {
+            const form = document.getElementById('reportForm');
+            const formData = new FormData(form);
+            
+            const format = formData.get('reportFormat');
+            
+            if (!format) {
+                showNotification('Please select a report format', 'error');
+                return;
+            }
+            
+            // Simulate report generation
+            const reportData = {
+                type: 'CIS Control 2 Report',
+                format: format,
+                generatedDate: new Date().toISOString(),
+                control: 'Control 2 - Software Inventory',
+                safeguards: 7,
+                implemented: 5,
+                compliance: '71%'
+            };
+            
+            // Simulate file download
+            const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `cis-control-2-report-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('CIS Control 2 report generated successfully', 'success');
+            closeModal('reportModal');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>

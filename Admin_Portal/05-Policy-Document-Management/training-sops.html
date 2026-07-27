@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training SOPs - Compliance Framework</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Training SOPs</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <script src="../theme.js"></script>
+
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <div class="logo-text">
+                            <div class="logo-title">Air-Gapped AI</div>
+                            <div class="logo-subtitle">ADMIN PORTAL</div>
+                        </div>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../01-Main-Navigation/admin-portal.html" class="nav-link"><i class="fas fa-tachometer-alt nav-icon"></i><span>Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/alerts.html" class="nav-link"><i class="fas fa-bell nav-icon"></i><span>Alerts & Notifications</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/system-health.html" class="nav-link"><i class="fas fa-heartbeat nav-icon"></i><span>System Health</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Policy & Document Management</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/policy-management.html" class="nav-link"><i class="fas fa-file-alt nav-icon"></i><span>Policy Management</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/hr-policies.html" class="nav-link"><i class="fas fa-user-tie nav-icon"></i><span>HR Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/it-policies.html" class="nav-link"><i class="fas fa-laptop nav-icon"></i><span>IT Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/employment-policies.html" class="nav-link"><i class="fas fa-briefcase nav-icon"></i><span>Employment Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/lending-policies.html" class="nav-link"><i class="fas fa-hand-holding-usd nav-icon"></i><span>Lending Policies</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/sop-management.html" class="nav-link"><i class="fas fa-clipboard-list nav-icon"></i><span>SOP Management</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/training-sops.html" class="nav-link active"><i class="fas fa-graduation-cap nav-icon"></i><span>Training & SOPs</span></a></li>
+                            <li class="nav-item"><a href="../05-Policy-Document-Management/security-governance.html" class="nav-link"><i class="fas fa-shield-alt nav-icon"></i><span>Security Governance</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../../index.html" class="nav-link"><i class="fas fa-external-link-alt nav-icon"></i><span>Exit Admin</span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+        <script src="../expandable-sidebar.js"></script>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="admin-portal.html">Dashboard</a>
+                <span>/</span>
+                <a href="compliance-dashboard.html">Compliance</a>
+                <span>/</span>
+                <span>Training SOPs</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Training SOPs</h2>
+                    <p>Training Standard Operating Procedures and Training Policies Management</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('newTrainingSOPModal')">
+                        <i class="fas fa-plus"></i> New Training SOP
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateTrainingReport()">
+                        <i class="fas fa-file-pdf"></i> Training Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Training Overview -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>45</h3>
+                        <p>Training SOPs</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>234</h3>
+                        <p>Employees Trained</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>94.2%</h3>
+                        <p>Completion Rate</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>12</h3>
+                        <p>Upcoming Sessions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Categories -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Training Categories</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('trainingCategoryManagementModal')">
+                            <i class="fas fa-cog"></i> Manage Categories
+                        </button>
+                    </div>
+                </div>
+                <div class="training-categories">
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Security Awareness Training</h4>
+                                <p>Comprehensive security awareness training for all employees</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">12</span>
+                                <span class="label">SOPs</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-20</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Completion Rate:</span>
+                                <span class="value status-compliant">96.8%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Session:</span>
+                                <span class="value">2024-04-15</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewTrainingCategorySOPs('security-awareness')">View SOPs</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageTrainingCategory('security-awareness')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Compliance Training</h4>
+                                <p>Training on regulatory compliance and policy adherence</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">15</span>
+                                <span class="label">SOPs</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-18</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Completion Rate:</span>
+                                <span class="value status-compliant">93.5%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Session:</span>
+                                <span class="value">2024-04-12</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewTrainingCategorySOPs('compliance')">View SOPs</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageTrainingCategory('compliance')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Technical Training</h4>
+                                <p>Technical skills training for IT and system operations</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">10</span>
+                                <span class="label">SOPs</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-22</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Completion Rate:</span>
+                                <span class="value status-compliant">91.2%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Session:</span>
+                                <span class="value">2024-04-18</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewTrainingCategorySOPs('technical')">View SOPs</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageTrainingCategory('technical')">Manage</button>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-users-cog"></i>
+                            </div>
+                            <div class="category-info">
+                                <h4>Role-Specific Training</h4>
+                                <p>Training tailored to specific job roles and responsibilities</p>
+                            </div>
+                            <div class="category-stats">
+                                <span class="count">8</span>
+                                <span class="label">SOPs</span>
+                            </div>
+                        </div>
+                        <div class="category-details">
+                            <div class="detail-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">2024-03-25</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Completion Rate:</span>
+                                <span class="value status-compliant">95.7%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Next Session:</span>
+                                <span class="value">2024-04-20</span>
+                            </div>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewTrainingCategorySOPs('role-specific')">View SOPs</button>
+                            <button class="btn btn-sm btn-secondary" onclick="manageTrainingCategory('role-specific')">Manage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Sessions -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Upcoming Training Sessions</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('trainingSessionManagementModal')">
+                            <i class="fas fa-calendar-plus"></i> Schedule Session
+                        </button>
+                    </div>
+                </div>
+                <div class="training-sessions-list">
+                    <div class="session-card">
+                        <div class="session-header">
+                            <div class="session-info">
+                                <h4>Security Awareness Training</h4>
+                                <p>Comprehensive security awareness training for all employees</p>
+                            </div>
+                            <div class="session-date">
+                                <span class="date">2024-04-15</span>
+                                <span class="time">09:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="session-details">
+                            <div class="detail-item">
+                                <span class="label">Instructor:</span>
+                                <span class="value">Security Training Team</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Duration:</span>
+                                <span class="value">2 hours</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Participants:</span>
+                                <span class="value">45 employees</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Location:</span>
+                                <span class="value">Training Room A</span>
+                            </div>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewTrainingSession('session-001')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editTrainingSession('session-001')">Edit</button>
+                            <button class="btn btn-sm btn-warning" onclick="cancelTrainingSession('session-001')">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div class="session-card">
+                        <div class="session-header">
+                            <div class="session-info">
+                                <h4>Compliance Training</h4>
+                                <p>Training on regulatory compliance and policy adherence</p>
+                            </div>
+                            <div class="session-date">
+                                <span class="date">2024-04-12</span>
+                                <span class="time">10:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="session-details">
+                            <div class="detail-item">
+                                <span class="label">Instructor:</span>
+                                <span class="value">Compliance Officer</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Duration:</span>
+                                <span class="value">1.5 hours</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Participants:</span>
+                                <span class="value">32 employees</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Location:</span>
+                                <span class="value">Conference Room B</span>
+                            </div>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewTrainingSession('session-002')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editTrainingSession('session-002')">Edit</button>
+                            <button class="btn btn-sm btn-warning" onclick="cancelTrainingSession('session-002')">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div class="session-card">
+                        <div class="session-header">
+                            <div class="session-info">
+                                <h4>Technical Training</h4>
+                                <p>Technical skills training for IT and system operations</p>
+                            </div>
+                            <div class="session-date">
+                                <span class="date">2024-04-18</span>
+                                <span class="time">02:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="session-details">
+                            <div class="detail-item">
+                                <span class="label">Instructor:</span>
+                                <span class="value">IT Training Team</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Duration:</span>
+                                <span class="value">3 hours</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Participants:</span>
+                                <span class="value">18 employees</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Location:</span>
+                                <span class="value">IT Lab</span>
+                            </div>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewTrainingSession('session-003')">View Details</button>
+                            <button class="btn btn-sm btn-secondary" onclick="editTrainingSession('session-003')">Edit</button>
+                            <button class="btn btn-sm btn-warning" onclick="cancelTrainingSession('session-003')">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Records -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Training Records</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline" onclick="openModal('trainingRecordsModal')">
+                            <i class="fas fa-database"></i> Manage Records
+                        </button>
+                    </div>
+                </div>
+                <div class="training-records-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Training Type</th>
+                                <th>Completion Date</th>
+                                <th>Score</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <span class="employee-name">John Smith</span>
+                                        <span class="employee-id">EMP-001</span>
+                                    </div>
+                                </td>
+                                <td>Security Awareness</td>
+                                <td>2024-03-15</td>
+                                <td>95%</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewTrainingRecord('record-001')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="editTrainingRecord('record-001')">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <span class="employee-name">Sarah Johnson</span>
+                                        <span class="employee-id">EMP-002</span>
+                                    </div>
+                                </td>
+                                <td>Compliance Training</td>
+                                <td>2024-03-18</td>
+                                <td>88%</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewTrainingRecord('record-002')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="editTrainingRecord('record-002')">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <span class="employee-name">Mike Davis</span>
+                                        <span class="employee-id">EMP-003</span>
+                                    </div>
+                                </td>
+                                <td>Technical Training</td>
+                                <td>2024-03-20</td>
+                                <td>92%</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewTrainingRecord('record-003')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="editTrainingRecord('record-003')">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <span class="employee-name">Lisa Wilson</span>
+                                        <span class="employee-id">EMP-004</span>
+                                    </div>
+                                </td>
+                                <td>Role-Specific Training</td>
+                                <td>2024-03-22</td>
+                                <td>87%</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="viewTrainingRecord('record-004')">View</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="editTrainingRecord('record-004')">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="newTrainingSOPModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Training SOP</h3>
+                <button class="close" onclick="closeModal('newTrainingSOPModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newTrainingSOPForm">
+                    <div class="form-group">
+                        <label for="trainingSOPName">SOP Name</label>
+                        <input type="text" id="trainingSOPName" placeholder="Enter SOP name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingSOPCategory">Category</label>
+                        <select id="trainingSOPCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="security-awareness">Security Awareness</option>
+                            <option value="compliance">Compliance</option>
+                            <option value="technical">Technical</option>
+                            <option value="role-specific">Role-Specific</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingSOPDescription">Description</label>
+                        <textarea id="trainingSOPDescription" placeholder="Enter SOP description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingSOPContent">SOP Content</label>
+                        <textarea id="trainingSOPContent" placeholder="Enter SOP content" rows="5"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingDuration">Duration (hours)</label>
+                        <input type="number" id="trainingDuration" placeholder="Enter duration" min="0.5" step="0.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingInstructor">Instructor</label>
+                        <select id="trainingInstructor" required>
+                            <option value="">Select Instructor</option>
+                            <option value="security-team">Security Training Team</option>
+                            <option value="compliance-officer">Compliance Officer</option>
+                            <option value="it-team">IT Training Team</option>
+                            <option value="hr-team">HR Training Team</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newTrainingSOPModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createTrainingSOP()">Create SOP</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="trainingCategoryManagementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Training Categories</h3>
+                <button class="close" onclick="closeModal('trainingCategoryManagementModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="training-category-management">
+                    <div class="category-list">
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Security Awareness Training</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editTrainingCategory('security-awareness')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewTrainingCategoryStats('security-awareness')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>SOPs: 12</span>
+                                <span>Completion: 96.8%</span>
+                                <span>Last Updated: 2024-03-20</span>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <h4>Compliance Training</h4>
+                                <div class="category-actions">
+                                    <button class="btn btn-sm btn-primary" onclick="editTrainingCategory('compliance')">Edit</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="viewTrainingCategoryStats('compliance')">Stats</button>
+                                </div>
+                            </div>
+                            <div class="category-meta">
+                                <span>SOPs: 15</span>
+                                <span>Completion: 93.5%</span>
+                                <span>Last Updated: 2024-03-18</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('trainingCategoryManagementModal')">Close</button>
+                <button class="btn btn-primary" onclick="createNewTrainingCategory()">Create New Category</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-portal-scripts.js"></script>
+    <script>
+        // Training SOPs specific functions
+        function viewTrainingCategorySOPs(categoryId) {
+            const categoryData = {
+                'security-awareness': {
+                    name: "Security Awareness Training",
+                    count: 12,
+                    description: "Comprehensive security awareness training for all employees"
+                },
+                'compliance': {
+                    name: "Compliance Training",
+                    count: 15,
+                    description: "Training on regulatory compliance and policy adherence"
+                },
+                'technical': {
+                    name: "Technical Training",
+                    count: 10,
+                    description: "Technical skills training for IT and system operations"
+                },
+                'role-specific': {
+                    name: "Role-Specific Training",
+                    count: 8,
+                    description: "Training tailored to specific job roles and responsibilities"
+                }
+            };
+
+            const category = categoryData[categoryId];
+            if (category) {
+                alert(`Category: ${category.name}\n\nDescription: ${category.description}\n\nTotal SOPs: ${category.count}\n\nThis would open a detailed view of all training SOPs in this category.`);
+            }
+        }
+
+        function manageTrainingCategory(categoryId) {
+            alert(`Managing training category ${categoryId} - This would open the category management interface.`);
+        }
+
+        function viewTrainingSession(sessionId) {
+            alert(`Viewing training session ${sessionId} - This would show detailed session information including participants, materials, and requirements.`);
+        }
+
+        function editTrainingSession(sessionId) {
+            alert(`Editing training session ${sessionId} - This would open the session editor interface.`);
+        }
+
+        function cancelTrainingSession(sessionId) {
+            alert(`Cancelling training session ${sessionId} - This would open the cancellation confirmation dialog.`);
+        }
+
+        function viewTrainingRecord(recordId) {
+            alert(`Viewing training record ${recordId} - This would show detailed training completion information including scores, certificates, and compliance status.`);
+        }
+
+        function editTrainingRecord(recordId) {
+            alert(`Editing training record ${recordId} - This would open the record editor interface.`);
+        }
+
+        function createTrainingSOP() {
+            const form = document.getElementById('newTrainingSOPForm');
+            const formData = new FormData(form);
+            
+            alert('Training SOP created successfully!');
+            closeModal('newTrainingSOPModal');
+            form.reset();
+        }
+
+        function generateTrainingReport() {
+            alert('Generating training report... This would create a comprehensive PDF report of training completion rates, compliance status, and performance metrics.');
+        }
+
+        function editTrainingCategory(categoryId) {
+            alert(`Editing training category ${categoryId} - This would open the category configuration interface.`);
+        }
+
+        function viewTrainingCategoryStats(categoryId) {
+            alert(`Viewing statistics for training category ${categoryId} - This would show detailed analytics including completion rates, performance trends, and compliance metrics.`);
+        }
+
+        function createNewTrainingCategory() {
+            alert('Creating new training category... This would open the category creation wizard.');
+        }
+    </script>
+</body>
+</html>
+
+
+

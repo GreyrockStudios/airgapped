@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINTRAC 24-Hour Rule | Air-Gapped AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin-portal-styles.css">
+    <style>
+        .rule-header { background: linear-gradient(135deg, var(--primary-color), var(--accent-primary)); color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; }
+        .rule-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .rule-subtitle { font-size: 1.25rem; color: rgba(255,255,255,0.95); margin-bottom: 1rem; line-height: 1.5; }
+        .rule-badge { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.875rem; font-weight: 600; }
+        .rule-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .stat-label { color: var(--text-secondary); font-size: 0.875rem; }
+        .rule-tabs { display: flex; background: var(--background-secondary); border-radius: 8px; padding: 0.25rem; margin-bottom: 2rem; border: 1px solid var(--border-color); }
+        .tab-button { flex: 1; padding: 0.75rem 1rem; background: transparent; border: none; color: var(--text-secondary); font-weight: 500; border-radius: 6px; cursor: pointer; transition: all 0.2s ease; }
+        .tab-button.active { background: var(--primary-color); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .rule-card { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .rule-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .rule-header-card { display: flex; align-items: center; margin-bottom: 1rem; }
+        .rule-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-right: 1rem; }
+        .rule-title-card { font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem; }
+        .rule-subtitle-card { color: var(--text-secondary); font-size: 0.875rem; }
+        .rule-description { color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem; }
+        .rule-features { list-style: none; padding: 0; margin-bottom: 1.5rem; }
+        .rule-features li { padding: 0.25rem 0; color: var(--text-secondary); font-size: 0.875rem; display: flex; align-items: center; }
+        .rule-features li:before { content: "✓"; color: var(--success-color); font-weight: 600; margin-right: 0.5rem; }
+        .rule-actions { display: flex; gap: 0.5rem; }
+        .btn-rule { flex: 1; padding: 0.75rem 1rem; border-radius: 6px; font-weight: 500; text-decoration: none; text-align: center; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: var(--accent-primary); }
+        .btn-secondary { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { background: var(--background-primary); }
+        .rule-list { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+        .rule-item { display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border-color); transition: all 0.2s ease; }
+        .rule-item:hover { background: var(--background-primary); }
+        .rule-item:last-child { border-bottom: none; }
+        .rule-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; margin-right: 1rem; }
+        .rule-info { flex: 1; }
+        .rule-name { font-weight: 600; margin-bottom: 0.25rem; }
+        .rule-details { font-size: 0.875rem; color: var(--text-secondary); }
+        .rule-status { padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 1rem; }
+        .status-compliant { background: var(--success-color); color: white; }
+        .status-warning { background: var(--warning-color); color: white; }
+        .status-violation { background: var(--danger-color); color: white; }
+        .status-pending { background: var(--info-color); color: white; }
+        .rule-actions-list { display: flex; gap: 0.5rem; }
+        .btn-rule-action { padding: 0.5rem 1rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-view { background: var(--info-color); color: white; }
+        .btn-edit { background: var(--warning-color); color: white; }
+        .btn-submit { background: var(--success-color); color: white; }
+        .risk-indicator { position: absolute; top: 1rem; right: 1rem; width: 12px; height: 12px; border-radius: 50%; }
+        .risk-low { background: var(--success-color); }
+        .risk-medium { background: var(--warning-color); }
+        .risk-high { background: var(--danger-color); }
+        .rule-form { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 2rem; margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary); }
+        .form-input { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; }
+        .form-input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.1); }
+        .form-select { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; }
+        .form-textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--background-primary); color: var(--text-primary); font-size: 1rem; min-height: 100px; resize: vertical; }
+        .form-actions { display: flex; gap: 1rem; justify-content: flex-end; }
+        .btn-form { padding: 0.75rem 2rem; border-radius: 6px; font-weight: 500; text-decoration: none; transition: all 0.2s ease; border: none; cursor: pointer; }
+        .btn-submit { background: var(--primary-color); color: white; }
+        .btn-cancel { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .rule-alert { background: var(--warning-color); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; }
+        .rule-alert i { margin-right: 0.5rem; font-size: 1.25rem; }
+        .compliance-info { background: var(--info-color); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; }
+        .compliance-info i { margin-right: 0.5rem; font-size: 1.25rem; }
+        .time-indicator { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0; }
+        .time-icon { width: 24px; height: 24px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; }
+        .time-text { font-weight: 600; color: var(--text-primary); }
+        .time-remaining { color: var(--warning-color); font-weight: 700; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - 24-Hour Rule</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">24-HOUR RULE</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="compliance-dashboard.html" class="nav-link">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance.html" class="nav-link">
+                                <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>FINTRAC Overview</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance-program.html" class="nav-link">
+                                <i class="fas fa-cogs nav-icon"></i>
+                                <span>Compliance Program</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-large-cash-reports.html" class="nav-link">
+                                <i class="fas fa-money-bill-wave nav-icon"></i>
+                                <span>Large Cash Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-virtual-currency-reports.html" class="nav-link">
+                                <i class="fas fa-coins nav-icon"></i>
+                                <span>Virtual Currency Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-listed-person-reports.html" class="nav-link">
+                                <i class="fas fa-list nav-icon"></i>
+                                <span>Listed Person Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="fas fa-clock nav-icon"></i>
+                                <span>24-Hour Rule</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="fintrac-compliance-program.html" class="breadcrumb-link">FINTRAC Program</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">24-Hour Rule</span>
+                    </div>
+                </nav>
+
+                <!-- Rule Header -->
+                <div class="rule-header">
+                    <h1 class="rule-title">FINTRAC 24-Hour Rule</h1>
+                    <p class="rule-subtitle">Comprehensive 24-hour rule compliance system for Large Cash and Virtual Currency transaction reports</p>
+                    <span class="rule-badge">Active System - Updated January 2024</span>
+                </div>
+
+                <!-- Compliance Information -->
+                <div class="compliance-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>24-Hour Rule Requirements:</strong> All Large Cash Transaction Reports (LCTR) and Large Virtual Currency Transaction Reports (VCTR) must be submitted to FINTRAC within 24 hours of the transaction, with immediate reporting required for transactions exceeding $10,000 CAD.
+                    </div>
+                </div>
+
+                <!-- Time Indicator -->
+                <div class="time-indicator">
+                    <div class="time-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="time-text">Next Report Deadline:</div>
+                    <div class="time-remaining">14 hours 23 minutes</div>
+                </div>
+
+                <!-- Rule Statistics -->
+                <div class="rule-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">2,847</div>
+                        <div class="stat-label">Total Transactions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2,756</div>
+                        <div class="stat-label">Compliant Reports</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">67</div>
+                        <div class="stat-label">Pending Reports</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Rule Violations</div>
+                    </div>
+                </div>
+
+                <!-- Rule Tabs -->
+                <div class="rule-tabs">
+                    <button class="tab-button active" onclick="showTab('compliance-monitoring')">Compliance Monitoring</button>
+                    <button class="tab-button" onclick="showTab('transactions-list')">Transactions List</button>
+                    <button class="tab-button" onclick="showTab('violation-management')">Violation Management</button>
+                    <button class="tab-button" onclick="showTab('reports')">Reports</button>
+                </div>
+
+                <!-- Compliance Monitoring Tab -->
+                <div id="compliance-monitoring" class="tab-content active">
+                    <h2>24-Hour Rule Compliance Monitoring</h2>
+                    <div class="rule-grid">
+                        <!-- Real-time Monitoring -->
+                        <div class="rule-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="rule-header-card">
+                                <div class="rule-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div>
+                                    <div class="rule-title-card">Real-time Monitoring</div>
+                                    <div class="rule-subtitle-card">Live Transaction Tracking</div>
+                                </div>
+                            </div>
+                            <p class="rule-description">Real-time monitoring of all transactions to ensure 24-hour rule compliance and immediate alerting for violations.</p>
+                            <ul class="rule-features">
+                                <li>Real-time transaction monitoring</li>
+                                <li>Automated compliance checking</li>
+                                <li>Immediate violation alerts</li>
+                                <li>Compliance status tracking</li>
+                            </ul>
+                            <div class="rule-actions">
+                                <button class="btn-rule btn-primary" onclick="openMonitoring('real-time')">Access Monitoring</button>
+                                <button class="btn-rule btn-secondary" onclick="viewMonitoringDetails('real-time')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Threshold Monitoring -->
+                        <div class="rule-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="rule-header-card">
+                                <div class="rule-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <div class="rule-title-card">Threshold Monitoring</div>
+                                    <div class="rule-subtitle-card">Amount-based Alerts</div>
+                                </div>
+                            </div>
+                            <p class="rule-description">Automated monitoring of transaction thresholds to identify transactions requiring immediate 24-hour rule compliance.</p>
+                            <ul class="rule-features">
+                                <li>Automated threshold detection</li>
+                                <li>Amount-based alerting</li>
+                                <li>Compliance deadline tracking</li>
+                                <li>Violation prevention</li>
+                            </ul>
+                            <div class="rule-actions">
+                                <button class="btn-rule btn-primary" onclick="openMonitoring('threshold')">Access Monitoring</button>
+                                <button class="btn-rule btn-secondary" onclick="viewMonitoringDetails('threshold')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Deadline Tracking -->
+                        <div class="rule-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="rule-header-card">
+                                <div class="rule-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <div class="rule-title-card">Deadline Tracking</div>
+                                    <div class="rule-subtitle-card">Time-based Compliance</div>
+                                </div>
+                            </div>
+                            <p class="rule-description">Comprehensive deadline tracking and management to ensure all reports are submitted within the 24-hour requirement.</p>
+                            <ul class="rule-features">
+                                <li>Deadline calculation and tracking</li>
+                                <li>Automated reminder systems</li>
+                                <li>Escalation procedures</li>
+                                <li>Compliance validation</li>
+                            </ul>
+                            <div class="rule-actions">
+                                <button class="btn-rule btn-primary" onclick="openMonitoring('deadline')">Access Tracking</button>
+                                <button class="btn-rule btn-secondary" onclick="viewMonitoringDetails('deadline')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Violation Detection -->
+                        <div class="rule-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="rule-header-card">
+                                <div class="rule-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div>
+                                    <div class="rule-title-card">Violation Detection</div>
+                                    <div class="rule-subtitle-card">Compliance Enforcement</div>
+                                </div>
+                            </div>
+                            <p class="rule-description">Automated detection and alerting of 24-hour rule violations with immediate escalation and remediation procedures.</p>
+                            <ul class="rule-features">
+                                <li>Automated violation detection</li>
+                                <li>Immediate alert generation</li>
+                                <li>Escalation procedures</li>
+                                <li>Remediation tracking</li>
+                            </ul>
+                            <div class="rule-actions">
+                                <button class="btn-rule btn-primary" onclick="openMonitoring('violation')">Access Detection</button>
+                                <button class="btn-rule btn-secondary" onclick="viewMonitoringDetails('violation')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Compliance Reporting -->
+                        <div class="rule-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="rule-header-card">
+                                <div class="rule-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div>
+                                    <div class="rule-title-card">Compliance Reporting</div>
+                                    <div class="rule-subtitle-card">Performance Metrics</div>
+                                </div>
+                            </div>
+                            <p class="rule-description">Comprehensive reporting and analytics on 24-hour rule compliance performance and violation trends.</p>
+                            <ul class="rule-features">
+                                <li>Compliance performance metrics</li>
+                                <li>Violation trend analysis</li>
+                                <li>Performance dashboards</li>
+                                <li>Regulatory reporting</li>
+                            </ul>
+                            <div class="rule-actions">
+                                <button class="btn-rule btn-primary" onclick="openMonitoring('reporting')">Access Reporting</button>
+                                <button class="btn-rule btn-secondary" onclick="viewMonitoringDetails('reporting')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Automated Submission -->
+                        <div class="rule-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="rule-header-card">
+                                <div class="rule-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div>
+                                    <div class="rule-title-card">Automated Submission</div>
+                                    <div class="rule-subtitle-card">AI-Powered Compliance</div>
+                                </div>
+                            </div>
+                            <p class="rule-description">Automated submission of reports to FINTRAC within the 24-hour requirement using AI-powered compliance systems.</p>
+                            <ul class="rule-features">
+                                <li>Automated report generation</li>
+                                <li>AI-powered compliance checking</li>
+                                <li>Automated FINTRAC submission</li>
+                                <li>Submission validation</li>
+                            </ul>
+                            <div class="rule-actions">
+                                <button class="btn-rule btn-primary" onclick="openMonitoring('automated')">Access Automation</button>
+                                <button class="btn-rule btn-secondary" onclick="viewMonitoringDetails('automated')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transactions List Tab -->
+                <div id="transactions-list" class="tab-content">
+                    <h2>24-Hour Rule Transactions</h2>
+                    
+                    <!-- Rule Alert -->
+                    <div class="rule-alert">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <strong>High Priority:</strong> 67 transactions require immediate attention to meet 24-hour rule requirements.
+                        </div>
+                    </div>
+                    
+                    <div class="rule-list">
+                        <!-- Sample Transaction 1 -->
+                        <div class="rule-item">
+                            <div class="rule-avatar">24</div>
+                            <div class="rule-info">
+                                <div class="rule-name">Transaction #24H-001: Large Cash Transaction</div>
+                                <div class="rule-details">Amount: $15,000 | Date: 2024-01-15 14:30 | Deadline: 2024-01-16 14:30 | Status: Compliant</div>
+                            </div>
+                            <div class="rule-status status-compliant">Compliant</div>
+                            <div class="rule-actions-list">
+                                <button class="btn-rule-action btn-view" onclick="viewTransactionDetails('24H-001')">View</button>
+                                <button class="btn-rule-action btn-edit" onclick="editTransaction('24H-001')">Edit</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Transaction 2 -->
+                        <div class="rule-item">
+                            <div class="rule-avatar">24</div>
+                            <div class="rule-info">
+                                <div class="rule-name">Transaction #24H-002: Virtual Currency Transaction</div>
+                                <div class="rule-details">Amount: $12,500 | Date: 2024-01-15 16:45 | Deadline: 2024-01-16 16:45 | Status: Warning</div>
+                            </div>
+                            <div class="rule-status status-warning">Warning</div>
+                            <div class="rule-actions-list">
+                                <button class="btn-rule-action btn-view" onclick="viewTransactionDetails('24H-002')">View</button>
+                                <button class="btn-rule-action btn-submit" onclick="submitTransaction('24H-002')">Submit</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Transaction 3 -->
+                        <div class="rule-item">
+                            <div class="rule-avatar">24</div>
+                            <div class="rule-info">
+                                <div class="rule-name">Transaction #24H-003: Large Cash Transaction</div>
+                                <div class="rule-details">Amount: $25,000 | Date: 2024-01-15 18:20 | Deadline: 2024-01-16 18:20 | Status: Violation</div>
+                            </div>
+                            <div class="rule-status status-violation">Violation</div>
+                            <div class="rule-actions-list">
+                                <button class="btn-rule-action btn-view" onclick="viewTransactionDetails('24H-003')">View</button>
+                                <button class="btn-rule-action btn-edit" onclick="editTransaction('24H-003')">Edit</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Transaction 4 -->
+                        <div class="rule-item">
+                            <div class="rule-avatar">24</div>
+                            <div class="rule-info">
+                                <div class="rule-name">Transaction #24H-004: Virtual Currency Transaction</div>
+                                <div class="rule-details">Amount: $8,500 | Date: 2024-01-15 20:15 | Deadline: 2024-01-16 20:15 | Status: Pending</div>
+                            </div>
+                            <div class="rule-status status-pending">Pending</div>
+                            <div class="rule-actions-list">
+                                <button class="btn-rule-action btn-view" onclick="viewTransactionDetails('24H-004')">View</button>
+                                <button class="btn-rule-action btn-submit" onclick="submitTransaction('24H-004')">Submit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Violation Management Tab -->
+                <div id="violation-management" class="tab-content">
+                    <h2>24-Hour Rule Violation Management</h2>
+                    <div class="rule-grid">
+                        <!-- Violation Detection -->
+                        <div class="rule-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="rule-header-card">
+                                <div class="rule-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div>
+                                    <div class="rule-title-card">Violation Detection</div>
+                                    <div class="rule-subtitle-card">Automated Detection</div>
+                                </div>
+                            </div>
+                            <p class="rule-description">Automated detection and identification of 24-hour rule violations with immediate alerting and escalation.</p>
+                            <ul class="rule-features">
+                                <li>Automated violation detection</li>
+                                <li>Real-time alert generation</li>
+                                <li>Violation classification</li>
+                                <li>Escalation procedures</li>
+                            </ul>
+                            <div class="rule-actions">
+                                <button class="btn-rule btn-primary" onclick="openViolationManagement('detection')">Access Detection</button>
+                                <button class="btn-rule btn-secondary" onclick="viewViolationDetails('detection')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Violation Investigation -->
+                        <div class="rule-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="rule-header-card">
+                                <div class="rule-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <div>
+                                    <div class="rule-title-card">Violation Investigation</div>
+                                    <div class="rule-subtitle-card">Root Cause Analysis</div>
+                                </div>
+                            </div>
+                            <p class="rule-description">Comprehensive investigation and root cause analysis of 24-hour rule violations to prevent future occurrences.</p>
+                            <ul class="rule-features">
+                                <li>Root cause analysis</li>
+                                <li>Violation investigation</li>
+                                <li>Impact assessment</li>
+                                <li>Prevention planning</li>
+                            </ul>
+                            <div class="rule-actions">
+                                <button class="btn-rule btn-primary" onclick="openViolationManagement('investigation')">Access Investigation</button>
+                                <button class="btn-rule btn-secondary" onclick="viewViolationDetails('investigation')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Violation Remediation -->
+                        <div class="rule-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="rule-header-card">
+                                <div class="rule-icon">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+                                <div>
+                                    <div class="rule-title-card">Violation Remediation</div>
+                                    <div class="rule-subtitle-card">Corrective Actions</div>
+                                </div>
+                            </div>
+                            <p class="rule-description">Implementation of corrective actions and remediation measures to address 24-hour rule violations.</p>
+                            <ul class="rule-features">
+                                <li>Corrective action planning</li>
+                                <li>Remediation implementation</li>
+                                <li>Progress tracking</li>
+                                <li>Effectiveness monitoring</li>
+                            </ul>
+                            <div class="rule-actions">
+                                <button class="btn-rule btn-primary" onclick="openViolationManagement('remediation')">Access Remediation</button>
+                                <button class="btn-rule btn-secondary" onclick="viewViolationDetails('remediation')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Violation Reporting -->
+                        <div class="rule-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="rule-header-card">
+                                <div class="rule-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div>
+                                    <div class="rule-title-card">Violation Reporting</div>
+                                    <div class="rule-subtitle-card">Regulatory Reporting</div>
+                                </div>
+                            </div>
+                            <p class="rule-description">Comprehensive reporting of 24-hour rule violations to regulatory authorities and internal stakeholders.</p>
+                            <ul class="rule-features">
+                                <li>Regulatory reporting</li>
+                                <li>Internal reporting</li>
+                                <li>Violation documentation</li>
+                                <li>Compliance tracking</li>
+                            </ul>
+                            <div class="rule-actions">
+                                <button class="btn-rule btn-primary" onclick="openViolationManagement('reporting')">Access Reporting</button>
+                                <button class="btn-rule btn-secondary" onclick="viewViolationDetails('reporting')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div id="reports" class="tab-content">
+                    <h2>24-Hour Rule Reports</h2>
+                    <div class="rule-grid">
+                        <!-- Compliance Summary Report -->
+                        <div class="rule-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="rule-header-card">
+                                <div class="rule-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div>
+                                    <div class="rule-title-card">Compliance Summary Report</div>
+                                    <div class="rule-subtitle-card">Monthly Overview</div>
+                                </div>
+                            </div>
+                            <p class="rule-description">Comprehensive summary of 24-hour rule compliance performance, violation rates, and regulatory adherence.</p>
+                            <ul class="rule-features">
+                                <li>Compliance performance metrics</li>
+                                <li>Violation rate analysis</li>
+                                <li>Regulatory adherence tracking</li>
+                                <li>Performance trends</li>
+                            </ul>
+                            <div class="rule-actions">
+                                <button class="btn-rule btn-primary" onclick="generateReport('compliance-summary')">Generate Report</button>
+                                <button class="btn-rule btn-secondary" onclick="viewReportDetails('compliance-summary')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Violation Analysis Report -->
+                        <div class="rule-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="rule-header-card">
+                                <div class="rule-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <div class="rule-title-card">Violation Analysis Report</div>
+                                    <div class="rule-subtitle-card">Trend Analysis</div>
+                                </div>
+                            </div>
+                            <p class="rule-description">Detailed analysis of 24-hour rule violations, trends, and patterns to identify improvement opportunities.</p>
+                            <ul class="rule-features">
+                                <li>Violation trend analysis</li>
+                                <li>Pattern identification</li>
+                                <li>Root cause analysis</li>
+                                <li>Improvement recommendations</li>
+                            </ul>
+                            <div class="rule-actions">
+                                <button class="btn-rule btn-primary" onclick="generateReport('violation-analysis')">Generate Report</button>
+                                <button class="btn-rule btn-secondary" onclick="viewReportDetails('violation-analysis')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Regulatory Compliance Report -->
+                        <div class="rule-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="rule-header-card">
+                                <div class="rule-icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div>
+                                    <div class="rule-title-card">Regulatory Compliance Report</div>
+                                    <div class="rule-subtitle-card">Audit Trail</div>
+                                </div>
+                            </div>
+                            <p class="rule-description">Complete audit trail of 24-hour rule compliance activities, regulatory submissions, and compliance validation.</p>
+                            <ul class="rule-features">
+                                <li>Compliance audit trail</li>
+                                <li>Regulatory submission tracking</li>
+                                <li>Compliance validation</li>
+                                <li>Documentation completeness</li>
+                            </ul>
+                            <div class="rule-actions">
+                                <button class="btn-rule btn-primary" onclick="generateReport('regulatory-compliance')">Generate Report</button>
+                                <button class="btn-rule btn-secondary" onclick="viewReportDetails('regulatory-compliance')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Tab Functions
+        function showTab(tabId) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+        }
+
+        // Monitoring Functions
+        function openMonitoring(monitoringType) {
+            showNotification(`Opening ${monitoringType} monitoring...`, 'info');
+        }
+
+        function viewMonitoringDetails(monitoringType) {
+            showNotification(`Viewing details for ${monitoringType} monitoring...`, 'info');
+        }
+
+        // Transaction Functions
+        function viewTransactionDetails(transactionId) {
+            showNotification(`Viewing transaction details for ${transactionId}...`, 'info');
+        }
+
+        function editTransaction(transactionId) {
+            showNotification(`Editing transaction ${transactionId}...`, 'info');
+        }
+
+        function submitTransaction(transactionId) {
+            showNotification(`Submitting transaction ${transactionId}...`, 'info');
+        }
+
+        // Violation Management Functions
+        function openViolationManagement(managementType) {
+            showNotification(`Opening ${managementType} violation management...`, 'info');
+        }
+
+        function viewViolationDetails(managementType) {
+            showNotification(`Viewing details for ${managementType} violation management...`, 'info');
+        }
+
+        // Report Functions
+        function generateReport(reportType) {
+            showNotification(`Generating ${reportType} report...`, 'info');
+        }
+
+        function viewReportDetails(reportType) {
+            showNotification(`Viewing details for ${reportType} report...`, 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

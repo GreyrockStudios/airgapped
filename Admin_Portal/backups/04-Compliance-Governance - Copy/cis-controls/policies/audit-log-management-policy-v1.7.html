@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Log Management Policy v1.7 | CIS Control 8 | Air-Gapped AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <style>
+        .policy-container { max-width: 800px; margin: 0 auto; padding: 2rem; background: var(--background-primary); color: var(--text-primary); }
+        .policy-header { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid var(--primary-color); }
+        .policy-title { font-size: 2.5rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem; }
+        .policy-subtitle { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 1rem; }
+        .policy-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .meta-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); }
+        .meta-item i { color: var(--primary-color); }
+        .policy-section { margin-bottom: 2.5rem; }
+        .section-title { font-size: 1.5rem; font-weight: 600; color: var(--primary-color); margin-bottom: 1rem; border-left: 4px solid var(--primary-color); padding-left: 1rem; }
+        .section-content { line-height: 1.6; color: var(--text-primary); }
+        .section-content p { margin-bottom: 1rem; }
+        .section-content ul, .section-content ol { margin-bottom: 1rem; padding-left: 2rem; }
+        .section-content li { margin-bottom: 0.5rem; }
+        .highlight-box { background: var(--background-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+        .highlight-box h4 { color: var(--primary-color); margin-bottom: 1rem; }
+        .cis-control-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+        .cis-tag { background: var(--primary-color); color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .log-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .log-table th, .log-table td { border: 1px solid var(--border-color); padding: 0.75rem; text-align: left; }
+        .log-table th { background: var(--background-secondary); font-weight: 600; color: var(--primary-color); }
+        .log-level { padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; }
+        .level-critical { background: var(--danger-color); color: white; }
+        .level-error { background: var(--warning-color); color: white; }
+        .level-warning { background: var(--info-color); color: white; }
+        .level-info { background: var(--success-color); color: white; }
+    </style>
+</head>
+<body>
+    <div class="policy-container">
+        <!-- Policy Header -->
+        <div class="policy-header">
+            <h1 class="policy-title">Audit Log Management Policy</h1>
+            <p class="policy-subtitle">Comprehensive audit log management framework for security monitoring and compliance</p>
+            <div class="policy-meta">
+                <div class="meta-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Version 1.7</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Last Updated: March 30, 2024</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-user"></i>
+                    <span>Author: Security Team</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CIS Control 8</span>
+                </div>
+            </div>
+            <div class="cis-control-tags">
+                <span class="cis-tag">8.1</span>
+                <span class="cis-tag">8.2</span>
+                <span class="cis-tag">8.3</span>
+                <span class="cis-tag">8.4</span>
+                <span class="cis-tag">8.5</span>
+                <span class="cis-tag">8.6</span>
+                <span class="cis-tag">8.7</span>
+                <span class="cis-tag">8.8</span>
+            </div>
+        </div>
+
+        <!-- Purpose -->
+        <div class="policy-section">
+            <h2 class="section-title">Purpose</h2>
+            <div class="section-content">
+                <p>This Audit Log Management Policy establishes comprehensive guidelines and procedures for collecting, storing, analyzing, and protecting audit logs across all enterprise systems and applications. The policy aligns with CIS Control 8 (Audit Log Management) requirements and ensures compliance with security best practices and regulatory standards.</p>
+                <p>The policy covers log collection, storage, analysis, retention, and protection to maintain the security and integrity of organizational audit trails and support forensic investigations and compliance requirements.</p>
+            </div>
+        </div>
+
+        <!-- Scope -->
+        <div class="policy-section">
+            <h2 class="section-title">Scope</h2>
+            <div class="section-content">
+                <p>This policy applies to all audit log management activities within the organization, including:</p>
+                <ul>
+                    <li>System and application audit logs</li>
+                    <li>Security event logs and monitoring</li>
+                    <li>User activity and access logs</li>
+                    <li>Network and infrastructure logs</li>
+                    <li>Database and data access logs</li>
+                    <li>Cloud service and application logs</li>
+                    <li>Third-party system integration logs</li>
+                    <li>Compliance and regulatory audit logs</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Audit Log Management Controls -->
+        <div class="policy-section">
+            <h2 class="section-title">Audit Log Management Controls</h2>
+            <div class="section-content">
+                <h3>8.1 Establish and Maintain an Audit Log Management Process</h3>
+                <p>Organizations must establish and maintain a comprehensive audit log management process that includes:</p>
+                <ul>
+                    <li>Audit log collection and aggregation</li>
+                    <li>Log storage and retention policies</li>
+                    <li>Log analysis and monitoring procedures</li>
+                    <li>Log protection and integrity measures</li>
+                </ul>
+
+                <h3>8.2 Collect Audit Logs</h3>
+                <p>Audit logs must be collected from all relevant systems and applications:</p>
+                <ul>
+                    <li>Automated log collection and aggregation</li>
+                    <li>Comprehensive system and application coverage</li>
+                    <li>Real-time log collection and processing</li>
+                    <li>Log collection validation and verification</li>
+                </ul>
+
+                <h3>8.3 Ensure Adequate Storage for Audit Logs</h3>
+                <p>Adequate storage must be provided for audit logs:</p>
+                <ul>
+                    <li>Sufficient storage capacity and scalability</li>
+                    <li>High availability and redundancy</li>
+                    <li>Performance optimization and indexing</li>
+                    <li>Storage monitoring and management</li>
+                </ul>
+
+                <h3>8.4 Standardize Time Synchronization</h3>
+                <p>Time synchronization must be standardized across all systems:</p>
+                <ul>
+                    <li>Network Time Protocol (NTP) implementation</li>
+                    <li>Time synchronization validation and monitoring</li>
+                    <li>Time zone standardization and management</li>
+                    <li>Time accuracy verification and reporting</li>
+                </ul>
+
+                <h3>8.5 Conduct Audit Log Reviews</h3>
+                <p>Regular audit log reviews must be conducted:</p>
+                <ul>
+                    <li>Scheduled audit log review processes</li>
+                    <li>Automated log analysis and alerting</li>
+                    <li>Manual log review and investigation</li>
+                    <li>Log review documentation and reporting</li>
+                </ul>
+
+                <h3>8.6 Collect Detailed Audit Logs</h3>
+                <p>Detailed audit logs must be collected for comprehensive monitoring:</p>
+                <ul>
+                    <li>Comprehensive event logging and capture</li>
+                    <li>Detailed user activity and access logging</li>
+                    <li>System and application event logging</li>
+                    <li>Security event and incident logging</li>
+                </ul>
+
+                <h3>8.7 Protect Audit Log Information</h3>
+                <p>Audit log information must be protected from unauthorized access and modification:</p>
+                <ul>
+                    <li>Log encryption and secure transmission</li>
+                    <li>Access control and authentication</li>
+                    <li>Log integrity verification and validation</li>
+                    <li>Secure log storage and backup</li>
+                </ul>
+
+                <h3>8.8 Limit Audit Log Access</h3>
+                <p>Access to audit logs must be limited to authorized personnel:</p>
+                <ul>
+                    <li>Role-based access control for log access</li>
+                    <li>Privileged access management and monitoring</li>
+                    <li>Log access logging and audit trails</li>
+                    <li>Regular access review and recertification</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Log Classification -->
+        <div class="policy-section">
+            <h2 class="section-title">Log Classification</h2>
+            <div class="section-content">
+                <p>Audit logs must be classified based on severity, sensitivity, and business impact:</p>
+                
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th>Log Level</th>
+                            <th>Description</th>
+                            <th>Examples</th>
+                            <th>Retention Period</th>
+                            <th>Access Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="log-level level-critical">Critical</span></td>
+                            <td>System failures, security breaches, critical errors</td>
+                            <td>Authentication failures, system crashes, data breaches</td>
+                            <td>7 years</td>
+                            <td>Security Team Only</td>
+                        </tr>
+                        <tr>
+                            <td><span class="log-level level-error">Error</span></td>
+                            <td>Application errors, service failures, warnings</td>
+                            <td>Database errors, service timeouts, configuration issues</td>
+                            <td>3 years</td>
+                            <td>System Administrators</td>
+                        </tr>
+                        <tr>
+                            <td><span class="log-level level-warning">Warning</span></td>
+                            <td>Potential issues, performance problems, anomalies</td>
+                            <td>High resource usage, unusual patterns, threshold breaches</td>
+                            <td>2 years</td>
+                            <td>Operations Team</td>
+                        </tr>
+                        <tr>
+                            <td><span class="log-level level-info">Info</span></td>
+                            <td>Normal operations, routine activities, status updates</td>
+                            <td>User logins, system startups, routine operations</td>
+                            <td>1 year</td>
+                            <td>General Access</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Log Collection -->
+        <div class="policy-section">
+            <h2 class="section-title">Log Collection</h2>
+            <div class="section-content">
+                <h3>Collection Requirements</h3>
+                <p>Comprehensive log collection must be implemented across all systems and applications:</p>
+                <ul>
+                    <li>Automated log collection and aggregation</li>
+                    <li>Real-time log processing and analysis</li>
+                    <li>Comprehensive system and application coverage</li>
+                    <li>Log collection validation and verification</li>
+                </ul>
+
+                <h3>Collection Sources</h3>
+                <p>Logs must be collected from all relevant sources:</p>
+                <ul>
+                    <li>Operating system logs (Windows Event Logs, Syslog)</li>
+                    <li>Application logs and error logs</li>
+                    <li>Database logs and transaction logs</li>
+                    <li>Network device logs and firewall logs</li>
+                    <li>Security tool logs and SIEM logs</li>
+                    <li>Cloud service logs and API logs</li>
+                </ul>
+
+                <h3>Collection Methods</h3>
+                <p>Multiple log collection methods must be implemented:</p>
+                <ul>
+                    <li>Agent-based log collection</li>
+                    <li>Agentless log collection (SNMP, WMI)</li>
+                    <li>API-based log collection</li>
+                    <li>File-based log collection</li>
+                    <li>Database log collection</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4>Log Collection Best Practices</h4>
+                    <p>Log collection must follow established best practices:</p>
+                    <ul>
+                        <li>Use secure protocols for log transmission</li>
+                        <li>Implement log collection redundancy and failover</li>
+                        <li>Monitor log collection performance and health</li>
+                        <li>Validate log collection completeness and accuracy</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Log Storage -->
+        <div class="policy-section">
+            <h2 class="section-title">Log Storage</h2>
+            <div class="section-content">
+                <h3>Storage Requirements</h3>
+                <p>Audit logs must be stored securely and reliably:</p>
+                <ul>
+                    <li>Secure log storage with encryption</li>
+                    <li>High availability and redundancy</li>
+                    <li>Scalable storage capacity and performance</li>
+                    <li>Data integrity verification and validation</li>
+                </ul>
+
+                <h3>Storage Architecture</h3>
+                <p>A robust storage architecture must be implemented:</p>
+                <ul>
+                    <li>Centralized log storage and management</li>
+                    <li>Distributed storage for high availability</li>
+                    <li>Hot, warm, and cold storage tiers</li>
+                    <li>Backup and disaster recovery capabilities</li>
+                </ul>
+
+                <h3>Retention Policies</h3>
+                <p>Log retention policies must be established and enforced:</p>
+                <ul>
+                    <li>Regulatory compliance retention requirements</li>
+                    <li>Business operational retention needs</li>
+                    <li>Forensic investigation retention periods</li>
+                    <li>Automated retention and archival processes</li>
+                </ul>
+
+                <h3>Storage Security</h3>
+                <p>Log storage must be protected from unauthorized access:</p>
+                <ul>
+                    <li>Encryption at rest and in transit</li>
+                    <li>Access control and authentication</li>
+                    <li>Audit trails for storage access</li>
+                    <li>Physical and logical security controls</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Log Analysis -->
+        <div class="policy-section">
+            <h2 class="section-title">Log Analysis</h2>
+            <div class="section-content">
+                <h3>Analysis Requirements</h3>
+                <p>Comprehensive log analysis must be performed to identify security events and anomalies:</p>
+                <ul>
+                    <li>Real-time log analysis and correlation</li>
+                    <li>Automated threat detection and alerting</li>
+                    <li>Pattern recognition and anomaly detection</li>
+                    <li>Historical analysis and trend identification</li>
+                </ul>
+
+                <h3>Analysis Methods</h3>
+                <p>Multiple analysis methods must be employed:</p>
+                <ul>
+                    <li>Rule-based analysis and correlation</li>
+                    <li>Machine learning and behavioral analysis</li>
+                    <li>Statistical analysis and trending</li>
+                    <li>Manual analysis and investigation</li>
+                </ul>
+
+                <h3>Alerting and Notification</h3>
+                <p>Automated alerting and notification systems must be implemented:</p>
+                <ul>
+                    <li>Real-time alert generation and distribution</li>
+                    <li>Escalation procedures and workflows</li>
+                    <li>Alert correlation and deduplication</li>
+                    <li>Notification channels and delivery methods</li>
+                </ul>
+
+                <h3>Reporting and Dashboards</h3>
+                <p>Comprehensive reporting and dashboards must be provided:</p>
+                <ul>
+                    <li>Executive dashboards and summaries</li>
+                    <li>Technical detail reports and analysis</li>
+                    <li>Compliance and audit reports</li>
+                    <li>Custom reports and ad-hoc analysis</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Roles and Responsibilities -->
+        <div class="policy-section">
+            <h2 class="section-title">Roles and Responsibilities</h2>
+            <div class="section-content">
+                <h3>Log Management Team</h3>
+                <ul>
+                    <li>Implement and maintain audit log management systems</li>
+                    <li>Conduct log analysis and monitoring</li>
+                    <li>Provide log management training and support</li>
+                    <li>Monitor log management compliance</li>
+                </ul>
+
+                <h3>System Administrators</h3>
+                <ul>
+                    <li>Configure log collection and forwarding</li>
+                    <li>Maintain log storage and retention</li>
+                    <li>Respond to log-based alerts and incidents</li>
+                    <li>Participate in log analysis and investigation</li>
+                </ul>
+
+                <h3>Security Team</h3>
+                <ul>
+                    <li>Review and approve log management policies</li>
+                    <li>Conduct log analysis and threat hunting</li>
+                    <li>Monitor log management compliance</li>
+                    <li>Investigate log-based security incidents</li>
+                </ul>
+
+                <h3>Compliance Team</h3>
+                <ul>
+                    <li>Ensure log management compliance with regulations</li>
+                    <li>Conduct log management audits and assessments</li>
+                    <li>Provide compliance reporting and documentation</li>
+                    <li>Monitor regulatory changes and requirements</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Compliance and Monitoring -->
+        <div class="policy-section">
+            <h2 class="section-title">Compliance and Monitoring</h2>
+            <div class="section-content">
+                <p>Regular monitoring and compliance assessments must be conducted to ensure effective implementation of audit log management controls:</p>
+                <ul>
+                    <li>Automated log management compliance scanning</li>
+                    <li>Regular log management audits and reviews</li>
+                    <li>Log collection and storage compliance monitoring</li>
+                    <li>Log management policy compliance assessments</li>
+                </ul>
+                
+                <div class="highlight-box">
+                    <h4>Compliance Requirements</h4>
+                    <p>This policy ensures compliance with:</p>
+                    <ul>
+                        <li>CIS Controls v8 - Control 8 (Audit Log Management)</li>
+                        <li>NIST SP 800-53: Security and Privacy Controls</li>
+                        <li>ISO/IEC 27001: Information Security Management Systems</li>
+                        <li>SOX: Sarbanes-Oxley Act requirements</li>
+                        <li>PCI DSS: Payment Card Industry Data Security Standard</li>
+                        <li>HIPAA: Health Insurance Portability and Accountability Act</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review and Updates -->
+        <div class="policy-section">
+            <h2 class="section-title">Review and Updates</h2>
+            <div class="section-content">
+                <p>This policy will be reviewed and updated annually or as needed to reflect changes in:</p>
+                <ul>
+                    <li>Technology and security best practices</li>
+                    <li>Regulatory requirements and compliance standards</li>
+                    <li>Threat landscape and security incidents</li>
+                    <li>Organizational structure and business processes</li>
+                </ul>
+                <p>All updates must be approved by the Security Team and communicated to all relevant stakeholders.</p>
+            </div>
+        </div>
+
+        <!-- Version Control -->
+        <div class="policy-section">
+            <h2 class="section-title">Version Control</h2>
+            <div class="section-content">
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th>Version</th>
+                            <th>Date</th>
+                            <th>Changes</th>
+                            <th>Author</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1.7</td>
+                            <td>2024-03-30</td>
+                            <td>Updated log classification and analysis procedures</td>
+                            <td>Security Team</td>
+                        </tr>
+                        <tr>
+                            <td>1.6</td>
+                            <td>2024-01-25</td>
+                            <td>Enhanced log storage and retention policies</td>
+                            <td>Security Team</td>
+                        </tr>
+                        <tr>
+                            <td>1.5</td>
+                            <td>2023-11-20</td>
+                            <td>Added log analysis and monitoring procedures</td>
+                            <td>Security Team</td>
+                        </tr>
+                        <tr>
+                            <td>1.4</td>
+                            <td>2023-09-15</td>
+                            <td>Updated log collection and storage requirements</td>
+                            <td>Security Team</td>
+                        </tr>
+                        <tr>
+                            <td>1.3</td>
+                            <td>2023-07-10</td>
+                            <td>Initial policy creation</td>
+                            <td>Security Team</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- References -->
+        <div class="policy-section">
+            <h2 class="section-title">References</h2>
+            <div class="section-content">
+                <ul>
+                    <li>CIS Controls v8 - Control 8: Audit Log Management</li>
+                    <li>NIST SP 800-53: Security and Privacy Controls for Federal Information Systems</li>
+                    <li>ISO/IEC 27001: Information Security Management Systems</li>
+                    <li>NIST SP 800-92: Guide to Computer Security Log Management</li>
+                    <li>Organizational Audit Log Management Policy</li>
+                    <li>Log Collection Procedures v1.4</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+

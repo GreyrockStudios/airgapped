@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINTRAC PEP Screening | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../admin-portal-styles.css">
+    
+    <style>
+        .pep-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .pep-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pep-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .pep-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .pep-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .pep-tabs {
+            display: flex;
+            background: var(--background-secondary);
+            border-radius: 8px;
+            padding: 0.25rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .pep-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .pep-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pep-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .pep-header-card {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .pep-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        
+        .pep-title-card {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .pep-subtitle-card {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .pep-description {
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pep-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pep-features li {
+            padding: 0.25rem 0;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pep-features li:before {
+            content: "✓";
+            color: var(--success-color);
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        
+        .pep-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-pep {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-primary);
+        }
+        
+        .btn-secondary {
+            background: var(--background-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--background-primary);
+        }
+        
+        .pep-list {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .pep-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+        
+        .pep-item:hover {
+            background: var(--background-primary);
+        }
+        
+        .pep-item:last-child {
+            border-bottom: none;
+        }
+        
+        .pep-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+        
+        .pep-info {
+            flex: 1;
+        }
+        
+        .pep-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .pep-details {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .pep-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+        
+        .status-pep {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .status-family-pep {
+            background: var(--info-color);
+            color: white;
+        }
+        
+        .status-associate-pep {
+            background: var(--danger-color);
+            color: white;
+        }
+        
+        .status-clear {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .pep-actions-list {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-pep-action {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-view {
+            background: var(--info-color);
+            color: white;
+        }
+        
+        .btn-screen {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .btn-flag {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .risk-indicator {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .risk-low {
+            background: var(--success-color);
+        }
+        
+        .risk-medium {
+            background: var(--warning-color);
+        }
+        
+        .risk-high {
+            background: var(--danger-color);
+        }
+        
+        .screening-form {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.1);
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        
+        .btn-form {
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-submit {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-cancel {
+            background: var(--background-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .pep-alert {
+            background: var(--warning-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pep-alert i {
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .pep-warning {
+            background: var(--danger-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pep-warning i {
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - PEP Screening</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar-nav">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">PEP SCREENING</div>
+                </div>
+                
+                <nav class="nav-section">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="compliance-dashboard.html" class="nav-link">
+                                <i class="fas fa-clipboard-check nav-icon"></i>
+                                <span>Compliance Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance.html" class="nav-link">
+                                <i class="fas fa-shield-alt nav-icon"></i>
+                                <span>FINTRAC Overview</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-compliance-program.html" class="nav-link">
+                                <i class="fas fa-cogs nav-icon"></i>
+                                <span>Compliance Program</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fintrac-client-verification.html" class="nav-link">
+                                <i class="fas fa-user-check nav-icon"></i>
+                                <span>Client Verification</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="fas fa-user-shield nav-icon"></i>
+                                <span>PEP Screening</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="fintrac-compliance-program.html" class="breadcrumb-link">FINTRAC Program</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">PEP Screening</span>
+                    </div>
+                </nav>
+
+                <!-- PEP Header -->
+                <div class="pep-header">
+                    <h1 class="pep-title">PEP Screening</h1>
+                    <p class="pep-subtitle">Comprehensive Politically Exposed Persons (PEP) and heads of international organizations screening system for enhanced due diligence and compliance with FINTRAC requirements.</p>
+                    <span class="pep-badge">Active System - Updated January 2024</span>
+                </div>
+
+                <!-- PEP Statistics -->
+                <div class="pep-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">2,847</div>
+                        <div class="stat-label">Total Screenings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">PEP Matches</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">156</div>
+                        <div class="stat-label">Family Members</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">89</div>
+                        <div class="stat-label">Close Associates</div>
+                    </div>
+                </div>
+
+                <!-- PEP Tabs -->
+                <div class="pep-tabs">
+                    <button class="tab-button active" onclick="showTab('screening-methods')">Screening Methods</button>
+                    <button class="tab-button" onclick="showTab('pep-list')">PEP Matches</button>
+                    <button class="tab-button" onclick="showTab('enhanced-due-diligence')">Enhanced Due Diligence</button>
+                    <button class="tab-button" onclick="showTab('reports')">Reports</button>
+                </div>
+
+                <!-- Screening Methods Tab -->
+                <div id="screening-methods" class="tab-content active">
+                    <h2>PEP Screening Methods</h2>
+                    <div class="pep-grid">
+                        <!-- Government PEP Databases -->
+                        <div class="pep-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="pep-header-card">
+                                <div class="pep-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <div>
+                                    <div class="pep-title-card">Government PEP Databases</div>
+                                    <div class="pep-subtitle-card">Official Government Sources</div>
+                                </div>
+                            </div>
+                            <p class="pep-description">Screen against official government databases of politically exposed persons from various countries and international organizations.</p>
+                            <ul class="pep-features">
+                                <li>Canadian government PEP lists</li>
+                                <li>International PEP databases</li>
+                                <li>UN Security Council lists</li>
+                                <li>EU sanctions lists</li>
+                            </ul>
+                            <div class="pep-actions">
+                                <button class="btn-pep btn-primary" onclick="openScreeningMethod('government-databases')">Start Screening</button>
+                                <button class="btn-pep btn-secondary" onclick="viewMethodDetails('government-databases')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- International Organizations -->
+                        <div class="pep-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="pep-header-card">
+                                <div class="pep-icon">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+                                <div>
+                                    <div class="pep-title-card">International Organizations</div>
+                                    <div class="pep-subtitle-card">Heads of International Organizations</div>
+                                </div>
+                            </div>
+                            <p class="pep-description">Screen for heads of international organizations including UN, World Bank, IMF, and other major international bodies.</p>
+                            <ul class="pep-features">
+                                <li>UN officials and heads</li>
+                                <li>World Bank executives</li>
+                                <li>IMF leadership</li>
+                                <li>Regional organization heads</li>
+                            </ul>
+                            <div class="pep-actions">
+                                <button class="btn-pep btn-primary" onclick="openScreeningMethod('international-orgs')">Start Screening</button>
+                                <button class="btn-pep btn-secondary" onclick="viewMethodDetails('international-orgs')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Family Members Screening -->
+                        <div class="pep-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="pep-header-card">
+                                <div class="pep-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div>
+                                    <div class="pep-title-card">Family Members Screening</div>
+                                    <div class="pep-subtitle-card">PEP Family Relationships</div>
+                                </div>
+                            </div>
+                            <p class="pep-description">Screen for family members of PEPs including spouses, children, parents, and siblings who may be subject to enhanced due diligence.</p>
+                            <ul class="pep-features">
+                                <li>Spouse and partner screening</li>
+                                <li>Children and dependents</li>
+                                <li>Parents and siblings</li>
+                                <li>Extended family members</li>
+                            </ul>
+                            <div class="pep-actions">
+                                <button class="btn-pep btn-primary" onclick="openScreeningMethod('family-members')">Start Screening</button>
+                                <button class="btn-pep btn-secondary" onclick="viewMethodDetails('family-members')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Close Associates Screening -->
+                        <div class="pep-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="pep-header-card">
+                                <div class="pep-icon">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <div>
+                                    <div class="pep-title-card">Close Associates Screening</div>
+                                    <div class="pep-subtitle-card">PEP Business Associates</div>
+                                </div>
+                            </div>
+                            <p class="pep-description">Screen for close associates of PEPs including business partners, advisors, and individuals with close professional relationships.</p>
+                            <ul class="pep-features">
+                                <li>Business partners</li>
+                                <li>Professional advisors</li>
+                                <li>Close associates</li>
+                                <li>Business relationships</li>
+                            </ul>
+                            <div class="pep-actions">
+                                <button class="btn-pep btn-primary" onclick="openScreeningMethod('close-associates')">Start Screening</button>
+                                <button class="btn-pep btn-secondary" onclick="viewMethodDetails('close-associates')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Sanctions Lists -->
+                        <div class="pep-card">
+                            <div class="risk-indicator risk-high"></div>
+                            <div class="pep-header-card">
+                                <div class="pep-icon">
+                                    <i class="fas fa-ban"></i>
+                                </div>
+                                <div>
+                                    <div class="pep-title-card">Sanctions Lists</div>
+                                    <div class="pep-subtitle-card">Sanctions and Watchlists</div>
+                                </div>
+                            </div>
+                            <p class="pep-description">Screen against various sanctions lists and watchlists including OFAC, EU, UN, and other international sanctions databases.</p>
+                            <ul class="pep-features">
+                                <li>OFAC sanctions lists</li>
+                                <li>EU sanctions database</li>
+                                <li>UN Security Council lists</li>
+                                <li>International watchlists</li>
+                            </ul>
+                            <div class="pep-actions">
+                                <button class="btn-pep btn-primary" onclick="openScreeningMethod('sanctions-lists')">Start Screening</button>
+                                <button class="btn-pep btn-secondary" onclick="viewMethodDetails('sanctions-lists')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Adverse Media Screening -->
+                        <div class="pep-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="pep-header-card">
+                                <div class="pep-icon">
+                                    <i class="fas fa-newspaper"></i>
+                                </div>
+                                <div>
+                                    <div class="pep-title-card">Adverse Media Screening</div>
+                                    <div class="pep-subtitle-card">Negative News and Media</div>
+                                </div>
+                            </div>
+                            <p class="pep-description">Screen for adverse media coverage and negative news about individuals that may indicate higher risk or PEP status.</p>
+                            <ul class="pep-features">
+                                <li>Negative news screening</li>
+                                <li>Media coverage analysis</li>
+                                <li>Reputation monitoring</li>
+                                <li>Risk assessment</li>
+                            </ul>
+                            <div class="pep-actions">
+                                <button class="btn-pep btn-primary" onclick="openScreeningMethod('adverse-media')">Start Screening</button>
+                                <button class="btn-pep btn-secondary" onclick="viewMethodDetails('adverse-media')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PEP List Tab -->
+                <div id="pep-list" class="tab-content">
+                    <h2>PEP Matches and Alerts</h2>
+                    
+                    <!-- PEP Alert -->
+                    <div class="pep-alert">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <strong>High-Risk Alert:</strong> 3 new PEP matches identified in the last 24 hours requiring immediate enhanced due diligence review.
+                        </div>
+                    </div>
+                    
+                    <div class="pep-list">
+                        <!-- Sample PEP Match 1 -->
+                        <div class="pep-item">
+                            <div class="pep-avatar">JD</div>
+                            <div class="pep-info">
+                                <div class="pep-name">John Doe</div>
+                                <div class="pep-details">Client ID: CLI-001 | Former Minister of Finance | Country: Canada | Match Date: 2024-01-15</div>
+                            </div>
+                            <div class="pep-status status-pep">PEP</div>
+                            <div class="pep-actions-list">
+                                <button class="btn-pep-action btn-view" onclick="viewPEPDetails('CLI-001')">View</button>
+                                <button class="btn-pep-action btn-screen" onclick="screenPEP('CLI-001')">Screen</button>
+                                <button class="btn-pep-action btn-flag" onclick="flagPEP('CLI-001')">Flag</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample PEP Match 2 -->
+                        <div class="pep-item">
+                            <div class="pep-avatar">JS</div>
+                            <div class="pep-info">
+                                <div class="pep-name">Jane Smith</div>
+                                <div class="pep-details">Client ID: CLI-002 | Spouse of Former Ambassador | Country: USA | Match Date: 2024-01-16</div>
+                            </div>
+                            <div class="pep-status status-family-pep">Family PEP</div>
+                            <div class="pep-actions-list">
+                                <button class="btn-pep-action btn-view" onclick="viewPEPDetails('CLI-002')">View</button>
+                                <button class="btn-pep-action btn-screen" onclick="screenPEP('CLI-002')">Screen</button>
+                                <button class="btn-pep-action btn-flag" onclick="flagPEP('CLI-002')">Flag</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample PEP Match 3 -->
+                        <div class="pep-item">
+                            <div class="pep-avatar">MJ</div>
+                            <div class="pep-info">
+                                <div class="pep-name">Michael Johnson</div>
+                                <div class="pep-details">Client ID: CLI-003 | Business Partner of Former Minister | Country: UK | Match Date: 2024-01-17</div>
+                            </div>
+                            <div class="pep-status status-associate-pep">Associate PEP</div>
+                            <div class="pep-actions-list">
+                                <button class="btn-pep-action btn-view" onclick="viewPEPDetails('CLI-003')">View</button>
+                                <button class="btn-pep-action btn-screen" onclick="screenPEP('CLI-003')">Screen</button>
+                                <button class="btn-pep-action btn-flag" onclick="flagPEP('CLI-003')">Flag</button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Clear Match -->
+                        <div class="pep-item">
+                            <div class="pep-avatar">SW</div>
+                            <div class="pep-info">
+                                <div class="pep-name">Sarah Wilson</div>
+                                <div class="pep-details">Client ID: CLI-004 | No PEP Matches Found | Country: Canada | Last Screened: 2024-01-18</div>
+                            </div>
+                            <div class="pep-status status-clear">Clear</div>
+                            <div class="pep-actions-list">
+                                <button class="btn-pep-action btn-view" onclick="viewPEPDetails('CLI-004')">View</button>
+                                <button class="btn-pep-action btn-screen" onclick="screenPEP('CLI-004')">Re-screen</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Due Diligence Tab -->
+                <div id="enhanced-due-diligence" class="tab-content">
+                    <h2>Enhanced Due Diligence for PEPs</h2>
+                    
+                    <!-- PEP Warning -->
+                    <div class="pep-warning">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div>
+                            <strong>Enhanced Due Diligence Required:</strong> All PEP matches require enhanced due diligence including senior management approval, ongoing monitoring, and additional documentation.
+                        </div>
+                    </div>
+                    
+                    <div class="screening-form">
+                        <h3>PEP Risk Assessment</h3>
+                        <form id="pepAssessmentForm">
+                            <div class="form-group">
+                                <label class="form-label" for="clientId">Client ID</label>
+                                <input type="text" id="clientId" class="form-input" placeholder="Enter client ID" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="pepType">PEP Type</label>
+                                <select id="pepType" class="form-select" required>
+                                    <option value="">Select PEP type</option>
+                                    <option value="domestic-pep">Domestic PEP</option>
+                                    <option value="foreign-pep">Foreign PEP</option>
+                                    <option value="family-pep">Family Member of PEP</option>
+                                    <option value="associate-pep">Close Associate of PEP</option>
+                                    <option value="international-org">Head of International Organization</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="pepPosition">PEP Position/Title</label>
+                                <input type="text" id="pepPosition" class="form-input" placeholder="Enter PEP position or title" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="pepCountry">Country of PEP</label>
+                                <input type="text" id="pepCountry" class="form-input" placeholder="Enter country" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="riskLevel">Risk Level</label>
+                                <select id="riskLevel" class="form-select" required>
+                                    <option value="">Select risk level</option>
+                                    <option value="low">Low Risk</option>
+                                    <option value="medium">Medium Risk</option>
+                                    <option value="high">High Risk</option>
+                                    <option value="very-high">Very High Risk</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="sourceOfWealth">Source of Wealth</label>
+                                <textarea id="sourceOfWealth" class="form-textarea" placeholder="Describe the source of wealth for this PEP client" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="businessJustification">Business Justification</label>
+                                <textarea id="businessJustification" class="form-textarea" placeholder="Provide business justification for maintaining this PEP relationship" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="ongoingMonitoring">Ongoing Monitoring Plan</label>
+                                <textarea id="ongoingMonitoring" class="form-textarea" placeholder="Describe the ongoing monitoring plan for this PEP client" required></textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn-form btn-cancel" onclick="resetPEPForm()">Reset</button>
+                                <button type="submit" class="btn-form btn-submit">Submit Assessment</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div id="reports" class="tab-content">
+                    <h2>PEP Screening Reports</h2>
+                    <div class="pep-grid">
+                        <!-- PEP Screening Summary Report -->
+                        <div class="pep-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="pep-header-card">
+                                <div class="pep-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div>
+                                    <div class="pep-title-card">PEP Screening Summary</div>
+                                    <div class="pep-subtitle-card">Monthly Overview</div>
+                                </div>
+                            </div>
+                            <p class="pep-description">Comprehensive summary of PEP screening activities, match rates, and compliance metrics.</p>
+                            <ul class="pep-features">
+                                <li>Total screenings completed</li>
+                                <li>PEP match statistics</li>
+                                <li>Family member matches</li>
+                                <li>Close associate matches</li>
+                            </ul>
+                            <div class="pep-actions">
+                                <button class="btn-pep btn-primary" onclick="generatePEPReport('screening-summary')">Generate Report</button>
+                                <button class="btn-pep btn-secondary" onclick="viewReportDetails('screening-summary')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Enhanced Due Diligence Report -->
+                        <div class="pep-card">
+                            <div class="risk-indicator risk-medium"></div>
+                            <div class="pep-header-card">
+                                <div class="pep-icon">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                                <div>
+                                    <div class="pep-title-card">Enhanced Due Diligence Report</div>
+                                    <div class="pep-subtitle-card">EDD Activities</div>
+                                </div>
+                            </div>
+                            <p class="pep-description">Detailed report on enhanced due diligence activities for PEP clients and high-risk individuals.</p>
+                            <ul class="pep-features">
+                                <li>EDD case summaries</li>
+                                <li>Risk assessment results</li>
+                                <li>Senior management approvals</li>
+                                <li>Ongoing monitoring status</li>
+                            </ul>
+                            <div class="pep-actions">
+                                <button class="btn-pep btn-primary" onclick="generatePEPReport('enhanced-due-diligence')">Generate Report</button>
+                                <button class="btn-pep btn-secondary" onclick="viewReportDetails('enhanced-due-diligence')">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Compliance Audit Report -->
+                        <div class="pep-card">
+                            <div class="risk-indicator risk-low"></div>
+                            <div class="pep-header-card">
+                                <div class="pep-icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div>
+                                    <div class="pep-title-card">Compliance Audit Report</div>
+                                    <div class="pep-subtitle-card">Audit Trail</div>
+                                </div>
+                            </div>
+                            <p class="pep-description">Complete audit trail of PEP screening activities, compliance checks, and regulatory requirements.</p>
+                            <ul class="pep-features">
+                                <li>Screening audit trail</li>
+                                <li>Compliance check results</li>
+                                <li>Regulatory requirement tracking</li>
+                                <li>Documentation completeness</li>
+                            </ul>
+                            <div class="pep-actions">
+                                <button class="btn-pep btn-primary" onclick="generatePEPReport('compliance-audit')">Generate Report</button>
+                                <button class="btn-pep btn-secondary" onclick="viewReportDetails('compliance-audit')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Tab Functions
+        function showTab(tabId) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+        }
+
+        // PEP Functions
+        function openScreeningMethod(methodId) {
+            showNotification(`Opening ${methodId} screening method...`, 'info');
+            // In a real implementation, this would open the specific screening method
+        }
+
+        function viewMethodDetails(methodId) {
+            showNotification(`Viewing details for ${methodId} method...`, 'info');
+            // In a real implementation, this would show method details
+        }
+
+        // PEP List Functions
+        function viewPEPDetails(clientId) {
+            showNotification(`Viewing PEP details for client ${clientId}...`, 'info');
+            // In a real implementation, this would show PEP details
+        }
+
+        function screenPEP(clientId) {
+            showNotification(`Starting PEP screening for client ${clientId}...`, 'info');
+            // In a real implementation, this would start PEP screening
+        }
+
+        function flagPEP(clientId) {
+            showNotification(`Flagging PEP client ${clientId} for review...`, 'warning');
+            // In a real implementation, this would flag the PEP client
+        }
+
+        // Report Functions
+        function generatePEPReport(reportType) {
+            showNotification(`Generating ${reportType} report...`, 'info');
+            // In a real implementation, this would generate the report
+        }
+
+        function viewReportDetails(reportType) {
+            showNotification(`Viewing details for ${reportType} report...`, 'info');
+            // In a real implementation, this would show report details
+        }
+
+        // Form Functions
+        function resetPEPForm() {
+            document.getElementById('pepAssessmentForm').reset();
+            showNotification('PEP assessment form reset successfully', 'info');
+        }
+
+        // Form submission
+        document.getElementById('pepAssessmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('PEP risk assessment submitted successfully', 'success');
+            // In a real implementation, this would submit the form data
+        });
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

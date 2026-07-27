@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSRA Compliance - Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../admin-portal-styles.css">
+    <link rel="stylesheet" href="../expandable-sidebar-styles.css">
+    
+    <style>
+        .fsra-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .fsra-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .fsra-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .fsra-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .fsra-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .fsra-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-primary);
+        }
+        
+        .fsra-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 0.25rem 0 0 0;
+        }
+        
+        .compliance-status {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        
+        .status-indicator.compliant { background: var(--success-color); }
+        .status-indicator.partial { background: var(--warning-color); }
+        .status-indicator.non-compliant { background: var(--danger-color); }
+        
+        .fsra-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .metric-item {
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        .fsra-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-fsra {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-secondary { background: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-success { background: var(--success-color); color: white; }
+        .btn-warning { background: var(--warning-color); color: white; }
+        
+        .btn-fsra:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .regulatory-requirements {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .requirement-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .requirement-item:last-child {
+            border-bottom: none;
+        }
+        
+        .requirement-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 0.875rem;
+        }
+        
+        .requirement-icon.compliant { background: var(--success-color); color: white; }
+        .requirement-icon.pending { background: var(--warning-color); color: white; }
+        .requirement-icon.overdue { background: var(--danger-color); color: white; }
+        
+        .requirement-content {
+            flex: 1;
+        }
+        
+        .requirement-title {
+            font-weight: 500;
+            margin: 0 0 0.25rem 0;
+            color: var(--text-primary);
+        }
+        
+        .requirement-deadline {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        .capital-adequacy {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .capital-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .capital-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--background-tertiary);
+            border-radius: 8px;
+        }
+        
+        .capital-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .capital-value.adequate { color: var(--success-color); }
+        .capital-value.warning { color: var(--warning-color); }
+        .capital-value.critical { color: var(--danger-color); }
+        
+        .capital-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 0.5rem 0 0 0;
+        }
+        
+        .stress-testing {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .scenario-card {
+            background: var(--background-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .scenario-title {
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+        }
+        
+        .scenario-result {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .scenario-result.pass { color: var(--success-color); }
+        .scenario-result.fail { color: var(--danger-color); }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <span class="logo-text">Air-Gapped AI - FSRA Compliance</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <div class="credits">
+                    <span>Credits: 2,847</span>
+                </div>
+                <div class="user-avatar" onclick="toggleUserMenu()">CO</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-info">
+                        <div class="user-name">Compliance Officer</div>
+                        <div class="user-role">Senior Compliance Manager</div>
+                        <div class="user-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="../index.html" class="dropdown-item dropdown-item-danger">
+                        <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            <button class="theme-toggle" title="Toggle Dark Mode" onclick="toggleTheme()">
+                <svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+    <script src="../theme.js"></script>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">AI</div>
+                        <span>Air-Gapped AI</span>
+                    </div>
+                    <div class="admin-badge">FSRA COMPLIANCE</div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <div class="nav-title">Main Navigation</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../01-Main-Navigation/admin-portal.html" class="nav-link"><i class="fas fa-tachometer-alt nav-icon"></i><span>Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/alerts.html" class="nav-link"><i class="fas fa-bell nav-icon"></i><span>Alerts & Notifications</span></a></li>
+                            <li class="nav-item"><a href="../01-Main-Navigation/system-health.html" class="nav-link"><i class="fas fa-heartbeat nav-icon"></i><span>System Health</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Compliance & Governance</span></div>
+                        <ul class="nav-menu nav-submenu">
+                            <li class="nav-item"><a href="../04-Compliance-Governance/compliance-dashboard.html" class="nav-link"><i class="fas fa-clipboard-check nav-icon"></i><span>Compliance Dashboard</span></a></li>
+                            <li class="nav-item"><a href="../04-Compliance-Governance/cis-controls.html" class="nav-link"><i class="fas fa-shield-alt nav-icon"></i><span>CIS Controls</span></a></li>
+                            <li class="nav-item"><a href="../04-Compliance-Governance/fsra-compliance.html" class="nav-link active"><i class="fas fa-balance-scale nav-icon"></i><span>FSRA Compliance</span></a></li>
+                            <li class="nav-item"><a href="../04-Compliance-Governance/fintrac-compliance.html" class="nav-link"><i class="fas fa-file-invoice nav-icon"></i><span>FINTRAC Compliance</span></a></li>
+                            <li class="nav-item"><a href="../04-Compliance-Governance/iso27001-compliance.html" class="nav-link"><i class="fas fa-certificate nav-icon"></i><span>ISO 27001</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-title">Quick Actions</div>
+                        <ul class="nav-menu">
+                            <li class="nav-item"><a href="../../index.html" class="nav-link"><i class="fas fa-external-link-alt nav-icon"></i><span>Exit Admin</span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <nav class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="admin-portal.html" class="nav-link">
+                                <i class="fas fa-arrow-left nav-icon"></i>
+                                <span>Back to Admin Portal</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+        <script src="../expandable-sidebar.js"></script>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="compliance-dashboard.html" class="breadcrumb-link">Compliance Dashboard</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">FSRA Compliance</span>
+                    </div>
+                </nav>
+
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>FSRA Compliance Management</h1>
+                    <p>Financial Services Regulatory Authority compliance monitoring and reporting</p>
+                </div>
+
+                <!-- Page Actions -->
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="openModal('regulatoryReportModal')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1rem; height: 1rem;">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                        Generate Regulatory Report
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('stressTestModal')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1rem; height: 1rem;">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        Run Stress Test
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('capitalAdequacyModal')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 1rem; height: 1rem;">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        Capital Adequacy Review
+                    </button>
+                </div>
+
+                <!-- FSRA Compliance Cards -->
+                <div class="fsra-grid">
+                    <!-- Risk Management Framework -->
+                    <div class="fsra-card">
+                        <div class="fsra-header">
+                            <div class="fsra-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="fsra-title">Risk Management Framework</h3>
+                                <p class="fsra-subtitle">Enterprise Risk Management</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="fsra-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">98%</div>
+                                <div class="metric-label">Compliance Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">15</div>
+                                <div class="metric-label">Controls Active</div>
+                            </div>
+                        </div>
+                        <div class="fsra-actions">
+                            <button class="btn-fsra btn-primary" onclick="viewRiskFramework()">View Framework</button>
+                            <button class="btn-fsra btn-secondary" onclick="updateRiskAssessment()">Update Assessment</button>
+                        </div>
+                    </div>
+
+                    <!-- Operational Resilience -->
+                    <div class="fsra-card">
+                        <div class="fsra-header">
+                            <div class="fsra-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div>
+                                <h3 class="fsra-title">Operational Resilience</h3>
+                                <p class="fsra-subtitle">Business Continuity & Recovery</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="fsra-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">95%</div>
+                                <div class="metric-label">Resilience Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">4.2h</div>
+                                <div class="metric-label">RTO Target</div>
+                            </div>
+                        </div>
+                        <div class="fsra-actions">
+                            <button class="btn-fsra btn-primary" onclick="viewOperationalResilience()">View Plans</button>
+                            <button class="btn-fsra btn-secondary" onclick="runResilienceTest()">Test Recovery</button>
+                        </div>
+                    </div>
+
+                    <!-- Cyber Risk Management -->
+                    <div class="fsra-card">
+                        <div class="fsra-header">
+                            <div class="fsra-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div>
+                                <h3 class="fsra-title">Cyber Risk Management</h3>
+                                <p class="fsra-subtitle">Cybersecurity Framework</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator compliant"></span>
+                            <span>Fully Compliant</span>
+                        </div>
+                        <div class="fsra-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">97%</div>
+                                <div class="metric-label">Cyber Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">0</div>
+                                <div class="metric-label">Critical Issues</div>
+                            </div>
+                        </div>
+                        <div class="fsra-actions">
+                            <button class="btn-fsra btn-primary" onclick="viewCyberFramework()">View Framework</button>
+                            <button class="btn-fsra btn-secondary" onclick="runCyberAssessment()">Run Assessment</button>
+                        </div>
+                    </div>
+
+                    <!-- Third-Party Risk -->
+                    <div class="fsra-card">
+                        <div class="fsra-header">
+                            <div class="fsra-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div>
+                                <h3 class="fsra-title">Third-Party Risk Management</h3>
+                                <p class="fsra-subtitle">Vendor & Partner Risk</p>
+                            </div>
+                        </div>
+                        <div class="compliance-status">
+                            <span class="status-indicator partial"></span>
+                            <span>Partially Compliant</span>
+                        </div>
+                        <div class="fsra-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">87%</div>
+                                <div class="metric-label">Assessment Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">3</div>
+                                <div class="metric-label">Pending Reviews</div>
+                            </div>
+                        </div>
+                        <div class="fsra-actions">
+                            <button class="btn-fsra btn-primary" onclick="viewThirdPartyRisk()">View Assessments</button>
+                            <button class="btn-fsra btn-warning" onclick="completePendingReviews()">Complete Reviews</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regulatory Requirements -->
+                <div class="regulatory-requirements">
+                    <h3 style="margin: 0 0 1.5rem 0; color: var(--text-primary);">Upcoming Regulatory Requirements</h3>
+                    <div class="requirement-item">
+                        <div class="requirement-icon compliant">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="requirement-content">
+                            <div class="requirement-title">Quarterly Risk Report - Q4 2024</div>
+                            <div class="requirement-deadline">Due: December 31, 2024 - Completed</div>
+                        </div>
+                    </div>
+                    <div class="requirement-item">
+                        <div class="requirement-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="requirement-content">
+                            <div class="requirement-title">Annual Operational Resilience Assessment</div>
+                            <div class="requirement-deadline">Due: March 31, 2025 - In Progress</div>
+                        </div>
+                    </div>
+                    <div class="requirement-item">
+                        <div class="requirement-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="requirement-content">
+                            <div class="requirement-title">Cyber Risk Management Disclosure</div>
+                            <div class="requirement-deadline">Due: February 15, 2025 - Pending</div>
+                        </div>
+                    </div>
+                    <div class="requirement-item">
+                        <div class="requirement-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="requirement-content">
+                            <div class="requirement-title">Third-Party Risk Assessment Report</div>
+                            <div class="requirement-deadline">Due: April 30, 2025 - Scheduled</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Capital Adequacy -->
+                <div class="capital-adequacy">
+                    <h3 style="margin: 0 0 1.5rem 0; color: var(--text-primary);">Capital Adequacy Monitoring</h3>
+                    <div class="capital-metrics">
+                        <div class="capital-item">
+                            <div class="capital-value adequate">$2.4B</div>
+                            <div class="capital-label">Total Capital</div>
+                        </div>
+                        <div class="capital-item">
+                            <div class="capital-value adequate">$1.8B</div>
+                            <div class="capital-label">Tier 1 Capital</div>
+                        </div>
+                        <div class="capital-item">
+                            <div class="capital-value adequate">$0.6B</div>
+                            <div class="capital-label">Tier 2 Capital</div>
+                        </div>
+                        <div class="capital-item">
+                            <div class="capital-value adequate">14.2%</div>
+                            <div class="capital-label">Capital Ratio</div>
+                        </div>
+                        <div class="capital-item">
+                            <div class="capital-value adequate">$0.3B</div>
+                            <div class="capital-label">Capital Buffer</div>
+                        </div>
+                        <div class="capital-item">
+                            <div class="capital-value adequate">$0.1B</div>
+                            <div class="capital-label">Countercyclical Buffer</div>
+                        </div>
+                    </div>
+                    <div class="fsra-actions">
+                        <button class="btn-fsra btn-primary" onclick="viewCapitalDetails()">View Detailed Analysis</button>
+                        <button class="btn-fsra btn-secondary" onclick="updateCapitalMetrics()">Update Metrics</button>
+                    </div>
+                </div>
+
+                <!-- Stress Testing -->
+                <div class="stress-testing">
+                    <h3 style="margin: 0 0 1.5rem 0; color: var(--text-primary);">Stress Testing Scenarios</h3>
+                    <div class="scenario-grid">
+                        <div class="scenario-card">
+                            <div class="scenario-title">Baseline Scenario</div>
+                            <div class="scenario-result pass">Pass</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem;">Capital Ratio: 14.2%</div>
+                        </div>
+                        <div class="scenario-card">
+                            <div class="scenario-title">Adverse Scenario</div>
+                            <div class="scenario-result pass">Pass</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem;">Capital Ratio: 12.8%</div>
+                        </div>
+                        <div class="scenario-card">
+                            <div class="scenario-title">Severely Adverse</div>
+                            <div class="scenario-result pass">Pass</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem;">Capital Ratio: 10.4%</div>
+                        </div>
+                        <div class="scenario-card">
+                            <div class="scenario-title">Cyber Attack Scenario</div>
+                            <div class="scenario-result pass">Pass</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem;">Capital Ratio: 11.2%</div>
+                        </div>
+                    </div>
+                    <div class="fsra-actions" style="margin-top: 1.5rem;">
+                        <button class="btn-fsra btn-primary" onclick="runNewStressTest()">Run New Stress Test</button>
+                        <button class="btn-fsra btn-secondary" onclick="viewStressTestResults()">View All Results</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Regulatory Report Modal -->
+    <div class="modal-overlay" id="regulatoryReportModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 class="modal-title">Generate FSRA Regulatory Report</h2>
+                <button class="modal-close" onclick="closeModal('regulatoryReportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="regulatoryReportForm">
+                    <div class="form-group">
+                        <label for="reportType">Report Type</label>
+                        <select id="reportType" class="form-control" required>
+                            <option value="">Select Report Type...</option>
+                            <option value="quarterly-risk">Quarterly Risk Report</option>
+                            <option value="operational-resilience">Operational Resilience Assessment</option>
+                            <option value="cyber-risk">Cyber Risk Management Disclosure</option>
+                            <option value="third-party">Third-Party Risk Assessment</option>
+                            <option value="capital-adequacy">Capital Adequacy Report</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportPeriod">Reporting Period</label>
+                        <select id="reportPeriod" class="form-control" required>
+                            <option value="">Select Period...</option>
+                            <option value="q4-2024">Q4 2024</option>
+                            <option value="q1-2025">Q1 2025</option>
+                            <option value="annual-2024">Annual 2024</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportFormat">Output Format</label>
+                        <select id="reportFormat" class="form-control" required>
+                            <option value="pdf">PDF Document</option>
+                            <option value="excel">Excel Spreadsheet</option>
+                            <option value="xml">XML Format</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('regulatoryReportModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="generateRegulatoryReport()">Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../theme.js"></script>
+    <script>
+        // Theme toggle function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('airgapped-theme', newTheme);
+        }
+
+        // User Menu Functions
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!dropdown.contains(event.target) && !avatar.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Modal System
+        let currentModal = null;
+
+        function openModal(modalId) {
+            if (currentModal) {
+                closeModal();
+            }
+            
+            const modal = document.getElementById(modalId);
+            if (!modal) {
+                console.error('Modal not found:', modalId);
+                return;
+            }
+            
+            modal.classList.add('show');
+            currentModal = modalId;
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal(modalId = null) {
+            const modal = modalId ? document.getElementById(modalId) : document.querySelector('.modal-overlay.show');
+            
+            if (modal) {
+                modal.classList.remove('show');
+            }
+            
+            currentModal = null;
+            document.body.classList.remove('modal-open');
+        }
+
+        // ESC key to close
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && currentModal) {
+                closeModal();
+            }
+        });
+
+        // Click outside to close
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal();
+            }
+        });
+
+        // FSRA Functions
+        function viewRiskFramework() {
+            showNotification('Risk Management Framework details opened', 'info');
+        }
+
+        function updateRiskAssessment() {
+            showNotification('Risk assessment update initiated', 'info');
+        }
+
+        function viewOperationalResilience() {
+            showNotification('Operational Resilience plans opened', 'info');
+        }
+
+        function runResilienceTest() {
+            showNotification('Resilience test started successfully', 'success');
+        }
+
+        function viewCyberFramework() {
+            showNotification('Cyber Risk Management framework opened', 'info');
+        }
+
+        function runCyberAssessment() {
+            showNotification('Cyber risk assessment completed', 'success');
+        }
+
+        function viewThirdPartyRisk() {
+            showNotification('Third-party risk assessments opened', 'info');
+        }
+
+        function completePendingReviews() {
+            showNotification('Pending third-party reviews marked for completion', 'warning');
+        }
+
+        function viewCapitalDetails() {
+            showNotification('Capital adequacy detailed analysis opened', 'info');
+        }
+
+        function updateCapitalMetrics() {
+            showNotification('Capital metrics update initiated', 'info');
+        }
+
+        function runNewStressTest() {
+            showNotification('New stress test scenario started', 'info');
+        }
+
+        function viewStressTestResults() {
+            showNotification('All stress test results opened', 'info');
+        }
+
+        function generateRegulatoryReport() {
+            const form = document.getElementById('regulatoryReportForm');
+            const formData = new FormData(form);
+            
+            const reportType = formData.get('reportType');
+            const reportPeriod = formData.get('reportPeriod');
+            const reportFormat = formData.get('reportFormat');
+            
+            if (!reportType || !reportPeriod || !reportFormat) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Simulate report generation
+            const reportData = {
+                type: reportType,
+                period: reportPeriod,
+                format: reportFormat,
+                generatedDate: new Date().toISOString(),
+                generatedBy: 'Compliance Officer'
+            };
+            
+            // Simulate file download
+            const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `fsra-report-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('FSRA regulatory report generated successfully', 'success');
+            closeModal('regulatoryReportModal');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('airgapped-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+

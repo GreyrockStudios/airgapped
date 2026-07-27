@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Onboarding | Air-Gapped AI Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Standardized Stylesheet -->
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../admin-portal-styles.css">
+    
+    <style>
+        .onboarding-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .onboarding-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .onboarding-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .onboarding-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .onboarding-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .step-card {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .step-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .step-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .step-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .status-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+        
+        .status-completed {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .status-in-progress {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .status-pending {
+            background: var(--text-secondary);
+            color: white;
+        }
+        
+        .step-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-step {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-primary);
+        }
+        
+        .btn-secondary {
+            background: var(--background-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--background-primary);
+        }
+        
+        .onboarding-form {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-label {
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-input {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-textarea {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-select {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--background-primary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+        
+        .onboarding-pipeline {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .pipeline-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .pipeline-stages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .pipeline-stage {
+            background: var(--background-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .stage-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stage-count {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stage-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .onboarding-list {
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .onboarding-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+        
+        .onboarding-item:hover {
+            background: var(--background-primary);
+        }
+        
+        .onboarding-item:last-child {
+            border-bottom: none;
+        }
+        
+        .onboarding-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+        
+        .onboarding-info {
+            flex: 1;
+        }
+        
+        .onboarding-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .onboarding-company {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .onboarding-progress {
+            margin-right: 1rem;
+            text-align: center;
+        }
+        
+        .progress-bar {
+            width: 100px;
+            height: 8px;
+            background: var(--background-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.25rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        .onboarding-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-icon-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-icon-secondary {
+            background: var(--background-tertiary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-icon:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Customer Onboarding</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <span>Air-Gapped AI</span>
+                </div>
+                <div class="admin-badge">ADMIN PORTAL</div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-title">Main Navigation</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../01-Main-Navigation/admin-portal.html" class="nav-link"><i class="fas fa-tachometer-alt nav-icon"></i><span>Dashboard</span></a></li>
+                        <li class="nav-item"><a href="../01-Main-Navigation/alerts.html" class="nav-link"><i class="fas fa-bell nav-icon"></i><span>Alerts & Notifications</span></a></li>
+                        <li class="nav-item"><a href="../01-Main-Navigation/system-health.html" class="nav-link"><i class="fas fa-heartbeat nav-icon"></i><span>System Health</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-title expandable" onclick="toggleSection(this)"><i class="fas fa-chevron-right nav-chevron"></i><span>Customer Management</span></div>
+                    <ul class="nav-menu nav-submenu">
+                        <li class="nav-item"><a href="customer-dashboard.html" class="nav-link"><i class="fas fa-users nav-icon"></i><span>Customer Dashboard</span></a></li>
+                        <li class="nav-item"><a href="customer-profiles.html" class="nav-link"><i class="fas fa-user nav-icon"></i><span>Customer Profiles</span></a></li>
+                        <li class="nav-item"><a href="customer-onboarding.html" class="nav-link active"><i class="fas fa-user-plus nav-icon"></i><span>Customer Onboarding</span></a></li>
+                        <li class="nav-item"><a href="customer-analytics.html" class="nav-link"><i class="fas fa-chart-line nav-icon"></i><span>Customer Analytics</span></a></li>
+                        <li class="nav-item"><a href="customer-billing.html" class="nav-link"><i class="fas fa-credit-card nav-icon"></i><span>Customer Billing</span></a></li>
+                        <li class="nav-item"><a href="customer-support.html" class="nav-link"><i class="fas fa-headset nav-icon"></i><span>Customer Support</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../../index.html" class="nav-link"><i class="fas fa-external-link-alt nav-icon"></i><span>Exit Admin</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <nav class="nav-section">
+                <div class="nav-title">Quick Actions</div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="../../index.html" class="nav-link">
+                            <i class="fas fa-external-link-alt nav-icon"></i>
+                            <span>Exit Admin</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <div class="breadcrumb-item">
+                        <a href="../../index.html" class="breadcrumb-link">Home</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="../01-Main-Navigation/admin-portal.html" class="breadcrumb-link">Admin Portal</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="customer-dashboard.html" class="breadcrumb-link">Customer Management</a>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current">Customer Onboarding</span>
+                    </div>
+                </nav>
+
+                <!-- Onboarding Header -->
+                <div class="onboarding-header">
+                    <h1 class="onboarding-title">Customer Onboarding</h1>
+                    <p class="onboarding-subtitle">Streamlined customer onboarding process with automated workflows, progress tracking, and comprehensive setup management.</p>
+                    <span class="onboarding-badge">Active System - Updated January 2024</span>
+                </div>
+
+                <!-- Onboarding Pipeline -->
+                <div class="onboarding-pipeline">
+                    <h2 class="pipeline-title">Onboarding Pipeline</h2>
+                    <div class="pipeline-stages">
+                        <div class="pipeline-stage">
+                            <div class="stage-count">23</div>
+                            <div class="stage-title">New Leads</div>
+                            <div class="stage-description">Initial contact and qualification</div>
+                        </div>
+                        <div class="pipeline-stage">
+                            <div class="stage-count">15</div>
+                            <div class="stage-title">In Progress</div>
+                            <div class="stage-description">Active onboarding process</div>
+                        </div>
+                        <div class="pipeline-stage">
+                            <div class="stage-count">8</div>
+                            <div class="stage-title">Completed</div>
+                            <div class="stage-description">Successfully onboarded</div>
+                        </div>
+                        <div class="pipeline-stage">
+                            <div class="stage-count">3</div>
+                            <div class="stage-title">On Hold</div>
+                            <div class="stage-description">Waiting for customer action</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onboarding Steps -->
+                <div class="onboarding-steps">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title">Initial Contact & Qualification</h3>
+                        <p class="step-description">First contact with potential customer, needs assessment, and initial qualification process.</p>
+                        <div class="step-status">
+                            <div class="status-icon status-completed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span>Completed</span>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn-step btn-primary">View Details</button>
+                            <button class="btn-step btn-secondary">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title">Account Setup & Configuration</h3>
+                        <p class="step-description">Create customer account, configure initial settings, and set up user permissions.</p>
+                        <div class="step-status">
+                            <div class="status-icon status-in-progress">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <span>In Progress</span>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn-step btn-primary">Continue Setup</button>
+                            <button class="btn-step btn-secondary">View Progress</button>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title">Data Migration & Integration</h3>
+                        <p class="step-description">Migrate existing data, set up integrations, and configure data sources.</p>
+                        <div class="step-status">
+                            <div class="status-icon status-pending">
+                                <i class="fas fa-hourglass-half"></i>
+                            </div>
+                            <span>Pending</span>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn-step btn-primary">Start Migration</button>
+                            <button class="btn-step btn-secondary">Schedule</button>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3 class="step-title">User Training & Documentation</h3>
+                        <p class="step-description">Provide comprehensive training, documentation, and support resources.</p>
+                        <div class="step-status">
+                            <div class="status-icon status-pending">
+                                <i class="fas fa-hourglass-half"></i>
+                            </div>
+                            <span>Pending</span>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn-step btn-primary">Schedule Training</button>
+                            <button class="btn-step btn-secondary">View Resources</button>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">5</div>
+                        <h3 class="step-title">Go-Live & Support</h3>
+                        <p class="step-description">Final go-live support, monitoring, and transition to ongoing customer success.</p>
+                        <div class="step-status">
+                            <div class="status-icon status-pending">
+                                <i class="fas fa-hourglass-half"></i>
+                            </div>
+                            <span>Pending</span>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn-step btn-primary">Go Live</button>
+                            <button class="btn-step btn-secondary">Support</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New Customer Form -->
+                <div class="onboarding-form">
+                    <h2 class="form-title">Add New Customer</h2>
+                    <form>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Company Name</label>
+                                <input type="text" class="form-input" placeholder="Enter company name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Contact Person</label>
+                                <input type="text" class="form-input" placeholder="Enter contact person name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-input" placeholder="Enter email address">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-input" placeholder="Enter phone number">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Company Size</label>
+                                <select class="form-select">
+                                    <option value="">Select company size</option>
+                                    <option value="startup">Startup (1-10 employees)</option>
+                                    <option value="smb">SMB (11-50 employees)</option>
+                                    <option value="mid-market">Mid-Market (51-200 employees)</option>
+                                    <option value="enterprise">Enterprise (200+ employees)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Industry</label>
+                                <select class="form-select">
+                                    <option value="">Select industry</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="finance">Finance</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="manufacturing">Manufacturing</option>
+                                    <option value="retail">Retail</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-textarea" placeholder="Enter any additional notes or requirements"></textarea>
+                        </div>
+                        <div class="step-actions">
+                            <button type="submit" class="btn-step btn-primary">Create Customer</button>
+                            <button type="button" class="btn-step btn-secondary">Save Draft</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Active Onboarding List -->
+                <div class="onboarding-list">
+                    <div class="onboarding-item">
+                        <div class="onboarding-avatar">SI</div>
+                        <div class="onboarding-info">
+                            <div class="onboarding-name">Startup Inc</div>
+                            <div class="onboarding-company">Technology • 12 employees • Contact: John Smith</div>
+                        </div>
+                        <div class="onboarding-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                            <div class="progress-text">60% Complete</div>
+                        </div>
+                        <div class="onboarding-actions">
+                            <button class="btn-icon btn-icon-primary" title="Continue Onboarding">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="btn-icon btn-icon-secondary" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn-icon btn-icon-secondary" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="onboarding-item">
+                        <div class="onboarding-avatar">DL</div>
+                        <div class="onboarding-info">
+                            <div class="onboarding-name">Digital Labs</div>
+                            <div class="onboarding-company">Technology • 23 employees • Contact: Sarah Johnson</div>
+                        </div>
+                        <div class="onboarding-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                            <div class="progress-text">40% Complete</div>
+                        </div>
+                        <div class="onboarding-actions">
+                            <button class="btn-icon btn-icon-primary" title="Continue Onboarding">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="btn-icon btn-icon-secondary" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn-icon btn-icon-secondary" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="onboarding-item">
+                        <div class="onboarding-avatar">TC</div>
+                        <div class="onboarding-info">
+                            <div class="onboarding-name">TechCorp Solutions</div>
+                            <div class="onboarding-company">Technology • 89 employees • Contact: Mike Davis</div>
+                        </div>
+                        <div class="onboarding-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%"></div>
+                            </div>
+                            <div class="progress-text">80% Complete</div>
+                        </div>
+                        <div class="onboarding-actions">
+                            <button class="btn-icon btn-icon-primary" title="Continue Onboarding">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="btn-icon btn-icon-secondary" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn-icon btn-icon-secondary" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar-nav');
+            sidebar.classList.toggle('collapsed');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                themeIcon.className = 'fas fa-moon';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+            }
+        }
+
+        function toggleProfileMenu() {
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.matches('.profile-btn')) {
+                const dropdown = document.getElementById('profileDropdown');
+                if (dropdown.classList.contains('show')) {
+                    dropdown.classList.remove('show');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
